@@ -3,7 +3,6 @@
 import { Plus, User, Wallet } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import "../app/navbar.css";
 import Image from "next/image";
 
 const navLinks = [
@@ -19,10 +18,10 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   return (
-    <nav className="navbar">
-      <div className="navbar-inner">
+    <nav className="sticky top-0 z-50 bg-white">
+      <div className="h-16 px-6 flex items-center justify-evenly gap-6">
         {/* Logo */}
-        <Link href="/" className="navbar-logo">
+        <Link href="/" className="flex items-center gap-2">
           <div className="logo-icon">
             <Image
               src="/images/logo.svg"
@@ -31,18 +30,18 @@ export default function Navbar() {
               height={32}
             />
           </div>
-          <p className="logo-text flex items-center">
-            Astro <span className="logo-accent">Mul</span>
+          <p className="text-xl text-[#2a2118] font-bold tracking-[-0.01em] mr-0 flex items-center">
+            Astro <span className="font-bold text-xl text-[#f2ae1e]">Mul</span>
           </p>
         </Link>
 
         {/* Desktop Nav Links */}
-        <div className="navbar-links">
+        <div className="flex items-center gap-1 p-1.5 bg-[#f6f2f7] rounded-full text-[#504534]">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className={`nav-link ${pathname === link.href || (link.href === "/astrologers" && pathname.startsWith("/astrologers/")) ? "is-active" : ""}`}
+              className={`px-[18px] py-2 rounded-full text-sm font-semibold no-underline whitespace-nowrap transition-colors duration-150 ${pathname === link.href || (link.href === "/astrologers" && pathname.startsWith("/astrologers/")) || (link.href === "/kundli" && pathname.startsWith("/kundli/")) ? "bg-[#f2ae1e] text-[#2a1c00] hover:bg-[#f2ae1e]" : "text-[#5b4630] hover:bg-[#f2ae1e]/15"}`}
             >
               {link.name}
             </Link>
@@ -50,24 +49,24 @@ export default function Navbar() {
         </div>
 
         {/* Right Actions */}
-        <div className="navbar-actions">
+        <div className="flex items-center gap-3 flex-shrink-0">
           {/* Wallet */}
-          <div className="wallet">
-            <Wallet size={16} className="wallet-icon" />
-            <span className="wallet-amount">₹250</span>
-            <button className="wallet-add" aria-label="Add funds">
+          <div className="flex items-center gap-2 py-[5px] pl-3 pr-[5px] bg-[#f6f2f8] border border-[#e9e2ee] rounded-full">
+            <Wallet size={16} className="text-[#7a5200]" />
+            <span className="text-sm font-bold text-[#2a2118]">₹250</span>
+            <button className="w-[30px] h-[30px] grid place-items-center rounded-full bg-[#f2ae1e] text-[#2a1c00] transition-transform duration-150 hover:scale-[1.08]" aria-label="Add funds">
               <Plus size={16} />
             </button>
           </div>
 
           {/* Login/Signup */}
-          <Link href="/login" className="btn-login font-[#1B1B1E]">
+          <Link href="/login" className="px-[22px] py-2.5 border border-[#c9b79a] rounded-full bg-white text-sm font-semibold text-[#1b1b1e] no-underline whitespace-nowrap transition-colors duration-150 hover:bg-[#fff8e8] hover:border-[#f2ae1e]">
             Login/Signup
           </Link>
 
           {/* Profile */}
-          <button className="avatar" aria-label="Profile">
-            <User size={20} />
+          <button className="w-[50px] h-[50px] grid place-items-center rounded-full bg-[#7a5200] text-white" aria-label="Profile">
+            <User size={20} color="#ffffff" />
           </button>
         </div>
       </div>

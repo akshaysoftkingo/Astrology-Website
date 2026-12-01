@@ -398,6 +398,14 @@ export default function AstrologyHomePage() {
         </section>
 
         <section className="section-wrap trust-section">
+          {/* Tailwind Test - Remove this after verification */}
+          <div className="bg-red-500 text-white p-4 rounded-lg mb-4">
+            Tailwind is working! Custom colors: bg-bg-page, text-text-primary
+          </div>
+          <div className="bg-bg-page text-text-primary p-4 rounded-card border border-border-light">
+            Custom Tailwind colors are working!
+          </div>
+          
           <SectionHeading
             eyebrow="Uncompromising Trust"
             title={

@@ -37,7 +37,7 @@ import {
   trustItems,
   testimonials,
 } from "@/data/homepage";
-import { pujas } from "@/data/puja";
+import { featuredPujas } from "@/data/puja";
 import { products } from "@/data/store";
 
 function HeroIllustration() {
@@ -373,7 +373,7 @@ export default function AstrologyHomePage() {
             action={{ label: "View All 24+ Temple Pujas", href: "#pujas" }}
           />
           <div className="puja-grid" id="pujas">
-            {pujas.map((item) => (
+            {featuredPujas.slice(0, 3).map((item) => (
               <ImageCard key={item.title} item={item} kind="puja" />
             ))}
           </div>
@@ -398,14 +398,6 @@ export default function AstrologyHomePage() {
         </section>
 
         <section className="section-wrap trust-section">
-          {/* Tailwind Test - Remove this after verification */}
-          <div className="bg-red-500 text-white p-4 rounded-lg mb-4">
-            Tailwind is working! Custom colors: bg-bg-page, text-text-primary
-          </div>
-          <div className="bg-bg-page text-text-primary p-4 rounded-card border border-border-light">
-            Custom Tailwind colors are working!
-          </div>
-          
           <SectionHeading
             eyebrow="Uncompromising Trust"
             title={

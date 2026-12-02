@@ -3,12 +3,16 @@ import { CalendarCheck, UserRoundGroup } from "lucide-react";
 
 export default function ImageCard({ item, kind }) {
   const style = { backgroundImage: `url("${item.image}")` };
+  const badge = item.badge ?? item.temple;
+  const meta =
+    item.meta ??
+    (item.pandits ? `Performed by ${item.pandits} Vedic Pandits` : "");
   const MetaIcon =
     item.metaIcon === "calendar" ? CalendarCheck : UserRoundGroup;
   return (
     <article className={`${kind}-card`}>
       <div className="image-card-visual" style={style}>
-        <span className={`image-badge image-badge--${kind}`}>{item.badge}</span>
+        <span className={`image-badge image-badge--${kind}`}>{badge}</span>
       </div>
       <div className="image-card-content">
         <h3 className="font-bold">{item.title}</h3>
@@ -17,7 +21,7 @@ export default function ImageCard({ item, kind }) {
           <>
             <span className="image-meta">
               <MetaIcon size={14} aria-hidden="true" />
-              {item.meta}
+              {meta}
             </span>
             <div className="image-card-bottom">
               <div>

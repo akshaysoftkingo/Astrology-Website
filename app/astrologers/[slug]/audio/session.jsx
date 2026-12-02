@@ -73,16 +73,23 @@ export default function AudioSession({ astrologer, details }) {
         <div className="audio-live-timer inline-flex items-center gap-[10px] px-[17px] py-[9px] border border-[#d5c4ad66] rounded-full font-normal">
           <Timer size={21} className="text-[#7d5800]" />
           <span>{ended ? "Session Ended" : "Live Session Time:"}</span>
-          {!ended && <strong className="text-[#7d5800] font-[750]">{formatTime(seconds)}</strong>}
+          {!ended && (
+            <strong className="text-[#7d5800] font-[750]">
+              {formatTime(seconds)}
+            </strong>
+          )}
         </div>
       </header>
 
       <div className="audio-session-layout grid grid-cols-[minmax(0,1.42fr)_minmax(360px,1fr)] gap-10 max-w-[1600px] mx-auto items-start">
         <section className="audio-main-column grid gap-7 min-w-0">
-          <div className={`audio-call-panel min-h-[650px] px-[38px] pt-[34px] pb-7 rounded-3xl bg-[radial-gradient(ellipse_at_50%_45%,#1b1b1e_0,#242428_42%,#1b1b1e_100%)] text-white shadow-[0_18px_32px_#1e1a1d1c] flex flex-col items-center ${ended ? " is-ended" : ""}`}>
+          <div
+            className={`audio-call-panel min-h-[650px] px-[38px] pt-[34px] pb-7 rounded-3xl bg-[radial-gradient(ellipse_at_50%_45%,#1b1b1e_0,#242428_42%,#1b1b1e_100%)] text-white shadow-[0_18px_32px_#1e1a1d1c] flex flex-col items-center ${ended ? " is-ended" : ""}`}
+          >
             <div className="audio-panel-topline w-full flex items-center justify-between gap-3">
               <span className="audio-secure-label flex items-center gap-[9px] text-[#d1d5db] uppercase tracking-[1.5px] text-[13px]">
-                <i className="w-[10px] h-[10px] bg-[#26ce98] rounded-full shadow-[0_0_13px_#26ce9870]" /> Secure Vedic Voice Channel
+                <i className="w-[10px] h-[10px] bg-[#26ce98] rounded-full shadow-[0_0_13px_#26ce9870]" />{" "}
+                Secure Vedic Voice Channel
               </span>
               <span className="audio-rate-pill inline-flex items-center gap-0 px-[14px] py-2 rounded-full bg-[#ffffff19] text-[#fcd34d] text-sm font-medium whitespace-nowrap">
                 <IndianRupee size={14} aria-hidden="true" />
@@ -167,7 +174,8 @@ export default function AudioSession({ astrologer, details }) {
           </div>
           <section className="audio-tip-card px-[34px] py-[26px] border border-[#f0eaf1] rounded-[23px] bg-[#f7f3f8]">
             <h2 className="flex items-center gap-[10px] m-0 mb-3 text-base font-[450]">
-              <Lightbulb size={24} className="text-[#906500]" /> Tips for Your Vedic Consultation
+              <Lightbulb size={24} className="text-[#906500]" /> Tips for Your
+              Vedic Consultation
             </h2>
             <p className="m-0 text-[#504534] text-[15px] leading-[1.7]">
               Keep your precise birth chart, specific life questions (career
@@ -180,11 +188,22 @@ export default function AudioSession({ astrologer, details }) {
         <aside className="audio-side-column grid gap-7 min-w-0">
           <section className="audio-info-card audio-astrologer-card px-[30px] py-7 border border-[#eee8e0] rounded-[22px] bg-white shadow-[0_2px_5px_#251c0c0b]">
             <div className="audio-astrologer-heading flex items-center gap-5 pb-[22px]">
-              <Image src={astrologer.image} alt="" width={96} height={96} className="flex-none w-[96px] h-[96px] border-[3px] border-[#e7d7ba] rounded-full object-cover" />
+              <Image
+                src={astrologer.image}
+                alt=""
+                width={96}
+                height={96}
+                className="flex-none w-[96px] h-[96px] border-[3px] border-[#e7d7ba] rounded-full object-cover"
+              />
               <div>
                 <h2 className="flex items-center gap-[7px] m-0 text-[22px] leading-[1.25] font-bold">
                   {fullName}{" "}
-                  <BadgeCheck size={22} fill="currentColor" color="#ffffff" className="text-[#f59e0b]" />
+                  <BadgeCheck
+                    size={22}
+                    fill="currentColor"
+                    color="#ffffff"
+                    className="text-[#f59e0b]"
+                  />
                 </h2>
                 <p className="mt-[6px] mb-2 text-[#5a5145] text-sm leading-[1.4]">
                   {homepageAstrologer?.specialty || astrologer.specialty}{" "}
@@ -206,7 +225,8 @@ export default function AudioSession({ astrologer, details }) {
             </div>
             <div className="audio-astrologer-meta flex justify-between gap-3 pt-5 border-t border-[#f0edeb] text-[#5b5247] text-[13px] leading-[1.5]">
               <span>
-                <strong className="text-[#201e22]">Languages:</strong> {astrologer.languages}
+                <strong className="text-[#201e22]">Languages:</strong>{" "}
+                {astrologer.languages}
               </span>
               <span>
                 <strong className="text-[#201e22]">Specialty:</strong>{" "}
@@ -218,7 +238,8 @@ export default function AudioSession({ astrologer, details }) {
           <section className="audio-info-card audio-accounting-card px-[30px] py-7 border border-[#eee8e0] rounded-[22px] bg-white shadow-[0_2px_5px_#251c0c0b]">
             <div className="audio-card-heading flex items-center justify-between gap-3 pb-[17px] border-b border-[#f0edeb]">
               <h2 className="flex items-center gap-[9px] m-0 text-xl font-bold">
-                <Wallet size={23} className="text-[#8c6300]" /> Live Session Accounting
+                <Wallet size={23} className="text-[#8c6300]" /> Live Session
+                Accounting
               </h2>
               <span
                 className={`audio-billing-badge px-3 py-[6px] rounded-full text-[13px] font-[650] whitespace-nowrap ${ended ? "is-paused bg-[#f0edef] text-[#635b61]" : "bg-[#fef3c7] text-[#78350f]"}`}
@@ -266,13 +287,19 @@ export default function AudioSession({ astrologer, details }) {
                 </b>
               </div>
               <div className="audio-runway-track h-[10px] my-[11px] mb-[14px] overflow-hidden rounded-[99px] bg-[#e9e5e9]">
-                <i className="block h-full rounded-inherit bg-[linear-gradient(90deg,#ffc21e,#8d6200)] transition-all duration-400" style={{ width: `${(balance / startingBalance) * 100}%` }} />
+                <i
+                  className="block h-full rounded-inherit bg-[linear-gradient(90deg,#ffc21e,#8d6200)] transition-all duration-400"
+                  style={{ width: `${(balance / startingBalance) * 100}%` }}
+                />
               </div>
               <div className="audio-runway-foot flex items-center justify-between gap-[10px] text-[#625749] text-[13px]">
                 <span>
                   {ended ? "Billing stopped" : "Auto-debited from wallet"}
                 </span>
-                <Link href="/wallet" className="inline-flex items-center gap-[3px] text-[#8c6200] font-[750] no-underline whitespace-nowrap">
+                <Link
+                  href="/wallet"
+                  className="inline-flex items-center gap-[3px] text-[#8c6200] font-[750] no-underline whitespace-nowrap"
+                >
                   <Plus size={15} aria-hidden="true" /> RECHARGE WALLET
                 </Link>
               </div>
@@ -284,15 +311,16 @@ export default function AudioSession({ astrologer, details }) {
               Session Protocol &amp; Security
             </h2>
             <p className="flex items-center gap-[9px] mt-[11px] text-[#504534] text-sm">
-              <CircleCheck size={17} className="flex-none text-[#00a875]" /> End-to-end encrypted audio stream
+              <CircleCheck size={17} className="flex-none text-[#00a875]" />{" "}
+              End-to-end encrypted audio stream
             </p>
             <p className="flex items-center gap-[9px] mt-[11px] text-[#504534] text-sm">
-              <CircleCheck size={17} className="flex-none text-[#00a875]" /> Strict astrologer code of
-              confidentiality
+              <CircleCheck size={17} className="flex-none text-[#00a875]" />{" "}
+              Strict astrologer code of confidentiality
             </p>
             <p className="flex items-center gap-[9px] mt-[11px] text-[#504534] text-sm">
-              <CircleCheck size={17} className="flex-none text-[#00a875]" /> Automated minute-by-minute ledger
-              logging
+              <CircleCheck size={17} className="flex-none text-[#00a875]" />{" "}
+              Automated minute-by-minute ledger logging
             </p>
           </section>
         </aside>

@@ -88,7 +88,10 @@ const MONTHS = [
 const DAYS = Array.from({ length: 31 }, (_, i) =>
   String(i + 1).padStart(2, "0"),
 );
-const YEARS = Array.from({ length: 85 }, (_, i) => String(2026 - i));
+const currentYear = new Date().getFullYear();
+const YEARS = Array.from({ length: 85 }, (_, i) =>
+  String(currentYear - i),
+);
 
 export default function KundliPage({ initialDetails = {} }) {
   const router = useRouter();
@@ -98,9 +101,11 @@ export default function KundliPage({ initialDetails = {} }) {
   const [month, setMonth] = useState(initialDetails.month || "");
   const [year, setYear] = useState(initialDetails.year || "");
   const [time, setTime] = useState(initialDetails.time || "");
-  const [meridiem, setMeridiem] = useState(initialDetails.meridiem || "");
+  const [meridiem, setMeridiem] = useState(initialDetails.meridiem || "AM");
 
-  const [searchLocation, setSearchLocation] = useState(initialDetails.place || "");
+  const [searchLocation, setSearchLocation] = useState(
+    initialDetails.place || "",
+  );
   const [selectedLocation, setSelectedLocation] = useState(
     initialDetails.place ? { city: initialDetails.place, coords: "" } : null,
   );
@@ -154,8 +159,16 @@ export default function KundliPage({ initialDetails = {} }) {
     <main className="kundli-page min-h-screen px-8 pt-8 pb-20 bg-[#fbf8fc] text-[#1b1b1e] font-inter border-b border-[#d5c4ad4d]">
       <div className="kundli-container w-full max-w-[1428px] mx-auto">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="kundli-breadcrumb flex items-center gap-2 text-[13.5px] text-[#7a7062] mb-7">
-          <Link href="/" className="text-[#655b4d] no-underline hover:text-[#1b1b1e] transition-colors duration-150">Home</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="kundli-breadcrumb flex items-center gap-2 text-[13.5px] text-[#7a7062] mb-7"
+        >
+          <Link
+            href="/"
+            className="text-[#655b4d] no-underline hover:text-[#1b1b1e] transition-colors duration-150"
+          >
+            Home
+          </Link>
           <span className="sep text-[#a89d8f] text-[13px]">/</span>
           <span className="current text-[#504534] font-normal">Kundli</span>
         </nav>
@@ -190,24 +203,41 @@ export default function KundliPage({ initialDetails = {} }) {
                   <CalendarDays size={20} />
                 </div>
                 <div className="header-text-group">
-                  <h2 id="form-card-title" className="text-lg font-[750] text-[#1b1b1e] m-0 mb-[3px]">Birth Particulars</h2>
-                  <p className="text-sm text-[#504534] m-0">Enter exact details for accurate chart rendering</p>
+                  <h2
+                    id="form-card-title"
+                    className="text-lg font-[750] text-[#1b1b1e] m-0 mb-[3px]"
+                  >
+                    Birth Particulars
+                  </h2>
+                  <p className="text-sm text-[#504534] m-0">
+                    Enter exact details for accurate chart rendering
+                  </p>
                 </div>
               </div>
-              <span className="confidential-pill bg-[#f6f2f7] text-[#504534] text-[11.5px] font-semibold px-3 py-[5px] rounded-full whitespace-nowrap">100% Confidential</span>
+              <span className="confidential-pill bg-[#f6f2f7] text-[#504534] text-[11.5px] font-semibold px-3 py-[5px] rounded-full whitespace-nowrap">
+                100% Confidential
+              </span>
             </div>
 
             <form onSubmit={handleGenerate}>
               {/* Full Name */}
               <div className="form-field-group mb-[22px]">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
-                  <label htmlFor="fullName" className="field-label text-[15px] font-semibold text-[#1b1b1e]">
+                  <label
+                    htmlFor="fullName"
+                    className="field-label text-[15px] font-semibold text-[#1b1b1e]"
+                  >
                     Full Name
                   </label>
-                  <span className="field-helper text-[13px] text-[#7d5800]">As per birth certificate</span>
+                  <span className="field-helper text-[13px] text-[#7d5800]">
+                    As per birth certificate
+                  </span>
                 </div>
                 <div className="input-with-icon relative flex items-center">
-                  <Contact size={18} className="input-leading-icon absolute left-[14px] text-[#9c9183] pointer-events-none" />
+                  <Contact
+                    size={18}
+                    className="input-leading-icon absolute left-[14px] text-[#9c9183] pointer-events-none"
+                  />
                   <input
                     id="fullName"
                     type="text"
@@ -223,7 +253,9 @@ export default function KundliPage({ initialDetails = {} }) {
               {/* Gender */}
               <div className="form-field-group mb-[22px]">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
-                  <span className="field-label text-[15px] font-semibold text-[#1b1b1e]">Gender</span>
+                  <span className="field-label text-[15px] font-semibold text-[#1b1b1e]">
+                    Gender
+                  </span>
                 </div>
                 <div
                   className="gender-selector grid grid-cols-3 gap-3"
@@ -241,8 +273,12 @@ export default function KundliPage({ initialDetails = {} }) {
                         onClick={() => setGender(item)}
                         className={`gender-option h-[46px] flex items-center justify-center gap-2 rounded-full bg-[#fbf8fc] border border-[#e7e2d9] cursor-pointer text-[13.5px] font-semibold text-[#4b4236] transition-all duration-150 user-select-none hover:bg-white hover:border-[#d8cfc2] ${isSelected ? "is-selected bg-[#fcf8ee] border-[#7d5800] text-[#1b1b1e] shadow-[0_2px_8px_rgba(201,152,57,0.1)]" : ""}`}
                       >
-                        <span className={`radio-dot w-[14px] h-[14px] rounded-full border-[1.5px] flex items-center justify-center flex-shrink-0 transition-colors duration-150 ${isSelected ? "border-[#a76d09]" : "border-[#a89d8f]"}`}>
-                          {isSelected && <span className="radio-dot-inner w-[7px] h-[7px] rounded-full bg-[#a76d09]" />}
+                        <span
+                          className={`radio-dot w-[14px] h-[14px] rounded-full border-[1.5px] flex items-center justify-center flex-shrink-0 transition-colors duration-150 ${isSelected ? "border-[#a76d09]" : "border-[#a89d8f]"}`}
+                        >
+                          {isSelected && (
+                            <span className="radio-dot-inner w-[7px] h-[7px] rounded-full bg-[#a76d09]" />
+                          )}
                         </span>
                         <span>{item}</span>
                       </button>
@@ -254,7 +290,9 @@ export default function KundliPage({ initialDetails = {} }) {
               {/* Date of Birth */}
               <div className="form-field-group mb-[22px]">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
-                  <label className="field-label text-[15px] font-semibold text-[#1b1b1e]">Date of Birth</label>
+                  <label className="field-label text-[15px] font-semibold text-[#1b1b1e]">
+                    Date of Birth
+                  </label>
                 </div>
                 <div className="date-selector-row grid grid-cols-[1fr_1.35fr_1fr] gap-[10px]">
                   {/* Day */}
@@ -275,7 +313,10 @@ export default function KundliPage({ initialDetails = {} }) {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown size={16} className="select-chevron absolute right-3 text-[#8c8172] pointer-events-none" />
+                    <ChevronDown
+                      size={16}
+                      className="select-chevron absolute right-3 text-[#8c8172] pointer-events-none"
+                    />
                   </div>
 
                   {/* Month */}
@@ -296,7 +337,10 @@ export default function KundliPage({ initialDetails = {} }) {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown size={16} className="select-chevron absolute right-3 text-[#8c8172] pointer-events-none" />
+                    <ChevronDown
+                      size={16}
+                      className="select-chevron absolute right-3 text-[#8c8172] pointer-events-none"
+                    />
                   </div>
 
                   {/* Year */}
@@ -317,7 +361,10 @@ export default function KundliPage({ initialDetails = {} }) {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown size={16} className="select-chevron absolute right-3 text-[#8c8172] pointer-events-none" />
+                    <ChevronDown
+                      size={16}
+                      className="select-chevron absolute right-3 text-[#8c8172] pointer-events-none"
+                    />
                   </div>
                 </div>
               </div>
@@ -325,7 +372,10 @@ export default function KundliPage({ initialDetails = {} }) {
               {/* Time of Birth */}
               <div className="form-field-group mb-[22px]">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
-                  <label htmlFor="timeOfBirth" className="field-label text-[15px] font-semibold text-[#1b1b1e]">
+                  <label
+                    htmlFor="timeOfBirth"
+                    className="field-label text-[15px] font-semibold text-[#1b1b1e]"
+                  >
                     Time of Birth
                   </label>
                   <span className="field-helper text-[13px] text-[#7d5800]">
@@ -334,7 +384,10 @@ export default function KundliPage({ initialDetails = {} }) {
                 </div>
                 <div className="time-selector-row grid grid-cols-[1fr_110px] gap-3">
                   <div className="time-input-box relative flex items-center">
-                    <Clock size={17} className="input-leading-icon absolute left-[14px] text-[#9c9183] pointer-events-none" />
+                    <Clock
+                      size={17}
+                      className="input-leading-icon absolute left-[14px] text-[#9c9183] pointer-events-none"
+                    />
                     <input
                       id="timeOfBirth"
                       type="text"
@@ -354,7 +407,10 @@ export default function KundliPage({ initialDetails = {} }) {
                       <option value="AM">AM</option>
                       <option value="PM">PM</option>
                     </select>
-                    <ChevronDown size={16} className="select-chevron absolute right-3 text-[#8c8172] pointer-events-none" />
+                    <ChevronDown
+                      size={16}
+                      className="select-chevron absolute right-3 text-[#8c8172] pointer-events-none"
+                    />
                   </div>
                 </div>
               </div>
@@ -362,13 +418,19 @@ export default function KundliPage({ initialDetails = {} }) {
               {/* Place of Birth */}
               <div className="form-field-group mb-[22px]">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
-                  <label htmlFor="birthPlace" className="field-label text-[15px] font-semibold text-[#1b1b1e]">
+                  <label
+                    htmlFor="birthPlace"
+                    className="field-label text-[15px] font-semibold text-[#1b1b1e]"
+                  >
                     Place of Birth (Location)
                   </label>
                 </div>
                 <div className="location-input-container relative">
                   <div className="input-with-icon relative flex items-center">
-                    <MapPin size={18} className="input-leading-icon absolute left-[14px] text-[#9c9183] pointer-events-none" />
+                    <MapPin
+                      size={18}
+                      className="input-leading-icon absolute left-[14px] text-[#9c9183] pointer-events-none"
+                    />
                     <input
                       id="birthPlace"
                       type="text"
@@ -384,7 +446,10 @@ export default function KundliPage({ initialDetails = {} }) {
                       required
                     />
                     {selectedLocation && (
-                      <CheckCircle2 size={18} className="input-trailing-icon absolute right-[14px] text-[#8a7c6a] pointer-events-none" />
+                      <CheckCircle2
+                        size={18}
+                        className="input-trailing-icon absolute right-[14px] text-[#8a7c6a] pointer-events-none"
+                      />
                     )}
                   </div>
 
@@ -400,7 +465,9 @@ export default function KundliPage({ initialDetails = {} }) {
                           <div>
                             <strong>{item.city}</strong>
                             <div>
-                              <small className="text-[#8c8172] text-[11px]">{item.coords}</small>
+                              <small className="text-[#8c8172] text-[11px]">
+                                {item.coords}
+                              </small>
                             </div>
                           </div>
                           <span className="select-badge-text">Select</span>
@@ -413,14 +480,29 @@ export default function KundliPage({ initialDetails = {} }) {
 
               {/* Swiss Ephemeris Precision Box */}
               <div className="ephemeris-precision-card flex items-start gap-3 bg-[#f6f2f7cc] border border-[#d5c4ad4d] rounded-[48px] px-[18px] py-4 my-6 mb-[26px]">
-                <ShieldCheck size={22} className="ephemeris-icon text-[#695d4d] flex-shrink-0 mt-[2px]" />
+                <ShieldCheck
+                  size={22}
+                  className="ephemeris-icon text-[#695d4d] flex-shrink-0 mt-[2px]"
+                />
                 <div className="ephemeris-content">
-                  <h4 className="text-sm font-semibold text-[#1b1b1e] m-0 mb-[3px]">Swiss Ephemeris High Precision</h4>
-                  <p className="text-sm leading-[1.55] text-[#504534] m-0">Calculated using true ayanamsa</p>
-                  <p className="text-sm leading-[1.55] text-[#504534] m-0">positioning and precise</p>
-                  <p className="text-sm leading-[1.55] text-[#504534] m-0">geographic</p>
-                  <p className="text-sm leading-[1.55] text-[#504534] m-0">coordinates for absolute</p>
-                  <p className="text-sm leading-[1.55] text-[#504534] m-0">astrological accuracy.</p>
+                  <h4 className="text-sm font-semibold text-[#1b1b1e] m-0 mb-[3px]">
+                    Swiss Ephemeris High Precision
+                  </h4>
+                  <p className="text-sm leading-[1.55] text-[#504534] m-0">
+                    Calculated using true ayanamsa
+                  </p>
+                  <p className="text-sm leading-[1.55] text-[#504534] m-0">
+                    positioning and precise
+                  </p>
+                  <p className="text-sm leading-[1.55] text-[#504534] m-0">
+                    geographic
+                  </p>
+                  <p className="text-sm leading-[1.55] text-[#504534] m-0">
+                    coordinates for absolute
+                  </p>
+                  <p className="text-sm leading-[1.55] text-[#504534] m-0">
+                    astrological accuracy.
+                  </p>
                 </div>
               </div>
 
@@ -460,8 +542,15 @@ export default function KundliPage({ initialDetails = {} }) {
             aria-labelledby="features-title"
           >
             <header className="features-header mb-6">
-              <span className="features-eyebrow inline-block text-[11px] font-semibold tracking-[0.9px] text-[#7d5800] uppercase mb-[6px]">COMPREHENSIVE REPORT</span>
-              <h2 id="features-title" className="text-[32px] font-semibold text-[#1b1b1e] m-0 mb-2 tracking-[-0.015em]">What You'll Get in Your Kundli</h2>
+              <span className="features-eyebrow inline-block text-[11px] font-semibold tracking-[0.9px] text-[#7d5800] uppercase mb-[6px]">
+                COMPREHENSIVE REPORT
+              </span>
+              <h2
+                id="features-title"
+                className="text-[32px] font-semibold text-[#1b1b1e] m-0 mb-2 tracking-[-0.015em]"
+              >
+                What You&apos;ll Get in Your Kundli
+              </h2>
               <p className="text-base leading-[1.55] text-[#504534] m-0">
                 Your detailed 40+ page Vedic horoscope report covers all crucial
                 dimensions of life.
@@ -476,8 +565,12 @@ export default function KundliPage({ initialDetails = {} }) {
                   <LayoutGrid size={20} color="#7D5800" />
                 </div>
                 <div className="feature-card-body flex-1">
-                  <div className="feature-num-tag text-[11px] font-extrabold tracking-[0.7px] text-[#7d5800] uppercase mb-[3px]">01 • GEOMETRY</div>
-                  <h3 className="text-xl font-semibold text-[#1b1b1e] m-0 mb-[5px]">Birth Chart (Lagna Chart)</h3>
+                  <div className="feature-num-tag text-[11px] font-extrabold tracking-[0.7px] text-[#7d5800] uppercase mb-[3px]">
+                    01 • GEOMETRY
+                  </div>
+                  <h3 className="text-xl font-semibold text-[#1b1b1e] m-0 mb-[5px]">
+                    Birth Chart (Lagna Chart)
+                  </h3>
                   <p className="text-sm leading-[1.5] text-[#504534] m-0">
                     Detailed graphical representation of planetary placements in
                     the 12 houses at the exact moment of your birth.
@@ -491,8 +584,12 @@ export default function KundliPage({ initialDetails = {} }) {
                   <Globe2 size={20} color="#7D5800" />
                 </div>
                 <div className="feature-card-body flex-1">
-                  <div className="feature-num-tag text-[11px] font-extrabold tracking-[0.7px] text-[#7d5800] uppercase mb-[3px]">02 • GRAHAS</div>
-                  <h3 className="text-xl font-semibold text-[#1b1b1e] m-0 mb-[5px]">Planetary Positions</h3>
+                  <div className="feature-num-tag text-[11px] font-extrabold tracking-[0.7px] text-[#7d5800] uppercase mb-[3px]">
+                    02 • GRAHAS
+                  </div>
+                  <h3 className="text-xl font-semibold text-[#1b1b1e] m-0 mb-[5px]">
+                    Planetary Positions
+                  </h3>
                   <p className="text-sm leading-[1.5] text-[#504534] m-0">
                     Deep analysis of Sun, Moon, Mars, Mercury, Jupiter, Venus,
                     Saturn, Rahu, and Ketu along with degrees and dignity.
@@ -506,8 +603,12 @@ export default function KundliPage({ initialDetails = {} }) {
                   <Home size={20} color="#7D5800" />
                 </div>
                 <div className="feature-card-body flex-1">
-                  <div className="feature-num-tag text-[11px] font-extrabold tracking-[0.7px] text-[#7d5800] uppercase mb-[3px]">03 • DOMAINS</div>
-                  <h3 className="text-xl font-semibold text-[#1b1b1e] m-0 mb-[5px]">Houses & Bhavas</h3>
+                  <div className="feature-num-tag text-[11px] font-extrabold tracking-[0.7px] text-[#7d5800] uppercase mb-[3px]">
+                    03 • DOMAINS
+                  </div>
+                  <h3 className="text-xl font-semibold text-[#1b1b1e] m-0 mb-[5px]">
+                    Houses & Bhavas
+                  </h3>
                   <p className="text-sm leading-[1.5] text-[#504534] m-0">
                     Insights into wealth, career, marriage, education, and
                     health governed by the 12 distinct astrological houses.
@@ -521,8 +622,12 @@ export default function KundliPage({ initialDetails = {} }) {
                   <GraphPath size={20} color="#7D5800" />
                 </div>
                 <div className="feature-card-body flex-1">
-                  <div className="feature-num-tag text-[11px] font-extrabold tracking-[0.7px] text-[#7d5800] uppercase mb-[3px]">04 • TIMELINE</div>
-                  <h3 className="text-xl font-semibold text-[#1b1b1e] m-0 mb-[5px]">Dasha Analysis</h3>
+                  <div className="feature-num-tag text-[11px] font-extrabold tracking-[0.7px] text-[#7d5800] uppercase mb-[3px]">
+                    04 • TIMELINE
+                  </div>
+                  <h3 className="text-xl font-semibold text-[#1b1b1e] m-0 mb-[5px]">
+                    Dasha Analysis
+                  </h3>
                   <p className="text-sm leading-[1.5] text-[#504534] m-0">
                     Comprehensive planetary periods (Mahadasha and Antardasha)
                     guiding timing of major life events and opportunities.
@@ -537,7 +642,9 @@ export default function KundliPage({ initialDetails = {} }) {
                 <BadgeCheck size={20} />
               </div>
               <div className="trust-card-body">
-                <h4 className="text-[15px] font-semibold text-[#1b1b1e] m-0 mb-[2px]">Over 2.5 Million Kundlis Generated</h4>
+                <h4 className="text-[15px] font-semibold text-[#1b1b1e] m-0 mb-[2px]">
+                  Over 2.5 Million Kundlis Generated
+                </h4>
                 <p className="text-sm text-[#504534] m-0">
                   Trusted by Vedic scholars and seekers worldwide for absolute
                   calculation precision.

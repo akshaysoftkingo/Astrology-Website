@@ -10,7 +10,7 @@ const navLinks = [
   { name: "Talk to Astrologer", href: "/astrologers" },
   { name: "Horoscope", href: "/horoscope" },
   { name: "Kundli", href: "/kundli" },
-  { name: "Kundli Matching", href: "/matching" },
+  { name: "Kundli Matching", href: "/kundli-matching" },
   { name: "Puja", href: "/puja" },
   { name: "Store", href: "/store" },
 ];
@@ -41,7 +41,7 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className={`px-[18px] py-2 rounded-full text-sm font-semibold no-underline whitespace-nowrap transition-colors duration-150 ${pathname === link.href || (link.href === "/astrologers" && pathname.startsWith("/astrologers/")) || (link.href === "/kundli" && pathname.startsWith("/kundli/")) ? "bg-[#f2ae1e] text-[#2a1c00] hover:bg-[#f2ae1e]" : "text-[#5b4630] hover:bg-[#f2ae1e]/15"}`}
+              className={`px-[18px] py-2 rounded-full text-sm font-semibold no-underline whitespace-nowrap transition-colors duration-150 ${pathname === link.href || (link.href === "/astrologers" && pathname.startsWith("/astrologers/")) || (link.href === "/kundli" && pathname.startsWith("/kundli/")) || (link.href === "/kundli-matching" && pathname.startsWith("/kundli-matching/")) ? "bg-[#f2ae1e] text-[#2a1c00] hover:bg-[#f2ae1e]" : "text-[#5b4630] hover:bg-[#f2ae1e]/15"}`}
             >
               {link.name}
             </Link>
@@ -54,18 +54,27 @@ export default function Navbar() {
           <div className="flex items-center gap-2 py-[5px] pl-3 pr-[5px] bg-[#f6f2f8] border border-[#e9e2ee] rounded-full">
             <Wallet size={16} className="text-[#7a5200]" />
             <span className="text-sm font-bold text-[#2a2118]">₹250</span>
-            <button className="w-[30px] h-[30px] grid place-items-center rounded-full bg-[#f2ae1e] text-[#2a1c00] transition-transform duration-150 hover:scale-[1.08]" aria-label="Add funds">
+            <button
+              className="w-[30px] h-[30px] grid place-items-center rounded-full bg-[#f2ae1e] text-[#2a1c00] transition-transform duration-150 hover:scale-[1.08]"
+              aria-label="Add funds"
+            >
               <Plus size={16} />
             </button>
           </div>
 
           {/* Login/Signup */}
-          <Link href="/login" className="px-[22px] py-2.5 border border-[#c9b79a] rounded-full bg-white text-sm font-semibold text-[#1b1b1e] no-underline whitespace-nowrap transition-colors duration-150 hover:bg-[#fff8e8] hover:border-[#f2ae1e]">
+          <Link
+            href="/login"
+            className="px-[22px] py-2.5 border border-[#c9b79a] rounded-full bg-white text-sm font-semibold text-[#1b1b1e] no-underline whitespace-nowrap transition-colors duration-150 hover:bg-[#fff8e8] hover:border-[#f2ae1e]"
+          >
             Login/Signup
           </Link>
 
           {/* Profile */}
-          <button className="w-[50px] h-[50px] grid place-items-center rounded-full bg-[#7a5200] text-white" aria-label="Profile">
+          <button
+            className="w-[50px] h-[50px] grid place-items-center rounded-full bg-[#7a5200] text-white"
+            aria-label="Profile"
+          >
             <User size={20} color="#ffffff" />
           </button>
         </div>

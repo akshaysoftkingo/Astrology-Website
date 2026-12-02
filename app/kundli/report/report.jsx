@@ -645,6 +645,15 @@ export default function KundliReport({ details, editHref }) {
           </div>
         </header>
 
+        <aside
+          className="mb-6 rounded-2xl border border-[#f0d7a5] bg-[#fff8e9] px-4 py-3 text-[13px] leading-[1.5] text-[#6f5318]"
+          role="note"
+        >
+          <strong>Illustrative preview:</strong> The birth chart, planetary
+          placements, houses, and Dasha periods below are sample design data,
+          not calculations generated from these birth details.
+        </aside>
+
         <section className="kundli-report-particulars grid grid-cols-6 gap-0 mt-5 rounded-3xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] overflow-hidden" aria-label="Birth particulars">
           <div className="report-particular flex flex-col gap-[5px] px-[13px] py-[25px] border-b border-[#f0e8de]">
             <span className="text-base font-normal text-[#504534] uppercase tracking-[0.6px]">FULL NAME</span>

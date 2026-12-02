@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import KundliReport from "./report";
 
 export const metadata = {
@@ -11,7 +12,7 @@ function readParam(params, key, fallback = "") {
   return typeof value === "string" && value.trim() ? value.trim() : fallback;
 }
 
-export default async function Page({ searchParams }) {
+async function KundliReportContent({ searchParams }) {
   const params = await searchParams;
   const details = {
     name: readParam(params, "name", ""),
@@ -40,5 +41,20 @@ export default async function Page({ searchParams }) {
       details={details}
       editHref={`/kundli?${editParams.toString()}`}
     />
+  );
+}
+
+export default function Page({ searchParams }) {
+  return (
+    <Suspense
+      fallback={
+        <main
+          className="min-h-[60vh] px-8 pt-8 max-[760px]:px-[18px]"
+          aria-busy="true"
+        />
+      }
+    >
+      <KundliReportContent searchParams={searchParams} />
+    </Suspense>
   );
 }

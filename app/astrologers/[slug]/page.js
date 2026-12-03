@@ -1,9 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import {
-  directoryAstrologers,
-  directoryProfileDetails,
-} from "@/data/astrologers/directory";
+import { directoryAstrologers } from "@/data/astrologers/directory";
 import { directoryProfileDetails as profileDetails } from "@/data/astrologers/profiles";
 import AstrologerProfile from "./profile";
 

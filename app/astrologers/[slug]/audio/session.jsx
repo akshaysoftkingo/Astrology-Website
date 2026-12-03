@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   BadgeCheck,
-  Check,
   CircleCheck,
   IndianRupee,
   Lightbulb,

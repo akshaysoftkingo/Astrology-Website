@@ -3,32 +3,28 @@
 import { useState } from "react";
 
 import Link from "next/link";
-import Image from "next/image";
 
 import {
   ArrowRight,
   BadgeCheck,
-  CircleCheck,
   Compass,
   LockKeyhole,
   MoveRight,
   PhoneCall,
-  WandSparkles,
   Zap,
-  ZodiacAries,
-  ZodiacLeo,
-  ZodiacSagittarius,
   Phone,
   MessageCircleQuestionMark,
 } from "lucide-react";
 
-import SectionHeading from "../components/SectionHeading";
-import ServiceCard from "../components/ServiceCard";
-import AstrologerCard from "../components/AstrologerCard";
-import ZodiacCard from "../components/ZodiacCard";
-import ImageCard from "../components/ImageCard";
-import TrustCard from "../components/TrustCard";
-import TestimonialCard from "../components/TestimonialCard";
+import SectionHeading from "../components/homePage/SectionHeading";
+import ServiceCard from "../components/homePage/ServiceCard";
+import AstrologerCard from "../components/homePage/AstrologerCard";
+import ZodiacCard from "../components/horoscope/ZodiacCard";
+import ImageCard from "../components/homePage/ImageCard";
+import TrustCard from "../components/homePage/TrustCard";
+import TestimonialCard from "../components/homePage/TestimonialCard";
+import HeroIllustration from "../components/homePage/HeroIllustration";
+import KundliSection from "../components/homePage/KundliSection";
 
 import {
   services,
@@ -39,158 +35,6 @@ import {
 } from "@/data/homepage";
 import { featuredPujas } from "@/data/puja";
 import { products } from "@/data/store";
-
-function HeroIllustration() {
-  return (
-    <div className="hero-art" aria-label="Illustration of a Vedic birth chart">
-      <div className="chart-stage">
-        <Image
-          src="/images/birth-chart.svg"
-          alt="Vedic astrology birth chart"
-          width={468}
-          height={468}
-          className="birth-chart-image"
-          priority
-        />
-        <span className="orbit-label orbit-label--top">
-          <ZodiacAries size={12} /> Aries
-          <i />
-        </span>
-        <span className="orbit-label orbit-label--right">
-          <ZodiacLeo size={14} />
-          Leo
-          <i />
-        </span>
-        <span className="orbit-label orbit-label--bottom">
-          <ZodiacSagittarius size={12} />
-          Sagittarius
-          <i />
-        </span>
-      </div>
-      <div className="floating-astrologer">
-        <div className="floating-profile">
-          <div className="avatar avatar--three">
-            <Image
-              src="/images/acharya.svg"
-              width={500}
-              height={500}
-              alt="acharya"
-            />
-          </div>
-          <div>
-            <div className="flex items-center gap-1">
-              <span className="text-[#1B1B1E] font-semibold">Acharya Dev </span>
-              <span className="verified">
-                <BadgeCheck size={16} />
-              </span>
-            </div>
-            <p className="font-semibold">Vedic • 15+ Yrs Exp</p>
-            <div className="flex item-center">
-              <small>🟢 Online Now &nbsp;</small>
-              <p className="font-semibold"> ₹32/min</p>
-            </div>
-          </div>
-        </div>
-        <div className="floating-call">
-          <div className="flex item-center gap-1">
-            <PhoneCall size={13} className="phone-call" />
-            <p className="font-semibold"> ₹32/min</p>
-          </div>
-          <strong className="flex item-center gap-1">
-            <p>Connect</p>
-            <ArrowRight size={20} />
-          </strong>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function KundliSection() {
-  const [submitted, setSubmitted] = useState(false);
-  return (
-    <section className="kundli-panel" id="kundli">
-      <div className="kundli-copy">
-        <span className="pill">
-          <span>
-            <WandSparkles size={14} />
-          </span>{" "}
-          Parashara Vedic Engine
-        </span>
-        <h2 className="font-bold">Get Your Comprehensive Janam Kundli</h2>
-        <p>
-          Unlock deep insights into your planetary alignments, Vimshottari
-          Dasha, Mangal Dosha, Sadesati status, and career prospects formulated
-          through authentic Parashara Vedic calculations.
-        </p>
-        <div className="feature-list">
-          <span>
-            <CircleCheck size={100} />
-            Instant Birth Chart Calculation
-          </span>
-          <span>
-            <CircleCheck size={100} />
-            Dosha & Remedial Solutions
-          </span>
-          <span>
-            <CircleCheck size={100} />
-            Career & Wealth Timeline
-          </span>
-          <span>
-            <CircleCheck size={100} />
-            100% Free Detailed PDF Download
-          </span>
-        </div>
-      </div>
-      <form
-        className="kundli-form"
-        onSubmit={(event) => {
-          event.preventDefault();
-          setSubmitted(true);
-        }}
-      >
-        <h3 className="font-bold">
-          {submitted ? "Your Kundli request is ready" : "Enter Birth Details"}
-        </h3>
-        <p>
-          {submitted
-            ? "Thanks! Your birth details have been saved for this session."
-            : "Accurate time and coordinates ensure precise planetary degree placement"}
-        </p>
-        <label>
-          Full Name
-          <input required placeholder="e.g. Aryan Sharma" />
-        </label>
-        <div className="form-row">
-          <label>
-            Date of Birth
-            <input required type="date" name="dateOfBirth" />
-          </label>
-          <label>
-            Time of Birth
-            <span className="time-input-wrap">
-              <input
-                type="time"
-                name="timeOfBirth"
-                required
-                step="60"
-                className="w-full rounded-full bg-white px-4 py-3 text-sm text-gray-800 outline-none border border-gray-100"
-              />
-            </span>
-          </label>
-        </div>
-        <label>
-          Birth City / Place
-          <input required placeholder="e.g. New Delhi, India" />
-        </label>
-        <button className="button button--gold" type="submit">
-          {submitted ? "Request Submitted" : "Create Your Kundli"}
-          <ArrowRight size={16} />
-        </button>
-      </form>
-    </section>
-  );
-}
 
 export default function AstrologyHomePage() {
   const [filter, setFilter] = useState("All Experts");

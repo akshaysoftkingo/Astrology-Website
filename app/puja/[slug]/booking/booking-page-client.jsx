@@ -2,14 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  BadgeCheck,
-  CircleCheck,
-  LockKeyhole,
-  MapPin,
-  ShieldCheck,
-} from "lucide-react";
-import BookingForm, { ReviewBooking } from "./booking-form";
+import { BadgeCheck, LockKeyhole, MapPin, ShieldCheck } from "lucide-react";
+import BookingForm from "./booking-form";
+import ReviewBooking from "@/components/puja/ReviewBooking";
+import BookingProgressStep from "@/components/puja/BookingProgressStep";
+import SummaryRow from "@/components/puja/SummaryRow";
+import TrustItem from "@/components/puja/TrustItem";
 
 export default function BookingPageClient({ puja, price }) {
   const [stage, setStage] = useState(1);
@@ -179,55 +177,5 @@ export default function BookingPageClient({ puja, price }) {
         </aside>
       </div>
     </main>
-  );
-}
-
-function SummaryRow({ label, value, gold = false }) {
-  return (
-    <div className="flex items-start justify-between gap-4">
-      <span className="text-[#504534]">{label}</span>
-      <span
-        className={`text-right ${gold ? "font-medium text-[#90650a]" : "text-[var(--ink)]"}`}
-      >
-        {value}
-      </span>
-    </div>
-  );
-}
-
-function TrustItem({ children }) {
-  return (
-    <li className="flex items-center gap-2">
-      <CircleCheck
-        size={16}
-        fill="#90650a"
-        color="white"
-        className="shrink-0"
-      />
-      {children}
-    </li>
-  );
-}
-
-function BookingProgressStep({ number, title, state }) {
-  const active = state === "active";
-  return (
-    <li
-      className={`flex min-h-[68px] items-center gap-3 rounded-full px-4 py-2 ${active ? "border border-[#f3ae1c] bg-white shadow-sm" : "text-[#8f8983]"}`}
-    >
-      <span
-        className={`grid h-11 w-11 shrink-0 place-items-center rounded-full text-sm font-semibold ${active ? "bg-[#f3ae1c] text-[#604500]" : "bg-[#f0ecef]"}`}
-      >
-        {number}
-      </span>
-      <span>
-        <span
-          className={`block text-xs font-bold uppercase tracking-[0.1em] ${active ? "text-[#90650a]" : ""}`}
-        >
-          {active ? "Current Step" : "Pending"}
-        </span>
-        <strong className="text-sm sm:text-base">{title}</strong>
-      </span>
-    </li>
   );
 }

@@ -1,24 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import {
   BadgeCheck,
-  Bell,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   CircleCheck,
-  Hourglass,
   LockKeyhole,
-  MessageSquareText,
-  Phone,
   RefreshCcw,
   Search,
   ShieldCheck,
-  Star,
   Zap,
 } from "lucide-react";
 
@@ -27,103 +21,9 @@ import {
   directorySpecialties as specialties,
   directoryFilterOptions as filterOptions,
 } from "@/data/astrologers/directory";
+import ConsultantCard from "../../components/astrologers/ConsultantCard";
 
 import "./astrologers.css";
-
-function ConsultantCard({ person }) {
-  const [notice, setNotice] = useState("");
-  return (
-    <article className="directory-card min-w-0 p-[17px] bg-white border border-[#e9e9e9] shadow-[0_2px_5px_#211e2308] rounded-[20px]">
-      <Link
-        href={`/astrologers/${person.slug}`}
-        className="consultant-profile-link block text-inherit"
-      >
-        <div className="directory-card-top flex items-center justify-between mb-[13px]">
-          <span
-            className={`availability inline-flex items-center gap-[6px] rounded-full px-[10px] py-[3px] text-xs font-[650] ${person.online ? "bg-[#eafaf3] text-[#00845d]" : "is-offline bg-[#efebef] text-[#655d52] font-medium"}`}
-          >
-            <i className={`inline-block w-[7px] h-[7px] rounded-full ${person.online ? "bg-[#10b981]" : "bg-[#9c917f]"}`} />
-            {person.online ? "Online" : "Offline"}
-          </span>
-          <span className="experience-pill inline-flex items-center gap-[6px] rounded-full px-[10px] py-[3px] bg-[#f6f2f7] text-[#504534] text-xs font-[650]">
-            {person.experience}+ Yrs
-          </span>
-        </div>
-        <div className="consultant-info flex items-center gap-3 min-h-[66px]">
-          <Image
-            src={person.image}
-            className="consultant-avatar flex-none border-2 border-[#e5ad34] rounded-full object-cover"
-            width={60}
-            height={60}
-            alt="astrologer-image"
-          />
-          <div className="consultant-copy min-w-0">
-            <h2 className="flex items-center gap-1 m-0 text-base leading-[1.25] whitespace-nowrap font-bold">
-              {person.name} <BadgeCheck size={20} fill="currentColor" className="flex-none text-[#906500] stroke-white" />
-            </h2>
-            <p className="block overflow-hidden mt-[3px] text-[#504534] text-[13px] leading-[1.35] text-ellipsis whitespace-nowrap font-medium">
-              {person.specialty}
-            </p>
-            <small className="block overflow-hidden mt-[3px] text-[#8b7b67] text-xs leading-[1.35] text-ellipsis whitespace-nowrap font-medium">
-              {person.languages}
-            </small>
-          </div>
-        </div>
-        <div className="consultant-rating flex items-center justify-between gap-2 mt-[15px] rounded-full bg-[#f6f2f7] px-[11px] py-2 whitespace-nowrap">
-          <span className="inline-flex items-center gap-1 text-[13px]">
-            <Star size={17} fill="currentColor" className="text-[#f2ae1e]" />{" "}
-            <b>{person.rating.toFixed(1)}</b>{" "}
-            <small className="text-[#827561] text-[11px] font-medium mt-1">({person.reviews})</small>
-          </span>
-          <strong className="text-sm">
-            ₹{person.rate} <small className="text-[#827561] text-[11px] font-medium">/ min</small>
-          </strong>
-        </div>
-      </Link>
-      {person.online ? (
-        <div className="consultant-actions flex gap-2 mt-[18px]">
-          <Link href={`/astrologers/${person.slug}/chat`} className="inline-flex flex-1 items-center justify-center gap-[6px] min-w-0 border-0 rounded-full bg-[#f6f2f7] px-[7px] py-[9px] font-[650] no-underline cursor-pointer">
-            <MessageSquareText size={17} />
-            Chat
-          </Link>
-          <Link
-            href={`/astrologers/${person.slug}/audio`}
-            className="call-action inline-flex flex-1 items-center justify-center gap-[6px] min-w-0 border-0 rounded-full bg-[#f2ae1e] text-[#604500] px-[7px] py-[9px] font-[650] no-underline cursor-pointer"
-          >
-            <Phone size={17} />
-            Call
-          </Link>
-        </div>
-      ) : (
-        <div className="consultant-actions flex gap-2 mt-[18px]">
-          <button
-            onClick={() =>
-              setNotice(`${person.name} has been added to your queue`)
-            }
-            className="inline-flex flex-1 items-center justify-center gap-[6px] min-w-0 border-0 rounded-full bg-[#f6f2f7] px-[7px] py-[9px] font-[650] cursor-pointer"
-          >
-            <Hourglass size={17} />
-            Queue
-          </button>
-          <button
-            onClick={() =>
-              setNotice(`We'll notify you when ${person.name} is online`)
-            }
-            className="inline-flex flex-1 items-center justify-center gap-[6px] min-w-0 border-0 rounded-full bg-[#f6f2f7] px-[7px] py-[9px] font-[650] cursor-pointer"
-          >
-            <Bell size={17} />
-            Notify
-          </button>
-        </div>
-      )}
-      {notice && (
-        <p className="card-notice mt-[10px] text-[#00845d] text-[11px] text-center" role="status">
-          {notice}
-        </p>
-      )}
-    </article>
-  );
-}
 
 export default function AstrologersPage() {
   const [query, setQuery] = useState("");
@@ -197,14 +97,23 @@ export default function AstrologersPage() {
 
   return (
     <main className="directory-page w-full m-0 px-[max(40px,calc((100vw-1440px)/2))] pt-[49px] pb-[42px] bg-white text-[#211e23] border-b border-[#d5c4ad4d]">
-      <nav className="directory-breadcrumb flex items-center gap-[5px] mb-6 text-[#8b7b67] text-[13px]" aria-label="Breadcrumb">
-        <Link href="/" className="text-[#504534]">Home</Link>
+      <nav
+        className="directory-breadcrumb flex items-center gap-[5px] mb-6 text-[#8b7b67] text-[13px]"
+        aria-label="Breadcrumb"
+      >
+        <Link href="/" className="text-[#504534]">
+          Home
+        </Link>
         <span className="text-[#c7b99f]">/</span>
-        <strong className="text-[#1b1b1e] font-semibold">Talk to Astrologer</strong>
+        <strong className="text-[#1b1b1e] font-semibold">
+          Talk to Astrologer
+        </strong>
       </nav>
       <header className="directory-heading relative mb-[30px]">
         <div className="directory-title-line flex items-center gap-4 flex-wrap">
-          <h1 className="m-0 text-[40px] leading-[1.12] tracking-[-2px] font-bold">Talk to Astrologers</h1>
+          <h1 className="m-0 text-[40px] leading-[1.12] tracking-[-2px] font-bold">
+            Talk to Astrologers
+          </h1>
           <span className="available-count inline-flex items-center gap-[9px] rounded-full bg-[#ffdea966] px-[14px] py-2 text-[#312200] text-sm font-[650] whitespace-nowrap">
             <i className="inline-block w-[9px] h-[9px] rounded-full bg-[#10b981]" />
             540+ Astrologers Available
@@ -212,7 +121,10 @@ export default function AstrologersPage() {
         </div>
         <div className="trust-pills absolute right-0 top-1 flex gap-[10px]">
           <span className="inline-flex items-center gap-[9px] rounded-full bg-[#f6f2f7] px-[14px] py-2 text-[#504534] text-sm font-medium whitespace-nowrap">
-            <BadgeCheck size={22} className="trust-verified-badge text-[#906500] fill-[#906500] stroke-white" />
+            <BadgeCheck
+              size={22}
+              className="trust-verified-badge text-[#906500] fill-[#906500] stroke-white"
+            />
             100% Verified Profiles
           </span>
           <span className="inline-flex items-center gap-[9px] rounded-full bg-[#f6f2f7] px-[14px] py-2 text-[#504534] text-sm font-medium whitespace-nowrap">
@@ -227,7 +139,10 @@ export default function AstrologersPage() {
         </p>
       </header>
 
-      <section className="directory-filters p-5 bg-white" aria-label="Find astrologers">
+      <section
+        className="directory-filters p-5 bg-white"
+        aria-label="Find astrologers"
+      >
         <label className="directory-search flex items-center gap-[13px] h-[50px] px-[17px] rounded-full bg-[#f6f2f7] text-[#8b7b67]">
           <Search size={19} />
           <input
@@ -259,23 +174,35 @@ export default function AstrologersPage() {
                     <option key={option}>{option}</option>
                   ))}
                 </select>
-                <ChevronDown size={16} className="absolute top-3 right-[11px] text-[#827561] pointer-events-none" />
+                <ChevronDown
+                  size={16}
+                  className="absolute top-3 right-[11px] text-[#827561] pointer-events-none"
+                />
               </div>
             </label>
           ))}
         </div>
         <div className="filter-summary flex items-center justify-between gap-3 mt-[17px] text-[#827561] text-[13px]">
           <span>
-            Active Filters: <b className="ml-[7px] rounded-[30px] px-3 py-[3px] bg-[#eee9ef] text-[#211e23] font-semibold">{activeCount ? activeCount : "None"}</b>
+            Active Filters:{" "}
+            <b className="ml-[7px] rounded-[30px] px-3 py-[3px] bg-[#eee9ef] text-[#211e23] font-semibold">
+              {activeCount ? activeCount : "None"}
+            </b>
           </span>
-          <button onClick={resetFilters} className="inline-flex items-center gap-[5px] border-0 bg-transparent text-[#805900] font-[650] cursor-pointer">
+          <button
+            onClick={resetFilters}
+            className="inline-flex items-center gap-[5px] border-0 bg-transparent text-[#805900] font-[650] cursor-pointer"
+          >
             <RefreshCcw size={16} />
             Reset all filters
           </button>
         </div>
       </section>
 
-      <nav className="specialty-tabs flex gap-[14px] overflow-x-auto py-6 pb-3 scrollbar-thin" aria-label="Astrologer specialties">
+      <nav
+        className="specialty-tabs flex gap-[14px] overflow-x-auto py-6 pb-3 scrollbar-thin"
+        aria-label="Astrologer specialties"
+      >
         {specialties.map((item) => (
           <button
             key={item}
@@ -310,8 +237,13 @@ export default function AstrologersPage() {
         <div className="directory-empty grid justify-items-center px-5 py-[50px] border border-[#f0ebf0] bg-white text-[#71685c] text-center">
           <Search size={28} />
           <h2 className="mt-3 text-[#211e23]">No astrologers found</h2>
-          <p className="mt-[5px] mb-[15px]">Try changing your search or filters to see more consultants.</p>
-          <button onClick={resetFilters} className="border-0 rounded-[99px] bg-[#f2ae1e] px-[17px] py-[9px] font-[650] cursor-pointer">
+          <p className="mt-[5px] mb-[15px]">
+            Try changing your search or filters to see more consultants.
+          </p>
+          <button
+            onClick={resetFilters}
+            className="border-0 rounded-[99px] bg-[#f2ae1e] px-[17px] py-[9px] font-[650] cursor-pointer"
+          >
             Clear filters
           </button>
         </div>
@@ -342,10 +274,16 @@ export default function AstrologersPage() {
             </button>
           ))}
           <span>…</span>
-          <button onClick={() => setPage(12)} className="min-w-[38px] h-[38px] border-0 rounded-full bg-[#f6f2f7] px-[13px] py-0 cursor-pointer">
+          <button
+            onClick={() => setPage(12)}
+            className="min-w-[38px] h-[38px] border-0 rounded-full bg-[#f6f2f7] px-[13px] py-0 cursor-pointer"
+          >
             12
           </button>
-          <button onClick={() => setPage(Math.min(12, page + 1))} className="min-w-[38px] h-[38px] border-0 rounded-full bg-[#f6f2f7] px-[13px] py-0 cursor-pointer">
+          <button
+            onClick={() => setPage(Math.min(12, page + 1))}
+            className="min-w-[38px] h-[38px] border-0 rounded-full bg-[#f6f2f7] px-[13px] py-0 cursor-pointer"
+          >
             <div className="flex items-center gap-1 text-[#1B1B1E]">
               <p>Next</p>
               <ChevronRight size={15} className="mt-1" />
@@ -355,13 +293,21 @@ export default function AstrologersPage() {
       </div>
       <footer className="directory-assurance flex items-center justify-between gap-[18px] px-[18px] py-4 bg-[#f6f2f7] text-[#504534]">
         <span className="inline-flex items-center gap-2 text-[#1b1b1e]">
-          <CircleCheck size={22} fill="currentColor" color="#FFFFFF" className="text-[#906500]" />
+          <CircleCheck
+            size={22}
+            fill="currentColor"
+            color="#FFFFFF"
+            className="text-[#906500]"
+          />
           All consultations are 100% confidential. Money-back guarantee if
           unsatisfied.
         </span>
         <span className="inline-flex items-center gap-2">
           <div className="flex items-center gap-1">
-            <ShieldCheck size={15} className="item-shield text-[#d4c3a7] mt-1" />
+            <ShieldCheck
+              size={15}
+              className="item-shield text-[#d4c3a7] mt-1"
+            />
             <p>SSL 256-bit Secure</p>
           </div>
           <div className="flex items-center">

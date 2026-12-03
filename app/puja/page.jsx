@@ -12,9 +12,7 @@ import {
   Package,
   Clock,
   Users,
-  Star,
   Sparkles,
-  MapPin,
   ArrowRight,
   Church,
 } from "lucide-react";

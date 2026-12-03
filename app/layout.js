@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -17,7 +18,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} antialiased`}>
       <body>
-        <Navbar />
+        <Suspense fallback={<div className="h-16 bg-white" aria-hidden="true" />}>
+          <Navbar />
+        </Suspense>
         {children}
         <Footer />
       </body>

@@ -10,7 +10,9 @@ export function generateStaticParams() {
 
 async function ChatSessionContent({ params }) {
   const { slug } = await params;
-  const astrologer = directoryAstrologers.find((person) => person.slug === slug);
+  const astrologer = directoryAstrologers.find(
+    (person) => person.slug === slug,
+  );
 
   if (!astrologer) notFound();
 
@@ -24,7 +26,14 @@ async function ChatSessionContent({ params }) {
 
 export default function ChatSessionPage({ params }) {
   return (
-    <Suspense fallback={<main className="chat-session-loading" aria-label="Loading chat session" />}>
+    <Suspense
+      fallback={
+        <main
+          className="chat-session-loading"
+          aria-label="Loading chat session"
+        />
+      }
+    >
       <ChatSessionContent params={params} />
     </Suspense>
   );

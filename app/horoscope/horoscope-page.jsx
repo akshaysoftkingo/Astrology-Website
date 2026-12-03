@@ -12,83 +12,22 @@ import {
   Clock,
   Compass,
   Hash,
-  Heart,
-  HeartPulse,
   Palette,
   PhoneCall,
   Share2,
   Sparkles,
   Star,
-  TrendingUp,
-  Wallet,
 } from "lucide-react";
 
 import { signs } from "@/data/homepage";
-import { horoscopeLuckyDetails, rulingPlanets } from "@/data/horoscope";
+import { rulingPlanets } from "@/data/horoscope";
+import { buildForecast } from "@/utils/horoscope";
 
-import { zodiacIcons } from "@/components/ZodiacCard";
+import { zodiacIcons } from "@/components/horoscope/ZodiacCard";
 
 import { formatDate, localDateInputValue, moveDate } from "@/utils/date";
 
 import "./horoscope.css";
-
-function buildForecast(sign, index, period, date) {
-  const timeframe = period.toLowerCase();
-  const elementCopy = {
-    Fire: "Your natural initiative is strong, and a measured first step can turn today's momentum into lasting progress.",
-    Earth:
-      "Practical planning brings the clearest results. Focus on steady progress and give important decisions room to settle.",
-    Air: "Fresh conversations and flexible thinking open useful doors. Listen closely before committing to a new direction.",
-    Water:
-      "Trust your intuition while keeping your plans grounded. A little quiet reflection helps you find the right balance.",
-  };
-  return {
-    dateLabel: formatDate(date, {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }),
-    overview:
-      sign.name === "Aries"
-        ? "Today brings an intense wave of transformative energy for Aries natives. As Mars forms a powerful trine with Jupiter, your natural leadership and dynamic drive are amplified. You may encounter crucial decision points in professional spheres that require bold yet calculated moves. Trust your intuitive impulses, but remain grounded against impulsive overreactions in personal conversations. Evening hours favor peaceful retrospection and meditative alignment."
-        : `${timeframe === "daily" ? "Today" : `This ${timeframe}`} brings ${elementCopy[sign.element].toLowerCase()} ${sign.name} natives. ${sign.message} Keep your priorities clear and make space for thoughtful conversations, small, consistent choices can shape a more satisfying outcome.`,
-    categories: [
-      {
-        title: "Love & Relationships",
-        status: index % 3 === 0 ? "Favourable" : "Warm connections",
-        rating: index % 4 === 2 ? "4.0/5" : "4.5/5",
-        icon: Heart,
-        color: "rose",
-        text: "Romance takes an uplifting turn today. If committed, shared ambitions bring you closer to your partner. Single Aries couldexperience an unexpected spark through professional networking or spiritual circles.",
-      },
-      {
-        title: "Career & Business",
-        status: index % 3 === 1 ? "High momentum" : "Steady progress",
-        rating: index % 5 === 0 ? "4.5/5" : "4.0/5",
-        icon: TrendingUp,
-        color: "blue",
-        text: "Your workplace performance captures senior attention. High momentum allows you to clear pending projects smoothly. Entrepreneurs will find favorable terrain in closing partnership deals during afternoon hours.",
-      },
-      {
-        title: "Money & Finance",
-        status: index % 2 === 0 ? "Moderate" : "Promising",
-        rating: index % 3 === 0 ? "3.5/5" : "4.0/5",
-        icon: Wallet,
-        color: "green",
-        text: "Financial streams remain steady, but avoid speculative ventures or sudden high-ticket acquisitions today. Focus on long-term portfolio balancing and clearing outstanding utility liabilities.",
-      },
-      {
-        title: "Health & Wellness",
-        status: index % 2 === 0 ? "Balanced" : "Restore your energy",
-        rating: index % 4 === 0 ? "4.0/5" : "4.5/5",
-        icon: HeartPulse,
-        color: "purple",
-        text: "Vitality is strong, though minor muscular tension in the upper neck may occur due to hectic pacing. Incorporate light stretching and hydration to maintain equilibrium throughout the day.",
-      },
-    ],
-    lucky: horoscopeLuckyDetails[sign.name],
-  };
-}
 
 export default function HoroscopePage() {
   const [period, setPeriod] = useState("Daily");
@@ -163,8 +102,13 @@ export default function HoroscopePage() {
   return (
     <main className="horoscope-page min-h-screen px-10 pt-[58px] pb-[72px] bg-[#fbf8fc] text-[#1d1c20] border-b border-[#d5c4ad4d]">
       <div className="horoscope-container w-full max-w-[1440px] mx-auto">
-        <nav className="horoscope-breadcrumb flex items-center gap-2 mb-[25px] text-[#665b4b] text-sm" aria-label="Breadcrumb">
-          <Link href="/" className="text-[#504534] no-underline">Home</Link>
+        <nav
+          className="horoscope-breadcrumb flex items-center gap-2 mb-[25px] text-[#665b4b] text-sm"
+          aria-label="Breadcrumb"
+        >
+          <Link href="/" className="text-[#504534] no-underline">
+            Home
+          </Link>
           <ChevronRight size={17} className="text-[#8b795d]" />
           <strong className="text-[#1b1b1e] font-[650]">Horoscope</strong>
         </nav>
@@ -208,22 +152,32 @@ export default function HoroscopePage() {
         >
           {period === "Daily" ? (
             <>
-              <button onClick={() => selectRelativeDate(-1)} className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-transparent text-[#504534] text-sm font-semibold cursor-pointer hover:bg-[#ffffffaa]">
+              <button
+                onClick={() => selectRelativeDate(-1)}
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-transparent text-[#504534] text-sm font-semibold cursor-pointer hover:bg-[#ffffffaa]"
+              >
                 Yesterday
               </button>
               <button
                 className="horoscope-date-current inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-white text-[#1b1b1e] text-sm font-bold cursor-pointer"
                 onClick={() => setSelectedDate(new Date())}
               >
-                <i className="w-[9px] h-[9px] rounded-full bg-[#f3ae1c]" /> Today, {formatDate(today)}
+                <i className="w-[9px] h-[9px] rounded-full bg-[#f3ae1c]" />{" "}
+                Today, {formatDate(today)}
               </button>
-              <button onClick={() => selectRelativeDate(1)} className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-transparent text-[#504534] text-sm font-semibold cursor-pointer hover:bg-[#ffffffaa]">
+              <button
+                onClick={() => selectRelativeDate(1)}
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-transparent text-[#504534] text-sm font-semibold cursor-pointer hover:bg-[#ffffffaa]"
+              >
                 Tomorrow
               </button>
             </>
           ) : (
             <>
-              <button onClick={() => selectRelativeDate(-1)} className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-transparent text-[#504534] text-sm font-semibold cursor-pointer hover:bg-[#ffffffaa]">
+              <button
+                onClick={() => selectRelativeDate(-1)}
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-transparent text-[#504534] text-sm font-semibold cursor-pointer hover:bg-[#ffffffaa]"
+              >
                 <ChevronLeft size={17} /> Previous{" "}
                 {period === "Weekly" ? "Week" : "Month"}
               </button>
@@ -231,9 +185,13 @@ export default function HoroscopePage() {
                 className="horoscope-date-current inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-white text-[#1b1b1e] text-sm font-bold cursor-pointer"
                 onClick={() => setSelectedDate(new Date())}
               >
-                <i className="w-[9px] h-[9px] rounded-full bg-[#f3ae1c]" /> Current {period === "Weekly" ? "Week" : "Month"}
+                <i className="w-[9px] h-[9px] rounded-full bg-[#f3ae1c]" />{" "}
+                Current {period === "Weekly" ? "Week" : "Month"}
               </button>
-              <button onClick={() => selectRelativeDate(1)} className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-transparent text-[#504534] text-sm font-semibold cursor-pointer hover:bg-[#ffffffaa]">
+              <button
+                onClick={() => selectRelativeDate(1)}
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 border-0 rounded-full bg-transparent text-[#504534] text-sm font-semibold cursor-pointer hover:bg-[#ffffffaa]"
+              >
                 Next {period === "Weekly" ? "Week" : "Month"}{" "}
                 <ChevronRight size={17} />
               </button>
@@ -257,8 +215,15 @@ export default function HoroscopePage() {
           aria-labelledby="horoscope-sign-heading"
         >
           <div className="horoscope-section-heading flex items-center justify-between gap-4 mb-[22px] font-semibold">
-            <h2 id="horoscope-sign-heading" className="m-0 text-[28px] tracking-[-0.6px]">Select Your Zodiac Sign</h2>
-            <span className="text-[#504534] text-sm">Showing all 12 celestial houses</span>
+            <h2
+              id="horoscope-sign-heading"
+              className="m-0 text-[28px] tracking-[-0.6px]"
+            >
+              Select Your Zodiac Sign
+            </h2>
+            <span className="text-[#504534] text-sm">
+              Showing all 12 celestial houses
+            </span>
           </div>
           <div className="horoscope-sign-grid grid grid-cols-6 gap-4">
             {signs.map((item) => {
@@ -271,12 +236,16 @@ export default function HoroscopePage() {
                   onClick={() => setSelectedSign(item.name)}
                   aria-pressed={selected}
                 >
-                  <span className={`horoscope-sign-icon grid w-[58px] h-[58px] place-items-center rounded-full ${selected ? "bg-[#fff1d0] text-[#946900]" : "bg-[#f0ebf1] text-[#66573c]"}`}>
+                  <span
+                    className={`horoscope-sign-icon grid w-[58px] h-[58px] place-items-center rounded-full ${selected ? "bg-[#fff1d0] text-[#946900]" : "bg-[#f0ebf1] text-[#66573c]"}`}
+                  >
                     <Icon size={28} strokeWidth={1.8} />
                   </span>
                   <strong className="text-xl leading-[1.1]">{item.name}</strong>
                   <small className="flex items-center gap-[7px] text-[#504534] text-[11px] font-semibold tracking-[0.5px] uppercase whitespace-nowrap">
-                    {item.element} <i className="w-[5px] h-[5px] rounded-full bg-[#b9b0aa]" /> {rulingPlanets[item.name]}
+                    {item.element}{" "}
+                    <i className="w-[5px] h-[5px] rounded-full bg-[#b9b0aa]" />{" "}
+                    {rulingPlanets[item.name]}
                   </small>
                 </button>
               );
@@ -299,12 +268,23 @@ export default function HoroscopePage() {
                 </span>
               </div>
               <p className="flex items-center flex-wrap gap-2 mt-[7px] text-[#504534] text-base">
-                Ruling Planet: <strong className="text-[#242126]">{rulingPlanets[sign.name]}</strong>
-                <i className="w-px h-[17px] mx-1 bg-[#d5c8b9]" /> Element: <strong className="text-[#242126]">{sign.element}</strong>
+                Ruling Planet:{" "}
+                <strong className="text-[#242126]">
+                  {rulingPlanets[sign.name]}
+                </strong>
+                <i className="w-px h-[17px] mx-1 bg-[#d5c8b9]" /> Element:{" "}
+                <strong className="text-[#242126]">{sign.element}</strong>
               </p>
             </div>
-            <button className="horoscope-share-button inline-flex flex-[0_0_auto] items-center justify-center gap-[9px] min-h-[48px] ml-auto px-[22px] border-0 rounded-full bg-[#f6f2f7] text-[#28252a] text-sm font-[650] cursor-pointer" onClick={shareForecast}>
-              {copied ? <Check size={18} className="text-[#8b6200]" /> : <Share2 size={18} className="text-[#8b6200]" />}
+            <button
+              className="horoscope-share-button inline-flex flex-[0_0_auto] items-center justify-center gap-[9px] min-h-[48px] ml-auto px-[22px] border-0 rounded-full bg-[#f6f2f7] text-[#28252a] text-sm font-[650] cursor-pointer"
+              onClick={shareForecast}
+            >
+              {copied ? (
+                <Check size={18} className="text-[#8b6200]" />
+              ) : (
+                <Share2 size={18} className="text-[#8b6200]" />
+              )}
               {copied ? "Copied" : "Share Horoscope"}
             </button>
           </header>
@@ -313,34 +293,57 @@ export default function HoroscopePage() {
               <span className="grid w-[48px] h-[48px] row-span-2 place-items-center rounded-full bg-[#efae2433] text-[#8b6200]">
                 <Hash size={21} color="#7D5800" />
               </span>
-              <small className="text-[#6c604d] text-[11px] font-bold tracking-[0.6px] uppercase">Lucky Number</small>
-              <strong className="text-base leading-[1.25]">{forecast.lucky.number}</strong>
+              <small className="text-[#6c604d] text-[11px] font-bold tracking-[0.6px] uppercase">
+                Lucky Number
+              </small>
+              <strong className="text-base leading-[1.25]">
+                {forecast.lucky.number}
+              </strong>
             </div>
             <div className="grid min-h-[105px] grid-cols-[50px_minmax(0,1fr)] grid-rows-[auto_auto] content-center items-center gap-x-3 px-[18px] py-[15px] rounded-full bg-[#f6f2f7b2]">
-              <span className="lucky-color-dot grid w-[48px] h-[48px] row-span-2 place-items-center rounded-full bg-[#efae2433] text-[#8b6200]" style={{ "--lucky-color": forecast.lucky.color }}>
+              <span
+                className="lucky-color-dot grid w-[48px] h-[48px] row-span-2 place-items-center rounded-full bg-[#efae2433] text-[#8b6200]"
+                style={{ "--lucky-color": forecast.lucky.color }}
+              >
                 <Palette size={21} color="#7D5800" />
               </span>
-              <small className="text-[#6c604d] text-[11px] font-bold tracking-[0.6px] uppercase">Lucky Colour</small>
-              <strong className="text-base leading-[1.25]">{forecast.lucky.color}</strong>
+              <small className="text-[#6c604d] text-[11px] font-bold tracking-[0.6px] uppercase">
+                Lucky Colour
+              </small>
+              <strong className="text-base leading-[1.25]">
+                {forecast.lucky.color}
+              </strong>
             </div>
             <div className="grid min-h-[105px] grid-cols-[50px_minmax(0,1fr)] grid-rows-[auto_auto] content-center items-center gap-x-3 px-[18px] py-[15px] rounded-full bg-[#f6f2f7b2]">
               <span className="grid w-[48px] h-[48px] row-span-2 place-items-center rounded-full bg-[#efae2433] text-[#8b6200]">
                 <Clock size={21} />
               </span>
-              <small className="text-[#6c604d] text-[11px] font-bold tracking-[0.6px] uppercase">Auspicious Time</small>
-              <strong className="text-base leading-[1.25]">{forecast.lucky.time}</strong>
+              <small className="text-[#6c604d] text-[11px] font-bold tracking-[0.6px] uppercase">
+                Auspicious Time
+              </small>
+              <strong className="text-base leading-[1.25]">
+                {forecast.lucky.time}
+              </strong>
             </div>
             <div className="grid min-h-[105px] grid-cols-[50px_minmax(0,1fr)] grid-rows-[auto_auto] content-center items-center gap-x-3 px-[18px] py-[15px] rounded-full bg-[#f6f2f7b2]">
               <span className="grid w-[48px] h-[48px] row-span-2 place-items-center rounded-full bg-[#efae2433] text-[#8b6200]">
                 <Compass size={21} />
               </span>
-              <small className="text-[#6c604d] text-[11px] font-bold tracking-[0.6px] uppercase">Favourable Direction</small>
-              <strong className="text-base leading-[1.25]">{forecast.lucky.direction}</strong>
+              <small className="text-[#6c604d] text-[11px] font-bold tracking-[0.6px] uppercase">
+                Favourable Direction
+              </small>
+              <strong className="text-base leading-[1.25]">
+                {forecast.lucky.direction}
+              </strong>
             </div>
           </div>
           <section className="horoscope-overview mb-7">
-            <h3 className="m-0 mb-[13px] text-[22px] font-semibold">General Transit Overview</h3>
-            <p className="m-0 text-[#504534] text-[17px] leading-[1.75]">{forecast.overview}</p>
+            <h3 className="m-0 mb-[13px] text-[22px] font-semibold">
+              General Transit Overview
+            </h3>
+            <p className="m-0 text-[#504534] text-[17px] leading-[1.75]">
+              {forecast.overview}
+            </p>
           </section>
           <div className="horoscope-category-grid grid grid-cols-2 gap-4">
             {forecast.categories.map((category) => {
@@ -358,13 +361,18 @@ export default function HoroscopePage() {
                     </span>
                     <div>
                       <h3 className="text-xl font-bold">{category.title}</h3>
-                      <strong className="text-[#7d5800] text-xs">{category.status}</strong>
+                      <strong className="text-[#7d5800] text-xs">
+                        {category.status}
+                      </strong>
                     </div>
                     <span className="horoscope-score inline-flex items-center gap-[5px] ml-auto px-[10px] py-[7px] rounded-full bg-white text-sm font-bold whitespace-nowrap">
-                      <Star size={15} className="text-[#e99e00]" /> {category.rating}
+                      <Star size={15} className="text-[#e99e00]" />{" "}
+                      {category.rating}
                     </span>
                   </div>
-                  <p className="mt-4 text-[#504534] text-sm leading-[1.7]">{category.text}</p>
+                  <p className="mt-4 text-[#504534] text-sm leading-[1.7]">
+                    {category.text}
+                  </p>
                 </section>
               );
             })}
@@ -376,13 +384,18 @@ export default function HoroscopePage() {
             <BookOpenText size={30} />
           </span>
           <div>
-            <h2 className="m-0 mb-[5px] text-[32px] tracking-[-0.5px] font-bold">Need Personalised Guidance for Your Kundli?</h2>
+            <h2 className="m-0 mb-[5px] text-[32px] tracking-[-0.5px] font-bold">
+              Need Personalised Guidance for Your Kundli?
+            </h2>
             <p className="m-0 text-[#504534] text-base">
               Connect directly with India&apos;s top certified Vedic astrologers
               for deep 1-on-1 consultations.
             </p>
           </div>
-          <Link href="/astrologers" className="inline-flex flex-[0_0_auto] items-center justify-center gap-[9px] min-h-[54px] ml-auto px-[22px] rounded-full bg-[#efae24] text-[#624400] font-bold no-underline">
+          <Link
+            href="/astrologers"
+            className="inline-flex flex-[0_0_auto] items-center justify-center gap-[9px] min-h-[54px] ml-auto px-[22px] rounded-full bg-[#efae24] text-[#624400] font-bold no-underline"
+          >
             <PhoneCall size={18} /> Talk to an Astrologer{" "}
           </Link>
         </section>

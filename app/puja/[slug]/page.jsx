@@ -289,13 +289,13 @@ async function PujaDetailsContent({ params }) {
             </div>
           </div>
 
-          <button
-            type="button"
-            className="flex w-full items-center justify-center gap-2 rounded-full border-0 bg-[var(--gold)] px-5 mt-4 py-3 text-[12px] font-bold text-[#604500] transition-colors hover:bg-[#e09e1e]"
+          <Link
+            href={`/puja/${slug}/booking`}
+            className="flex w-full items-center justify-center gap-2 rounded-full border-0 bg-[var(--gold)] px-5 mt-4 py-3 text-[12px] font-bold text-[#604500]"
           >
             <Sparkles size={14} />
             Book This Puja Now
-          </button>
+          </Link>
           <p className="mb-0 mt-2 text-center text-[11px] text-[#504534]">
             Includes Sankalp video recording, photographs & courier prasad box.
           </p>

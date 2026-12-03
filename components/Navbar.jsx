@@ -12,7 +12,7 @@ const navLinks = [
   { name: "Kundli", href: "/kundli" },
   { name: "Kundli Matching", href: "/kundli-matching" },
   { name: "Puja", href: "/puja" },
-  { name: "Store", href: "/store" },
+  { name: "Store", href: "/#store" },
 ];
 
 export default function Navbar() {

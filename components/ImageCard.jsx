@@ -28,7 +28,10 @@ export default function ImageCard({ item, kind }) {
                 <small>Dakshina</small>
                 <strong>{item.price}</strong>
               </div>
-              <Link className="button button--gold" href="#contact">
+              <Link
+                className="button button--gold"
+                href={item.slug ? `/puja/${item.slug}` : "#contact"}
+              >
                 View Details &amp; Book
               </Link>
             </div>

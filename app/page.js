@@ -231,7 +231,7 @@ export default function AstrologyHomePage() {
             <div className="hero-actions">
               <Link
                 className="button button--gold button--large"
-                href="#experts"
+                href="/astrologers"
               >
                 <PhoneCall size={18} />
                 Talk to an Astrologer
@@ -297,7 +297,10 @@ export default function AstrologyHomePage() {
           <SectionHeading
             title="Talk to Our Expert Astrologers"
             description="Consult top-rated verified astrologers online via real-time text chat or direct audio call"
-            action={{ label: "View All 1,500+ Astrologers", href: "#experts" }}
+            action={{
+              label: "View All 1,500+ Astrologers",
+              href: "/astrologers",
+            }}
           />
           <div
             className="filter-row"
@@ -370,7 +373,7 @@ export default function AstrologyHomePage() {
             title="Book Vedic Pujas & Sacred Rituals"
             description="Personalized rituals performed by experienced priests at holy temples with your name and sankalp"
             descriptionNoWrap
-            action={{ label: "View All 24+ Temple Pujas", href: "#pujas" }}
+            action={{ label: "View All 24+ Temple Pujas", href: "/puja" }}
           />
           <div className="puja-grid" id="pujas">
             {featuredPujas.slice(0, 3).map((item) => (
@@ -446,7 +449,7 @@ export default function AstrologyHomePage() {
             or chat
           </span>
         </div>
-        <Link className="button button--gold" href="#experts">
+        <Link className="button button--gold" href="/astrologers">
           <Phone size={18} />
           Start Consultation
         </Link>

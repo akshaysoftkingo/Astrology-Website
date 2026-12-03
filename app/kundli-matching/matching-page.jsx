@@ -323,7 +323,7 @@ function MatchingPageContent({ initialPartners: partnerDetails, showReport }) {
             </p>
             <div className="flex shrink-0 items-center gap-[10px] max-[650px]:w-full max-[390px]:flex-col-reverse max-[390px]:items-stretch">
               <button
-                className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-[7px] rounded-full border border-[#e9e1d8] bg-white px-4 font-sans text-[13px] font-bold text-[#51483d] transition-colors duration-150 hover:bg-[#faf7f2] max-[650px]:px-[13px] max-[390px]:w-full"
+                className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-[7px] rounded-full border border-[#e9e1d8] bg-white px-4 font-sans text-[13px] font-bold text-[#51483d] max-[650px]:px-[13px] max-[390px]:w-full"
                 type="button"
                 onClick={resetForm}
               >
@@ -331,7 +331,7 @@ function MatchingPageContent({ initialPartners: partnerDetails, showReport }) {
                 Reset Details
               </button>
               <button
-                className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-[7px] rounded-full border border-[#f3ae1c] bg-[#f3ae1c] px-4 font-sans text-[13px] font-bold text-[#302200] transition-[background,transform] duration-150 hover:-translate-y-px hover:bg-[#edaa19] max-[650px]:px-3 max-[390px]:w-full"
+                className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-[7px] rounded-full border border-[#f3ae1c] bg-[#f3ae1c] px-4 font-sans text-[13px] font-bold text-[#302200] max-[650px]:px-3 max-[390px]:w-full"
                 type="submit"
               >
                 Check Kundli Compatibility

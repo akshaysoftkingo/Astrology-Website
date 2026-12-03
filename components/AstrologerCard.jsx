@@ -34,11 +34,17 @@ export default function AstrologerCard({ astrologer }) {
         </strong>
       </div>
       <div className="expert-actions">
-        <Link className="button button--soft" href="#contact">
+        <Link
+          className="button button--soft"
+          href={`/astrologers/${astrologer.slug}/chat`}
+        >
           <MessageSquareText size={18} />
           Chat Now
         </Link>
-        <Link className="button button--gold" href="#contact">
+        <Link
+          className="button button--gold"
+          href={`/astrologers/${astrologer.slug}/audio`}
+        >
           <Phone size={18} />
           Call Now
         </Link>

@@ -236,7 +236,7 @@ export default function PujaPage() {
                   </span>
                   <Link
                     href={`/puja/${puja.slug}`}
-                    className="rounded-full bg-[var(--gold)] px-4 py-2 text-sm font-semibold text-[#604500] no-underline transition-colors hover:bg-[#e09e1e] flex items-center gap-2 whitespace-nowrap"
+                    className="rounded-full bg-[var(--gold)] px-4 py-2 text-sm font-semibold text-[#604500] no-underline flex items-center gap-2 whitespace-nowrap"
                   >
                     View Details
                     <ArrowRight size={14} />
@@ -283,7 +283,7 @@ export default function PujaPage() {
                         <Clock size={16} aria-hidden="true" />
                         {puja.duration}
                       </span>
-                      <button className="rounded-full border-0 bg-[#eee9ed] px-6 py-3 text-[12px] font-medium text-[#211e23] transition-colors hover:bg-[#e6e1e5] max-[650px]:px-5 max-[650px]:py-2.5 max-[650px]:text-[10px]">
+                      <button className="rounded-full border-0 bg-[#eee9ed] px-6 py-3 text-[12px] font-medium text-[#211e23] max-[650px]:px-5 max-[650px]:py-2.5 max-[650px]:text-[10px]">
                         Book Puja
                       </button>
                     </div>

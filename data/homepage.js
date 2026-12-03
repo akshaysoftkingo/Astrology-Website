@@ -7,6 +7,7 @@ export const services = [
     meta: "1,500+ Experts Active",
     cta: "Consult Now",
     popular: true,
+    href: "/astrologers",
   },
   {
     icon: "sun",
@@ -16,6 +17,7 @@ export const services = [
       "Accurate daily, weekly & monthly astrological forecasts for all 12 sun and moon zodiac signs.",
     meta: "Today's Prediction",
     cta: "Check Sign",
+    href: "/horoscope",
   },
   {
     icon: "hash",
@@ -25,6 +27,7 @@ export const services = [
       "In-depth Janam Kundli with detailed dosha analysis, Vimshottari Dasha calculations & gemstone guide.",
     meta: "100% Free Report",
     cta: "Generate Kundli",
+    href: "/kundli",
   },
   {
     icon: "heart",
@@ -33,6 +36,7 @@ export const services = [
       "Detailed 36 Ashtakoot Guna Milan compatibility score with Mangal dosha checks for a harmonious marriage.",
     meta: "Marriage Analysis",
     cta: "Match Now",
+    href: "/kundli-matching",
   },
   {
     icon: "flame",
@@ -42,6 +46,7 @@ export const services = [
       "Vedic rituals and authentic sankalp performed in your name by experienced priests at certified mandirs.",
     meta: "Sacred Mandirs",
     cta: "Book Ritual",
+    href: "/puja",
   },
   {
     icon: "gem",
@@ -51,11 +56,13 @@ export const services = [
       "Energized certified natural gemstones, genuine Nepali rudraksha beads, and sacred energized copper yantras.",
     meta: "100% Certified Lab",
     cta: "Visit Store",
+    href: "/#store",
   },
 ];
 
 export const astrologers = [
   {
+    slug: "pt-radheshyam",
     name: "Pt. Radheshyam",
     image: "/images/expert-1.svg",
     specialty: "Vedic & KP Astrology",
@@ -65,6 +72,7 @@ export const astrologers = [
     rate: 35,
   },
   {
+    slug: "acharya-meenakshi",
     name: "Acharya Meenakshi",
     image: "/images/expert-2.svg",
     specialty: "Tarot & Relationship Guide",
@@ -74,6 +82,7 @@ export const astrologers = [
     rate: 40,
   },
   {
+    slug: "dr-arvind-shastri",
     name: "Dr. Arvind Shastri",
     image: "/images/expert-3.svg",
     specialty: "Career, Wealth & Vedic",
@@ -83,6 +92,7 @@ export const astrologers = [
     rate: 50,
   },
   {
+    slug: "shrimati-sunita-devi",
     name: "Shrimati Sunita",
     image: "/images/expert-4.svg",
     specialty: "Numerology & Kundli Milan",

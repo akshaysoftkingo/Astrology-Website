@@ -62,12 +62,12 @@ export default function AstrologyHomePage() {
             <div className="rating-pill">
               <span>★</span> Rated 4.9/5 by 2.5M+ Seekers across India
             </div>
-            <h1 className="text-[20px]">
+            <h1 className="page-title text-[20px]">
               Find Clarity and
               <br />
               Guidance for Your Life
             </h1>
-            <p className="text-[40px]">
+            <p className="page-description">
               Connect with certified Vedic astrologers, Tarot readers, and
               Numerologists for authentic 1-on-1 private consultations. Get
               personalized answers to career, love, health, and life decisions.

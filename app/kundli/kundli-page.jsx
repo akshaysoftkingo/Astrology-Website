@@ -8,6 +8,7 @@ import {
   BadgeCheck,
   CalendarDays,
   CheckCircle2,
+  ChevronRight,
   ChevronDown,
   Clock,
   Contact,
@@ -88,12 +89,12 @@ export default function KundliPage({ initialDetails = {} }) {
   };
 
   return (
-    <main className="kundli-page min-h-screen px-8 pt-8 pb-20 bg-[#fbf8fc] text-[#1b1b1e] font-inter border-b border-[#d5c4ad4d]">
-      <div className="kundli-container w-full max-w-[1428px] mx-auto">
+    <main className="kundli-page min-h-screen px-10 max-[1100px]:px-6 pt-12 max-[1100px]:pt-8 max-[760px]:pt-6 pb-20 bg-[#fbf8fc] text-[#1b1b1e] font-inter border-b border-[#d5c4ad4d]">
+      <div className="kundli-container w-full max-w-[1560px] mx-auto">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="kundli-breadcrumb flex items-center gap-2 text-[13.5px] text-[#7a7062] mb-7"
+          className="page-breadcrumb kundli-breadcrumb flex items-center gap-2 text-[13.5px] text-[#7a7062] mb-5"
         >
           <Link
             href="/"
@@ -101,20 +102,20 @@ export default function KundliPage({ initialDetails = {} }) {
           >
             Home
           </Link>
-          <span className="sep text-[#a89d8f] text-[13px]">/</span>
+          <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
           <span className="current text-[#504534] font-normal">Kundli</span>
         </nav>
 
         {/* Top Header / Eyebrow */}
-        <header className="kundli-intro mb-9">
+        <header className="kundli-intro mb-6">
           <div className="kundli-engine-badge inline-flex items-center gap-[7px] bg-[#efa22433] text-[#7d5800] px-[14px] py-[5px] rounded-full text-[11.5px] tracking-[0.8px] uppercase mb-[14px] border border-[rgba(242,174,30,0.22)]">
             <Sparkles size={13} className="text-[#c5860d]" />
             <span>VEDIC ASTROLOGY ENGINE V4.2</span>
           </div>
-          <h1 className="kundli-title text-[clamp(32px,3.8vw,42px)] font-extrabold text-[#1b1b1e] leading-[1.15] tracking-[-0.025em] m-0 mb-3">
+          <h1 className="page-title kundli-title text-[clamp(32px,3.8vw,42px)] font-extrabold text-[#1b1b1e] leading-[1.15] tracking-[-0.025em] m-0 mb-3">
             Create Your Birth Kundli
           </h1>
-          <p className="kundli-subtitle text-[15px] leading-[1.6] text-[#504534] max-w-[660px] m-0">
+          <p className="page-description kundli-subtitle max-w-[660px] m-0">
             Generate your precise Janam Kundli based on authentic Vedic
             calculations, Lahiri Ayanamsa, and exact ephemeris coordinates for
             profound life insights.
@@ -122,14 +123,14 @@ export default function KundliPage({ initialDetails = {} }) {
         </header>
 
         {/* Main 2-Column Grid */}
-        <div className="kundli-main-grid grid grid-cols-[1.12fr_0.88fr] gap-[45px] items-start">
+        <div className="kundli-main-grid grid grid-cols-[1.12fr_0.88fr] gap-8 items-start">
           {/* Left Column: Form Card */}
           <section
-            className="birth-particulars-card bg-white rounded-[32px] border border-[#eee8df] p-[34px] shadow-[0_6px_28px_-6px_rgba(45,33,20,0.04)]"
+            className="birth-particulars-card bg-white rounded-[28px] border border-[#eee8df] p-[26px] shadow-[0_6px_28px_-6px_rgba(45,33,20,0.04)]"
             aria-labelledby="form-card-title"
           >
             {/* Header of Form */}
-            <div className="card-header-row flex items-center justify-between gap-4 mb-7">
+            <div className="card-header-row flex items-center justify-between gap-4 mb-5">
               <div className="header-left-meta flex items-center gap-[14px]">
                 <div className="calendar-icon-box w-11 h-11 rounded-full bg-[#efa2244d] flex items-center justify-center text-[#7d5800] flex-shrink-0">
                   <CalendarDays size={20} />
@@ -153,7 +154,7 @@ export default function KundliPage({ initialDetails = {} }) {
 
             <form onSubmit={handleGenerate}>
               {/* Full Name */}
-              <div className="form-field-group mb-[22px]">
+              <div className="form-field-group mb-4">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
                   <label
                     htmlFor="fullName"
@@ -177,13 +178,13 @@ export default function KundliPage({ initialDetails = {} }) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Enter your name"
-                    className="kundli-input w-full h-12 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-11 pr-4 text-sm text-[#1b1b1e] font-medium outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
+                    className="kundli-input w-full h-11 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-11 pr-4 text-sm text-[#1b1b1e] font-medium outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
                   />
                 </div>
               </div>
 
               {/* Gender */}
-              <div className="form-field-group mb-[22px]">
+              <div className="form-field-group mb-4">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
                   <span className="field-label text-[15px] font-semibold text-[#1b1b1e]">
                     Gender
@@ -203,7 +204,7 @@ export default function KundliPage({ initialDetails = {} }) {
                         role="radio"
                         aria-checked={isSelected}
                         onClick={() => setGender(item)}
-                        className={`gender-option h-[46px] flex items-center justify-center gap-2 rounded-full bg-[#fbf8fc] border border-[#e7e2d9] cursor-pointer text-[13.5px] font-semibold text-[#4b4236] transition-all duration-150 user-select-none hover:bg-white hover:border-[#d8cfc2] ${isSelected ? "is-selected bg-[#fcf8ee] border-[#7d5800] text-[#1b1b1e] shadow-[0_2px_8px_rgba(201,152,57,0.1)]" : ""}`}
+                        className={`gender-option h-[42px] flex items-center justify-center gap-2 rounded-full bg-[#fbf8fc] border border-[#e7e2d9] cursor-pointer text-[13.5px] font-semibold text-[#4b4236] transition-all duration-150 user-select-none hover:bg-white hover:border-[#d8cfc2] ${isSelected ? "is-selected bg-[#fcf8ee] border-[#7d5800] text-[#1b1b1e] shadow-[0_2px_8px_rgba(201,152,57,0.1)]" : ""}`}
                       >
                         <span
                           className={`radio-dot w-[14px] h-[14px] rounded-full border-[1.5px] flex items-center justify-center flex-shrink-0 transition-colors duration-150 ${isSelected ? "border-[#a76d09]" : "border-[#a89d8f]"}`}
@@ -220,7 +221,7 @@ export default function KundliPage({ initialDetails = {} }) {
               </div>
 
               {/* Date of Birth */}
-              <div className="form-field-group mb-[22px]">
+              <div className="form-field-group mb-4">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
                   <label className="field-label text-[15px] font-semibold text-[#1b1b1e]">
                     Date of Birth
@@ -233,7 +234,7 @@ export default function KundliPage({ initialDetails = {} }) {
                       aria-label="Birth Day"
                       value={day}
                       onChange={(e) => setDay(e.target.value)}
-                      className="kundli-select w-full h-12 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-[14px] pr-8 text-sm font-medium text-[#1b1b1e] appearance-none cursor-pointer outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
+                      className="kundli-select w-full h-11 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-[14px] pr-8 text-sm font-medium text-[#1b1b1e] appearance-none cursor-pointer outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
                       required
                     >
                       <option value="" disabled>
@@ -257,7 +258,7 @@ export default function KundliPage({ initialDetails = {} }) {
                       aria-label="Birth Month"
                       value={month}
                       onChange={(e) => setMonth(e.target.value)}
-                      className="kundli-select w-full h-12 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-[14px] pr-8 text-sm font-medium text-[#1b1b1e] appearance-none cursor-pointer outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
+                      className="kundli-select w-full h-11 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-[14px] pr-8 text-sm font-medium text-[#1b1b1e] appearance-none cursor-pointer outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
                       required
                     >
                       <option value="" disabled>
@@ -281,7 +282,7 @@ export default function KundliPage({ initialDetails = {} }) {
                       aria-label="Birth Year"
                       value={year}
                       onChange={(e) => setYear(e.target.value)}
-                      className="kundli-select w-full h-12 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-[14px] pr-8 text-sm font-medium text-[#1b1b1e] appearance-none cursor-pointer outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
+                      className="kundli-select w-full h-11 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-[14px] pr-8 text-sm font-medium text-[#1b1b1e] appearance-none cursor-pointer outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
                       required
                     >
                       <option value="" disabled>
@@ -302,7 +303,7 @@ export default function KundliPage({ initialDetails = {} }) {
               </div>
 
               {/* Time of Birth */}
-              <div className="form-field-group mb-[22px]">
+              <div className="form-field-group mb-4">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
                   <label
                     htmlFor="timeOfBirth"
@@ -326,7 +327,7 @@ export default function KundliPage({ initialDetails = {} }) {
                       value={time}
                       onChange={(e) => setTime(e.target.value)}
                       placeholder="HH : MM"
-                      className="kundli-input w-full h-12 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-11 pr-4 text-sm text-[#1b1b1e] font-medium outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
+                    className="kundli-input w-full h-11 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-11 pr-4 text-sm text-[#1b1b1e] font-medium outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
                     />
                   </div>
                   <div className="select-wrapper relative flex items-center">
@@ -334,7 +335,7 @@ export default function KundliPage({ initialDetails = {} }) {
                       aria-label="Meridiem (AM/PM)"
                       value={meridiem}
                       onChange={(e) => setMeridiem(e.target.value)}
-                      className="kundli-select w-full h-12 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-[14px] pr-8 text-sm font-medium text-[#1b1b1e] appearance-none cursor-pointer outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
+                      className="kundli-select w-full h-11 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-[14px] pr-8 text-sm font-medium text-[#1b1b1e] appearance-none cursor-pointer outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
                     >
                       <option value="AM">AM</option>
                       <option value="PM">PM</option>
@@ -348,7 +349,7 @@ export default function KundliPage({ initialDetails = {} }) {
               </div>
 
               {/* Place of Birth */}
-              <div className="form-field-group mb-[22px]">
+              <div className="form-field-group mb-4">
                 <div className="field-label-row flex items-baseline justify-between mb-2">
                   <label
                     htmlFor="birthPlace"
@@ -374,7 +375,7 @@ export default function KundliPage({ initialDetails = {} }) {
                         setShowLocationDropdown(true);
                       }}
                       placeholder="Enter your location"
-                      className="kundli-input w-full h-12 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-11 pr-4 text-sm text-[#1b1b1e] font-medium outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
+                    className="kundli-input w-full h-11 bg-[#fbf8fc] border border-[#d5c4ad66] rounded-[32px] pl-11 pr-4 text-sm text-[#1b1b1e] font-medium outline-none transition-all duration-150 hover:border-[#d8cfc2] hover:bg-white focus:bg-white focus:border-[#7d5800]"
                       required
                     />
                     {selectedLocation && (
@@ -411,7 +412,7 @@ export default function KundliPage({ initialDetails = {} }) {
               </div>
 
               {/* Swiss Ephemeris Precision Box */}
-              <div className="ephemeris-precision-card flex items-start gap-3 bg-[#f6f2f7cc] border border-[#d5c4ad4d] rounded-[48px] px-[18px] py-4 my-6 mb-[26px]">
+              <div className="ephemeris-precision-card flex items-start gap-3 bg-[#f6f2f7cc] border border-[#d5c4ad4d] rounded-[28px] px-4 py-3 my-4 mb-5">
                 <ShieldCheck
                   size={22}
                   className="ephemeris-icon text-[#695d4d] flex-shrink-0 mt-[2px]"
@@ -421,19 +422,8 @@ export default function KundliPage({ initialDetails = {} }) {
                     Swiss Ephemeris High Precision
                   </h4>
                   <p className="text-sm leading-[1.55] text-[#504534] m-0">
-                    Calculated using true ayanamsa
-                  </p>
-                  <p className="text-sm leading-[1.55] text-[#504534] m-0">
-                    positioning and precise
-                  </p>
-                  <p className="text-sm leading-[1.55] text-[#504534] m-0">
-                    geographic
-                  </p>
-                  <p className="text-sm leading-[1.55] text-[#504534] m-0">
-                    coordinates for absolute
-                  </p>
-                  <p className="text-sm leading-[1.55] text-[#504534] m-0">
-                    astrological accuracy.
+                    Calculated using true ayanamsa positioning and precise
+                    geographic coordinates for astrological accuracy.
                   </p>
                 </div>
               </div>
@@ -490,9 +480,9 @@ export default function KundliPage({ initialDetails = {} }) {
             </header>
 
             {/* 4 Feature Benefit Cards */}
-            <div className="feature-cards-stack flex flex-col gap-[14px] mb-5">
+              <div className="feature-cards-stack flex flex-col gap-3 mb-5">
               {/* Card 1 */}
-              <article className="feature-benefit-card bg-white border border-[#d5c4ad33] rounded-[32px] px-[22px] py-[18px] flex items-start gap-4 shadow-[0_2px_12px_#0000000d] transition-all duration-150">
+              <article className="feature-benefit-card bg-white border border-[#d5c4ad33] rounded-[26px] px-5 py-[14px] flex items-start gap-3 shadow-[0_2px_12px_#0000000d] transition-all duration-150">
                 <div className="feature-icon-badge w-11 h-11 rounded-full bg-[#fdf3df] text-[#b77b10] flex items-center justify-center flex-shrink-0 mt-[2px]">
                   <LayoutGrid size={20} color="#7D5800" />
                 </div>
@@ -511,7 +501,7 @@ export default function KundliPage({ initialDetails = {} }) {
               </article>
 
               {/* Card 2 */}
-              <article className="feature-benefit-card bg-white border border-[#d5c4ad33] rounded-[32px] px-[22px] py-[18px] flex items-start gap-4 shadow-[0_2px_12px_#0000000d] transition-all duration-150">
+              <article className="feature-benefit-card bg-white border border-[#d5c4ad33] rounded-[26px] px-5 py-[14px] flex items-start gap-3 shadow-[0_2px_12px_#0000000d] transition-all duration-150">
                 <div className="feature-icon-badge w-11 h-11 rounded-full bg-[#fdf3df] text-[#b77b10] flex items-center justify-center flex-shrink-0 mt-[2px]">
                   <Globe2 size={20} color="#7D5800" />
                 </div>
@@ -530,7 +520,7 @@ export default function KundliPage({ initialDetails = {} }) {
               </article>
 
               {/* Card 3 */}
-              <article className="feature-benefit-card bg-white border border-[#d5c4ad33] rounded-[32px] px-[22px] py-[18px] flex items-start gap-4 shadow-[0_2px_12px_#0000000d] transition-all duration-150">
+              <article className="feature-benefit-card bg-white border border-[#d5c4ad33] rounded-[26px] px-5 py-[14px] flex items-start gap-3 shadow-[0_2px_12px_#0000000d] transition-all duration-150">
                 <div className="feature-icon-badge w-11 h-11 rounded-full bg-[#fdf3df] text-[#b77b10] flex items-center justify-center flex-shrink-0 mt-[2px]">
                   <Home size={20} color="#7D5800" />
                 </div>
@@ -549,7 +539,7 @@ export default function KundliPage({ initialDetails = {} }) {
               </article>
 
               {/* Card 4 */}
-              <article className="feature-benefit-card bg-white border border-[#d5c4ad33] rounded-[32px] px-[22px] py-[18px] flex items-start gap-4 shadow-[0_2px_12px_#0000000d] transition-all duration-150">
+              <article className="feature-benefit-card bg-white border border-[#d5c4ad33] rounded-[26px] px-5 py-[14px] flex items-start gap-3 shadow-[0_2px_12px_#0000000d] transition-all duration-150">
                 <div className="feature-icon-badge w-11 h-11 rounded-full bg-[#fdf3df] text-[#b77b10] flex items-center justify-center flex-shrink-0 mt-[2px]">
                   <GraphPath size={20} color="#7D5800" />
                 </div>

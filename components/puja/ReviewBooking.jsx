@@ -7,6 +7,7 @@ import {
   BadgeCheck,
   Building2,
   CalendarDays,
+  ChevronRight,
   Check,
   CircleCheck,
   Gift,
@@ -53,26 +54,38 @@ export default function ReviewBooking({
       : "Evening Muhurat (04:30 PM – 08:00 PM)";
 
   return (
-    <main className="mx-auto w-full max-w-[1600px] px-5 pb-12 pt-7 text-[var(--ink)] sm:px-8 lg:px-12">
+    <main className="mx-auto w-full max-w-[1640px] px-[18px] pb-12 pt-6 text-[var(--ink)] min-[761px]:px-6 min-[761px]:pt-8 min-[1101px]:px-10 min-[1101px]:pt-12">
       <nav
         aria-label="Breadcrumb"
-        className="mb-5 flex flex-wrap items-center gap-2 text-xs text-[#504534]"
+        className="page-breadcrumb mb-5 flex flex-wrap items-center gap-2 text-xs text-[#504534]"
       >
         <Link href="/" className="no-underline hover:text-[#90650a]">
           Home
         </Link>
-        <span>/</span>
+        <ChevronRight
+          size={14}
+          aria-hidden="true"
+          className="shrink-0 text-[#a89d8f]"
+        />
         <Link href="/puja" className="no-underline hover:text-[#90650a]">
           Puja Services
         </Link>
-        <span>/</span>
+        <ChevronRight
+          size={14}
+          aria-hidden="true"
+          className="shrink-0 text-[#a89d8f]"
+        />
         <Link
           href={`/puja/${puja.slug}`}
           className="no-underline hover:text-[#90650a]"
         >
           {puja.title}
         </Link>
-        <span>/</span>
+        <ChevronRight
+          size={14}
+          aria-hidden="true"
+          className="shrink-0 text-[#a89d8f]"
+        />
         <button
           type="button"
           onClick={onEdit}
@@ -80,17 +93,21 @@ export default function ReviewBooking({
         >
           Booking
         </button>
-        <span>/</span>
+        <ChevronRight
+          size={14}
+          aria-hidden="true"
+          className="shrink-0 text-[#a89d8f]"
+        />
         <span className="text-[var(--ink)]">Review</span>
       </nav>
       <div className="mb-7">
         <p className="mb-2 mt-0 text-xs font-bold uppercase tracking-[0.1em] text-[#90650a]">
           [ Sacred Ritual Configuration ]
         </p>
-        <h1 className="m-0 text-[clamp(30px,4vw,46px)] font-bold leading-tight tracking-[-1.5px]">
+        <h1 className="page-title m-0 text-[clamp(30px,4vw,46px)] font-bold leading-tight tracking-[-1.5px]">
           Review Your Puja Booking
         </h1>
-        <p className="mb-0 mt-2 max-w-[850px] text-base leading-relaxed text-[#504534]">
+        <p className="page-description mb-0 mt-2 max-w-[850px]">
           Please carefully verify your ritual parameters, sankalp intentions,
           and devotee details before proceeding to the secure Dakshina payment
           gateway.
@@ -204,7 +221,7 @@ export default function ReviewBooking({
               type="checkbox"
               checked={consent}
               onChange={(event) => onConsentChange(event.target.checked)}
-              className="mt-1 h-5 w-5 shrink-0 accent-[#90650a]"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#90650a]"
             />
             <span>
               I hereby confirm that all astrological and personal particulars

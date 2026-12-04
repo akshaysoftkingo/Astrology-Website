@@ -25,7 +25,7 @@ async function BookingPageContent({ params }) {
 function BookingPageFallback() {
   return (
     <main
-      className="mx-auto min-h-[70vh] w-full max-w-[1440px] px-6 pb-16 pt-8 sm:px-10 lg:px-12"
+      className="mx-auto min-h-[70vh] w-full max-w-[1640px] px-[18px] pb-16 pt-6 min-[761px]:px-6 min-[761px]:pt-8 min-[1101px]:px-10 min-[1101px]:pt-12"
       aria-busy="true"
     >
       <div className="mb-6 h-4 w-64 animate-pulse rounded-full bg-[#f0ebf0]" />

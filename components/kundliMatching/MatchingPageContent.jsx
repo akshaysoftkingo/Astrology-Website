@@ -61,10 +61,10 @@ export default function MatchingPageContent({
   }
 
   return (
-    <main className="px-8 pt-7 pb-[76px] text-[#211e23] max-[1100px]:px-6 max-[760px]:px-[18px] max-[650px]:pt-[23px] max-[650px]:pb-[52px]">
-      <div className="mx-auto w-full max-w-[1440px]">
+    <main className="px-10 pt-12 pb-[76px] text-[#211e23] max-[1100px]:px-6 max-[1100px]:pt-8 max-[760px]:px-[18px] max-[760px]:pt-6 max-[650px]:pb-[52px]">
+      <div className="mx-auto w-full max-w-[1560px]">
         <nav
-          className="mb-[22px] flex items-center gap-[7px] text-[13px] text-[#8a8175] max-[650px]:mb-[19px]"
+          className="page-breadcrumb mb-[22px] flex items-center gap-[7px] text-[13px] text-[#8a8175] max-[650px]:mb-[19px]"
           aria-label="Breadcrumb"
         >
           <Link
@@ -83,10 +83,10 @@ export default function MatchingPageContent({
               <Heart size={12} aria-hidden="true" />
               Vedic Compatibility Guide
             </span>
-            <h1 className="mt-3 mb-[5px] text-[clamp(29px,4vw,40px)] leading-[1.12] font-[750] tracking-[-1.5px] text-[#211e23] max-[650px]:text-[32px] max-[650px]:tracking-[-1.15px]">
+            <h1 className="page-title mt-3 mb-[5px] text-[clamp(29px,4vw,40px)] leading-[1.12] font-[750] tracking-[-1.5px] text-[#211e23] max-[650px]:text-[32px] max-[650px]:tracking-[-1.15px]">
               Kundli Matching for Marriage
             </h1>
-            <p className="m-0 max-w-[680px] text-[16px] leading-[1.65] text-[#71685c] max-[650px]:text-[14px]">
+            <p className="page-description m-0 max-w-[680px]">
               Analyze the sacred Ashta Koota compatibility, Guna Milan scores,
               and Manglik Dosha alignment for a harmonious lifelong union based
               on authentic Vedic ephemeris calculations.

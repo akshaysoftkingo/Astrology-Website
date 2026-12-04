@@ -2,17 +2,22 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BadgeCheck, LockKeyhole, MapPin, ShieldCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { BadgeCheck, ChevronRight, MapPin, ShieldCheck } from "lucide-react";
 import BookingForm from "./booking-form";
 import ReviewBooking from "@/components/puja/ReviewBooking";
 import BookingProgressStep from "@/components/puja/BookingProgressStep";
 import SummaryRow from "@/components/puja/SummaryRow";
 import TrustItem from "@/components/puja/TrustItem";
+import PujaPayment from "@/components/puja/PujaPayment";
+import PujaConfirmation from "@/components/puja/PujaConfirmation";
 
 export default function BookingPageClient({ puja, price }) {
+  const router = useRouter();
   const [stage, setStage] = useState(1);
   const [booking, setBooking] = useState(null);
   const [consent, setConsent] = useState(true);
+  const [payment, setPayment] = useState(null);
 
   if (stage === 2 && booking) {
     return (
@@ -31,63 +36,60 @@ export default function BookingPageClient({ puja, price }) {
 
   if (stage === 3) {
     return (
-      <main className="mx-auto w-full max-w-[900px] px-6 py-16 text-center text-[var(--ink)] sm:px-10">
-        <section className="rounded-[32px] bg-white p-8 shadow-sm sm:p-12">
-          <span className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-[#fff0d2] text-[#90650a]">
-            <LockKeyhole size={28} />
-          </span>
-          <p className="m-0 text-sm font-bold uppercase tracking-[0.12em] text-[#90650a]">
-            Dakshina &amp; Confirmation
-          </p>
-          <h1 className="mb-3 mt-2 text-3xl font-bold">
-            Your booking is ready for payment
-          </h1>
-          <p className="mx-auto max-w-lg text-[#665b49]">
-            Your {puja.title} details have been reviewed. Secure payment
-            processing will be available here.
-          </p>
-          <p className="my-7 text-4xl font-bold text-[#90650a]">₹{price}</p>
-          <button
-            type="button"
-            onClick={() => setStage(2)}
-            className="rounded-full bg-[#eee9ed] px-6 py-3 font-medium"
-          >
-            Back to Review
-          </button>
-        </section>
-      </main>
+      <PujaPayment
+        puja={puja}
+        price={price}
+        booking={booking}
+        onBack={() => setStage(2)}
+        onConfirm={(details) => {
+          setPayment({ ...details, confirmedAt: new Date().toISOString() });
+          setStage(4);
+        }}
+      />
+    );
+  }
+
+  if (stage === 4) {
+    return (
+      <PujaConfirmation
+        puja={puja}
+        price={price}
+        booking={booking}
+        payment={payment}
+        onViewBookings={() => router.push("/puja")}
+      />
     );
   }
 
   return (
-    <main className="mx-auto w-full max-w-[1440px] pb-16 pt-8 text-[var(--ink)]">
+    <main className="mx-auto w-full max-w-[1640px] px-[18px] pb-16 pt-6 min-[761px]:px-6 min-[761px]:pt-8 min-[1101px]:px-10 min-[1101px]:pt-12 text-[var(--ink)]">
       <nav
         aria-label="Breadcrumb"
-        className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[#665b49]"
+        className="page-breadcrumb mb-6 flex flex-wrap items-center gap-2 text-sm text-[#665b49]"
       >
         <Link href="/" className="no-underline hover:text-[#90650a]">
           Home
         </Link>
-        <span>/</span>
+        <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
         <Link href="/puja" className="no-underline hover:text-[#90650a]">
           Puja Services
         </Link>
-        <span>/</span>
+        <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
         <Link
           href={`/puja/${puja.slug}`}
           className="no-underline hover:text-[#90650a]"
         >
           {puja.title}
         </Link>
-        <span>/</span>
+        <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
         <span className="text-[var(--ink)]">Booking</span>
       </nav>
       <header className="mb-9 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
         <div>
-          <h1 className="m-0 text-[clamp(38px,5vw,58px)] font-bold leading-tight tracking-[-2px]">
+          <h1 className="page-title m-0 text-[clamp(38px,5vw,58px)] font-bold leading-tight tracking-[-2px]">
             Book Your Puja
           </h1>
-          <p className="mb-0 mt-2 text-lg leading-relaxed text-[#665b49]">
+          <p className="page-description mb-0 mt-2">
             Complete your sankalp details to invoke divine blessings with
             authentic Vedic rituals.
           </p>

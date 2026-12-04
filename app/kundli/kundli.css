@@ -240,6 +240,89 @@
 }
 
 /* Responsive adjustments */
+@media (min-width: 1101px) {
+  .birth-particulars-card {
+    padding: 20px;
+  }
+
+  .birth-particulars-card .card-header-row {
+    margin-bottom: 14px;
+  }
+
+  .birth-particulars-card .form-field-group {
+    margin-bottom: 10px;
+  }
+
+  .birth-particulars-card .field-label-row {
+    margin-bottom: 4px;
+  }
+
+  .birth-particulars-card .kundli-input,
+  .birth-particulars-card .kundli-select {
+    height: 40px;
+  }
+
+  .birth-particulars-card .gender-option {
+    height: 38px;
+  }
+
+  .birth-particulars-card .ephemeris-precision-card {
+    margin-top: 8px;
+    margin-bottom: 12px;
+    padding: 9px 12px;
+  }
+
+  .birth-particulars-card .ephemeris-content p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .birth-particulars-card .btn-reset,
+  .birth-particulars-card .btn-generate {
+    height: 44px;
+  }
+
+  .kundli-features-column .features-header {
+    margin-bottom: 14px;
+  }
+
+  .kundli-features-column .features-header h2 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .kundli-features-column .features-header p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .kundli-features-column .feature-cards-stack {
+    gap: 8px;
+  }
+
+  .kundli-features-column .feature-benefit-card {
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 24px;
+  }
+
+  .kundli-features-column .feature-num-tag {
+    margin-bottom: 2px;
+    font-size: 10px;
+  }
+
+  .kundli-features-column .feature-card-body h3 {
+    margin-bottom: 3px;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .kundli-features-column .feature-card-body p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
 @media (max-width: 1024px) {
   .kundli-main-grid {
     grid-template-columns: 1fr;
@@ -251,9 +334,16 @@
   }
 }
 
+@media (max-width: 1100px) {
+  .kundli-page {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
 @media (max-width: 768px) {
   .kundli-page {
-    padding: 24px 16px 60px;
+    padding: 32px 24px 60px;
   }
 
   .birth-particulars-card {
@@ -284,4 +374,13 @@
   .btn-generate {
     width: 100%;
   }
+}
+
+@media (max-width: 760px) {
+  .kundli-page {
+    padding-top: 24px;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
 }

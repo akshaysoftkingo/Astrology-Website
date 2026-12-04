@@ -19,7 +19,7 @@ export default function Navbar() {
   const pathname = usePathname();
   return (
     <nav className="sticky top-0 z-50 bg-white">
-      <div className="h-16 px-6 flex items-center justify-evenly gap-6">
+      <div className="mx-auto flex h-16 w-full max-w-[1640px] items-center justify-between gap-6 px-[18px] min-[761px]:px-6 min-[1101px]:px-10">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <div className="logo-icon">

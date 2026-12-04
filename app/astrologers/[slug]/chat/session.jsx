@@ -96,8 +96,8 @@ export default function ChatSession({ astrologer, details }) {
   };
 
   return (
-    <main className="chat-session-page w-full min-h-[calc(100vh-70px)] px-12 pb-12 border-b border-[#d5c4ad4d] bg-white text-[#201e22]">
-      <header className="chat-session-header relative min-h-[82px] mx-[-48px] mb-[38px] px-[248px] border-b border-[#d5c4ad4d] flex items-center justify-between gap-[18px]">
+    <main className="chat-session-page w-full min-h-[calc(100vh-70px)] px-10 pb-12 border-b border-[#d5c4ad4d] bg-white text-[#201e22]">
+      <header className="chat-session-header relative min-h-[82px] mx-[-40px] mb-[38px] px-[max(40px,calc((100vw-1560px)/2))] border-b border-[#d5c4ad4d] flex items-center justify-between gap-[18px]">
         <Link
           href={`/astrologers/${astrologer.slug}`}
           className="chat-back-link inline-flex items-center gap-[9px] text-[#504534] text-base no-underline whitespace-nowrap"
@@ -125,7 +125,7 @@ export default function ChatSession({ astrologer, details }) {
         </div>
       </header>
 
-      <div className="chat-session-layout grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-[30px] max-w-[1440px] mx-auto items-start">
+      <div className="chat-session-layout grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-[30px] max-w-[1560px] mx-auto items-start">
         <section className="chat-conversation-card min-w-0 overflow-hidden border border-[#ece6dd] rounded-[28px] bg-[#fbf9fc] shadow-[0_2px_5px_#251c0c0b] flex flex-col">
           <div className="chat-conversation-heading min-h-[86px] px-[22px] py-[14px] bg-[#1b1b1e] text-white flex items-center gap-3">
             <Image

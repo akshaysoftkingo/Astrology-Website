@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Download, Pencil } from "lucide-react";
+import { ChevronRight, Download, Pencil } from "lucide-react";
 import BirthChartPanel from "@/components/kundli/BirthChartPanel";
 import DashaPanel from "@/components/kundli/DashaPanel";
 import HousesPanel from "@/components/kundli/HousesPanel";
@@ -55,24 +55,24 @@ export default function KundliReport({ details, editHref }) {
   };
 
   return (
-    <main className="kundli-report-page min-h-screen px-8 pt-7 pb-[72px] bg-[#fbf8fc] text-[#211e23] border-b border-[#d5c4ad4d]">
-      <div className="kundli-report-container w-[min(100%,1428px)] mx-auto">
+    <main className="kundli-report-page min-h-screen px-10 pt-12 max-[1100px]:pt-8 max-[760px]:pt-6 pb-[72px] bg-[#fbf8fc] text-[#211e23] border-b border-[#d5c4ad4d]">
+      <div className="kundli-report-container w-[min(100%,1560px)] mx-auto">
         <nav
-          className="kundli-report-breadcrumb flex items-center flex-wrap gap-2 mb-[25px] text-[#8a7f71] text-xs"
+          className="page-breadcrumb kundli-report-breadcrumb flex items-center flex-wrap gap-2 mb-[25px] text-[#8a7f71] text-xs"
           aria-label="Breadcrumb"
         >
           <Link href="/" className="text-[#504534]">
             Home
           </Link>
-          <span>/</span>
+          <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
           <Link href="/kundli" className="text-[#504534]">
             Kundli
           </Link>
-          <span>/</span>
+          <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
           <Link href="/kundli" className="text-[#504534]">
             Create Kundli
           </Link>
-          <span>/</span>
+          <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
           <strong className="text-[#1B1B1E] font-semibold">
             Kundli Result
           </strong>
@@ -81,7 +81,7 @@ export default function KundliReport({ details, editHref }) {
         <header className="kundli-report-heading flex items-center justify-between gap-4 px-9 py-8 bg-[#F6F2F7] rounded-[32px] mb-6">
           <div className="kundli-report-heading-text min-w-0">
             <div className="kundli-title-row flex items-center flex-wrap gap-3">
-              <h1 className="m-0 text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1B1B1E]">
+              <h1 className="page-title m-0 text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1B1B1E]">
                 Your Birth Kundli
               </h1>
               <span className="kundli-system-badge inline-flex items-center px-[14px] py-[5px] text-sm font-medium text-[#7D5800] bg-[#EFAE2433] rounded-full">

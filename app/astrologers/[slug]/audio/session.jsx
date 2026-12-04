@@ -60,8 +60,8 @@ export default function AudioSession({ astrologer, details }) {
   }, [balance]);
 
   return (
-    <main className="audio-session-page min-h-[calc(100vh-70px)] px-[248px] pb-16 bg-white text-[#201e22] border-b border-[#d5c4ad4d]">
-      <header className="audio-session-header relative min-h-[78px] mx-[-48px] mb-10 px-12 border-b border-[#d5c4ad4d] flex items-center justify-between gap-5">
+    <main className="audio-session-page min-h-[calc(100vh-70px)] px-10 pb-16 bg-white text-[#201e22] border-b border-[#d5c4ad4d]">
+      <header className="audio-session-header relative min-h-[78px] mx-auto w-full max-w-[1560px] mb-10 border-b border-[#d5c4ad4d] flex items-center justify-between gap-5">
         <Link
           href={`/astrologers/${astrologer.slug}`}
           className="audio-back-link audio-live-timer inline-flex items-center gap-[10px] text-[#1b1b1e] no-underline text-base font-semibold"
@@ -80,7 +80,7 @@ export default function AudioSession({ astrologer, details }) {
         </div>
       </header>
 
-      <div className="audio-session-layout grid grid-cols-[minmax(0,1.42fr)_minmax(360px,1fr)] gap-10 max-w-[1600px] mx-auto items-start">
+      <div className="audio-session-layout grid grid-cols-[minmax(0,1.42fr)_minmax(360px,1fr)] gap-10 max-w-[1560px] mx-auto items-start">
         <section className="audio-main-column grid gap-7 min-w-0">
           <div
             className={`audio-call-panel min-h-[650px] px-[38px] pt-[34px] pb-7 rounded-3xl bg-[radial-gradient(ellipse_at_50%_45%,#1b1b1e_0,#242428_42%,#1b1b1e_100%)] text-white shadow-[0_18px_32px_#1e1a1d1c] flex flex-col items-center ${ended ? " is-ended" : ""}`}

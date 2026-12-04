@@ -96,22 +96,22 @@ export default function AstrologersPage() {
   };
 
   return (
-    <main className="directory-page w-full m-0 px-[max(40px,calc((100vw-1440px)/2))] pt-[49px] pb-[42px] bg-white text-[#211e23] border-b border-[#d5c4ad4d]">
+    <main className="directory-page w-full m-0 px-[max(40px,calc((100vw-1560px)/2))] max-[1100px]:px-6 max-[760px]:px-[18px] pt-12 max-[1100px]:pt-8 max-[760px]:pt-6 pb-[42px] bg-white text-[#211e23] border-b border-[#d5c4ad4d]">
       <nav
-        className="directory-breadcrumb flex items-center gap-[5px] mb-6 text-[#8b7b67] text-[13px]"
+        className="page-breadcrumb directory-breadcrumb flex items-center gap-[5px] mb-6 text-[#8b7b67] text-[13px]"
         aria-label="Breadcrumb"
       >
         <Link href="/" className="text-[#504534]">
           Home
         </Link>
-        <span className="text-[#c7b99f]">/</span>
+        <ChevronRight size={14} aria-hidden="true" className="text-[#a89d8f]" />
         <strong className="text-[#1b1b1e] font-semibold">
           Talk to Astrologer
         </strong>
       </nav>
       <header className="directory-heading relative mb-[30px]">
         <div className="directory-title-line flex items-center gap-4 flex-wrap">
-          <h1 className="m-0 text-[40px] leading-[1.12] tracking-[-2px] font-bold">
+          <h1 className="page-title m-0 text-[40px] leading-[1.12] tracking-[-2px] font-bold">
             Talk to Astrologers
           </h1>
           <span className="available-count inline-flex items-center gap-[9px] rounded-full bg-[#ffdea966] px-[14px] py-2 text-[#312200] text-sm font-[650] whitespace-nowrap">
@@ -132,7 +132,7 @@ export default function AstrologersPage() {
             Private &amp; Confidential
           </span>
         </div>
-        <p className="max-w-[1020px] mt-[13px] text-[#504534] text-lg leading-[1.6]">
+        <p className="page-description max-w-[1020px] mt-[13px]">
           Connect with verified Vedic astrologers, tarot readers, and
           numerologists for instant guidance via text chat or direct audio call.
           Select an expert below to begin your consultation.

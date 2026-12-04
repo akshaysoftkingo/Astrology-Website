@@ -59,15 +59,8 @@
   }
 
   .audio-session-page {
-    padding-right: 28px;
-    padding-left: 28px;
-  }
-
-  .audio-session-header {
-    margin-right: -28px;
-    margin-left: -28px;
-    padding-right: 28px;
-    padding-left: 28px;
+    padding-right: 24px;
+    padding-left: 24px;
   }
 
   .audio-call-panel {
@@ -86,13 +79,12 @@
 
 @media (max-width: 760px) {
   .audio-session-page {
-    padding: 0 16px 32px;
+    padding: 0 18px 32px;
   }
 
   .audio-session-header {
     min-height: 66px;
-    margin: 0 -16px 22px;
-    padding: 0 16px;
+    margin-bottom: 22px;
   }
 
   .audio-back-link {

@@ -90,9 +90,9 @@ export default function HoroscopePage() {
 
   if (!today || !selectedDate) {
     return (
-      <main className="horoscope-page min-h-screen px-10 pt-[58px] pb-[72px] bg-[#fbf8fc] text-[#1d1c20] border-b border-[#d5c4ad4d]">
+      <main className="horoscope-page min-h-screen px-10 pt-12 pb-[72px] bg-[#fbf8fc] text-[#1d1c20] border-b border-[#d5c4ad4d]">
         <div
-          className="horoscope-container horoscope-loading w-full max-w-[1440px] mx-auto min-h-[78vh]"
+          className="horoscope-container horoscope-loading w-full max-w-[1560px] mx-auto min-h-[78vh]"
           aria-label="Loading horoscope"
         />
       </main>
@@ -100,10 +100,10 @@ export default function HoroscopePage() {
   }
 
   return (
-    <main className="horoscope-page min-h-screen px-10 pt-[58px] pb-[72px] bg-[#fbf8fc] text-[#1d1c20] border-b border-[#d5c4ad4d]">
-      <div className="horoscope-container w-full max-w-[1440px] mx-auto">
+    <main className="horoscope-page min-h-screen px-10 max-[1100px]:px-6 max-[760px]:px-[18px] pt-12 max-[1100px]:pt-8 max-[760px]:pt-6 pb-[72px] bg-[#fbf8fc] text-[#1d1c20] border-b border-[#d5c4ad4d]">
+      <div className="horoscope-container w-full max-w-[1560px] mx-auto">
         <nav
-          className="horoscope-breadcrumb flex items-center gap-2 mb-[25px] text-[#665b4b] text-sm"
+          className="page-breadcrumb horoscope-breadcrumb flex items-center gap-2 mb-[25px] text-[#665b4b] text-sm"
           aria-label="Breadcrumb"
         >
           <Link href="/" className="text-[#504534] no-underline">
@@ -113,15 +113,15 @@ export default function HoroscopePage() {
           <strong className="text-[#1b1b1e] font-[650]">Horoscope</strong>
         </nav>
 
-        <section className="horoscope-hero flex items-end justify-between gap-10 mb-[38px]">
+        <section className="horoscope-hero flex items-end justify-between gap-8 mb-6">
           <div className="horoscope-hero-copy max-w-[780px]">
             <span className="horoscope-eyebrow inline-flex items-center gap-2 px-[14px] py-[7px] rounded-full bg-[#f2eef3] text-[#7d5800] text-xs font-[750] tracking-[0.7px] uppercase">
               <Sparkles size={17} /> Celestial Guidance
             </span>
-            <h1 className="mt-[17px] mb-[10px] text-[clamp(40px,4vw,58px)] leading-[1.08] tracking-[-2px] font-bold">
+            <h1 className="page-title mt-[17px] mb-[10px] text-[clamp(40px,4vw,58px)] leading-[1.08] tracking-[-2px] font-bold">
               Daily Horoscope
             </h1>
-            <p className="max-w-[760px] m-0 text-[#504534] text-lg leading-[1.65]">
+            <p className="page-description max-w-[760px] m-0">
               Discover what the movements of celestial bodies have aligned for
               your sign today. Receive expert astrological forecasts for love,
               career, finance, and wellness.
@@ -147,7 +147,7 @@ export default function HoroscopePage() {
         </section>
 
         <section
-          className="horoscope-datebar flex items-center gap-2 min-h-[72px] mb-[45px] px-3 py-2 rounded-full bg-[#f6f2f7]"
+          className="horoscope-datebar flex items-center gap-2 min-h-[60px] mb-6 px-3 py-2 rounded-full bg-[#f6f2f7]"
           aria-label="Choose forecast date"
         >
           {period === "Daily" ? (
@@ -214,7 +214,7 @@ export default function HoroscopePage() {
           className="horoscope-sign-section mb-[48px]"
           aria-labelledby="horoscope-sign-heading"
         >
-          <div className="horoscope-section-heading flex items-center justify-between gap-4 mb-[22px] font-semibold">
+          <div className="horoscope-section-heading flex items-center justify-between gap-4 mb-[14px] font-semibold">
             <h2
               id="horoscope-sign-heading"
               className="m-0 text-[28px] tracking-[-0.6px]"
@@ -225,14 +225,14 @@ export default function HoroscopePage() {
               Showing all 12 celestial houses
             </span>
           </div>
-          <div className="horoscope-sign-grid grid grid-cols-6 gap-4">
+          <div className="horoscope-sign-grid grid grid-cols-6 gap-3">
             {signs.map((item) => {
               const Icon = zodiacIcons[item.name];
               const selected = selectedSign === item.name;
               return (
                 <button
                   key={item.name}
-                  className={`horoscope-sign-card flex min-w-0 min-h-[188px] flex-col items-center justify-center gap-[10px] px-[10px] py-[18px] border rounded-[32px] bg-[#f6f2f7] text-[#272429] cursor-pointer transition-all duration-[180ms] hover:-translate-y-0.5 hover:bg-white ${selected ? "is-selected border-2 border-[#f3ae1c] bg-white shadow-[0_4px_9px_#38220012]" : "border-[#f6f2f799]"}`}
+                  className={`horoscope-sign-card flex min-w-0 min-h-[150px] flex-col items-center justify-center gap-[7px] px-[10px] py-3 border rounded-[26px] bg-[#f6f2f7] text-[#272429] cursor-pointer transition-all duration-[180ms] hover:-translate-y-0.5 hover:bg-white ${selected ? "is-selected border-2 border-[#f3ae1c] bg-white shadow-[0_4px_9px_#38220012]" : "border-[#f6f2f799]"}`}
                   onClick={() => setSelectedSign(item.name)}
                   aria-pressed={selected}
                 >

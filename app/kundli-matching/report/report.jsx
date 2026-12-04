@@ -17,10 +17,10 @@ export default function MatchingReport({
   matchAnotherHref,
 }) {
   return (
-    <main className="bg-[#fdf9fc] px-8 pt-7 pb-[76px] text-[#211e23] max-[1100px]:px-6 max-[760px]:px-[18px] max-[650px]:pt-[23px] max-[650px]:pb-[52px]">
-      <div className="mx-auto w-full max-w-[1440px]">
+    <main className="bg-[#fdf9fc] px-10 pt-12 pb-[76px] text-[#211e23] max-[1100px]:px-6 max-[1100px]:pt-8 max-[760px]:px-[18px] max-[760px]:pt-6 max-[650px]:pb-[52px]">
+      <div className="mx-auto w-full max-w-[1560px]">
         <nav
-          className="mb-[22px] flex items-center gap-[7px] text-[12px] text-[#6f665e] max-[650px]:mb-[19px]"
+          className="page-breadcrumb mb-[22px] flex items-center gap-[7px] text-[12px] text-[#6f665e] max-[650px]:mb-[19px]"
           aria-label="Breadcrumb"
         >
           <Link
@@ -47,10 +47,10 @@ export default function MatchingReport({
               <span className="mb-2 block text-[10px] font-extrabold tracking-[0.1em] text-[#9b6b0d] uppercase">
                 Ashta Koota Milan Analysis
               </span>
-              <h1 className="m-0 text-[clamp(25px,3vw,34px)] leading-[1.15] font-bold tracking-[-0.8px] text-[#211e23]">
+              <h1 className="page-title m-0 text-[clamp(25px,3vw,34px)] leading-[1.15] font-bold tracking-[-0.8px] text-[#211e23]">
                 Kundli Compatibility Report
               </h1>
-              <p className="mt-2 mb-0 max-w-[760px] text-[14px] leading-[1.55] text-[#675d52]">
+              <p className="page-description mt-2 mb-0 max-w-[760px]">
                 Comprehensive Vedic astrological synthesis evaluating emotional
                 resonance, psychological temperament, physical compatibility,
                 and long-term marital prosperity based on classical Nakshatra

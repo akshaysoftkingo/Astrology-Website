@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import {
   BadgeCheck,
   CalendarDays,
+  ChevronRight,
   Church,
   Clock3,
   GraduationCap,
@@ -88,7 +89,7 @@ export default function PujaDetailsPage({ params }) {
       fallback={
         <main
           aria-busy="true"
-          className="mx-auto w-full max-w-[1440px] px-6 pb-12 pt-5"
+          className="mx-auto w-full max-w-[1640px] px-10 max-[1100px]:px-6 max-[760px]:px-[18px] pb-12 pt-12 max-[1100px]:pt-8 max-[760px]:pt-6"
         >
           <div className="h-[540px] animate-pulse rounded-[28px] bg-[#f6f2f7]" />
         </main>
@@ -141,10 +142,10 @@ async function PujaDetailsContent({ params }) {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-6 pb-12 pt-5 text-[var(--ink)]">
+    <main className="mx-auto w-full max-w-[1640px] px-10 max-[1100px]:px-6 max-[760px]:px-[18px] pb-12 pt-12 max-[1100px]:pt-8 max-[760px]:pt-6 text-[var(--ink)]">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <nav
-          className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#81786e]"
+          className="page-breadcrumb flex flex-wrap items-center gap-1.5 text-[12px] text-[#81786e]"
           aria-label="Breadcrumb"
         >
           <Link
@@ -153,14 +154,14 @@ async function PujaDetailsContent({ params }) {
           >
             Home
           </Link>
-          <span>/</span>
+          <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
           <Link
             href="/puja"
             className="text-[#504534] no-underline hover:text-[var(--gold-dark)]"
           >
             Puja
           </Link>
-          <span>/</span>
+          <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
           <span className="font-semibold text-[var(--ink)]">{puja.title}</span>
         </nav>
         <span className="inline-flex items-center gap-1 rounded-full border border-[#f1dfb8] bg-[#EFAE2433] px-3 py-1 text-[10px] font-semibold text-[#624400]">
@@ -241,10 +242,10 @@ async function PujaDetailsContent({ params }) {
             </span>
           </div>
 
-          <h1 className="mb-2 mt-0 text-[clamp(28px,3vw,40px)] font-bold leading-[1.08] tracking-[-1.4px] text-[#211e23]">
+          <h1 className="page-title mb-2 mt-0 text-[clamp(28px,3vw,40px)] font-bold leading-[1.08] tracking-[-1.4px] text-[#211e23]">
             {puja.title}
           </h1>
-          <p className="mb-5 mt-0 text-[13px] leading-[1.6] text-[#665b49]">
+          <p className="page-description mb-5 mt-0">
             {puja.description} Performed by experienced Vedic pandits with a
             dedicated Sankalp for your prayer.
           </p>

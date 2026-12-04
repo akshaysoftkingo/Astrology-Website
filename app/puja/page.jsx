@@ -75,10 +75,10 @@ export default function PujaPage() {
   );
 
   return (
-    <main className="w-full m-0 px-[max(40px,calc((100vw-1440px)/2))] pt-[49px] pb-[60px] bg-[var(--paper)] text-[var(--ink)] border-b border-[var(--line)]">
+    <main className="w-full m-0 px-[max(40px,calc((100vw-1560px)/2))] max-[1100px]:px-6 max-[760px]:px-[18px] pt-12 max-[1100px]:pt-8 max-[760px]:pt-6 pb-[60px] bg-[var(--paper)] text-[var(--ink)] border-b border-[var(--line)]">
       {/* Breadcrumb */}
       <nav
-        className="flex items-center gap-[5px] mb-6 text-[#8b7b67] text-[13px]"
+        className="page-breadcrumb flex items-center gap-[5px] mb-4 text-[#8b7b67] text-[13px]"
         aria-label="Breadcrumb"
       >
         <Link
@@ -87,22 +87,22 @@ export default function PujaPage() {
         >
           Home
         </Link>
-        <span className="text-[#c7b99f]">/</span>
+        <ChevronRight size={14} aria-hidden="true" className="text-[#a89d8f]" />
         <strong className="text-[#1b1b1e] font-semibold">Puja</strong>
       </nav>
 
       {/* Vedic Rituals Tag */}
-      <div className="inline-flex items-center gap-2 bg-[#fff0d2] text-[var(--gold-dark)] rounded-full px-4 py-2 text-xs font-bold mb-4">
+      <div className="inline-flex items-center gap-2 bg-[#fff0d2] text-[var(--gold-dark)] rounded-full px-4 py-1.5 text-xs font-bold mb-3">
         <Sparkles size={14} />
         <span>VEDIC RITUALS & PUJA SEVA</span>
       </div>
 
       {/* Header Section */}
-      <header className="mb-8">
-        <h1 className="m-0 text-[40px] leading-[1.12] tracking-[-2px] font-bold text-[var(--ink)]">
+      <header className="mb-5">
+        <h1 className="page-title m-0 text-[40px] leading-[1.12] tracking-[-2px] font-bold text-[var(--ink)]">
           Book Vedic Pujas & Sacred Rituals
         </h1>
-        <p className="max-w-[900px] mt-4 text-[#504534] text-lg leading-[1.6]">
+        <p className="page-description max-w-[900px] mt-2">
           Perform sacred Vedic homams, dosha nivaran pujas, and temple rituals
           conducted by accomplished Vedic pandits with dedicated Sankalp
           tailored to your lineage.
@@ -110,23 +110,23 @@ export default function PujaPage() {
       </header>
 
       {/* Trust Badges */}
-      <div className="flex flex-wrap gap-3 mb-8">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[#f6f2f7] px-4 py-2 text-[#504534] text-sm font-medium">
+      <div className="flex flex-wrap gap-3 mb-5">
+        <span className="inline-flex items-center gap-2 rounded-full bg-[#f6f2f7] px-4 py-1.5 text-[#504534] text-sm font-medium">
           <BadgeCheck size={18} className="text-[var(--gold-dark)]" />
           100% Certified Vedic Pandits
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full bg-[#f6f2f7] px-4 py-2 text-[#504534] text-sm font-medium">
+        <span className="inline-flex items-center gap-2 rounded-full bg-[#f6f2f7] px-4 py-1.5 text-[#504534] text-sm font-medium">
           <Award size={18} className="text-[var(--gold-dark)]" />
           Individual Sankalp with Name & Gotra
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full bg-[#f6f2f7] px-4 py-2 text-[#504534] text-sm font-medium">
+        <span className="inline-flex items-center gap-2 rounded-full bg-[#f6f2f7] px-4 py-1.5 text-[#504534] text-sm font-medium">
           <Package size={18} className="text-[var(--gold-dark)]" />
           Sacred Prasad Dispatched Post Ritual
         </span>
       </div>
 
       {/* Filter Bar */}
-      <section className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8">
+      <section className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-5">
         <nav className="flex flex-wrap gap-3" aria-label="Puja categories">
           {pujaCategories.map((category) => (
             <button
@@ -160,10 +160,10 @@ export default function PujaPage() {
       </section>
 
       {/* Featured Pujas Section */}
-      <section className="mb-12">
-        <div className="flex items-start justify-between mb-6">
+      <section className="mb-8">
+        <div className="flex items-start justify-between mb-4">
           <div>
-            <h2 className="m-0 text-[28px] leading-[1.2] tracking-[-1px] font-bold text-[var(--ink)]">
+            <h2 className="m-0 text-[26px] leading-[1.2] tracking-[-1px] font-bold text-[var(--ink)]">
               Featured & Auspicious Pujas
             </h2>
             <p className="text-[#504534] text-sm mt-1">
@@ -194,7 +194,7 @@ export default function PujaPage() {
               key={`${puja.title}-${featuredIndex + index}`}
               className="bg-white border border-[var(--line)] rounded-[24px] overflow-hidden"
             >
-              <div className="relative h-[200px] bg-[#f6f2f7]">
+              <div className="relative h-[200px] min-[1101px]:h-[170px] bg-[#f6f2f7]">
                 <Image
                   src={puja.image}
                   alt={puja.title}
@@ -209,8 +209,8 @@ export default function PujaPage() {
                   {puja.price}
                 </span>
               </div>
-              <div className="p-5">
-                <div className="flex items-center gap-2 text-[#8b7b67] text-xs mb-3">
+              <div className="p-5 min-[1101px]:p-4">
+                <div className="flex items-center gap-2 text-[#8b7b67] text-xs mb-2">
                   <span className="flex items-center gap-1">
                     <Clock size={12} />
                     {puja.duration}
@@ -221,20 +221,20 @@ export default function PujaPage() {
                     {puja.pandits} Pandits
                   </span>
                 </div>
-                <h3 className="font-bold text-[var(--ink)] text-lg mb-2">
+                <h3 className="font-bold text-[var(--ink)] text-lg min-[1101px]:text-[17px] mb-2">
                   {puja.title}
                 </h3>
-                <p className="text-[#504534] text-sm leading-[1.5] mb-4 line-clamp-2">
+                <p className="text-[#504534] text-sm leading-[1.5] mb-3 line-clamp-2">
                   {puja.description}
                 </p>
-                <div className="border-t border-[var(--line)] my-4"></div>
+                <div className="border-t border-[var(--line)] my-3"></div>
                 <div className="flex items-center justify-between">
                   <span className="text-[#504534] font-semibold  text-xs whitespace-nowrap">
                     Includes Prasad & Video
                   </span>
                   <Link
                     href={`/puja/${puja.slug}`}
-                    className="rounded-full bg-[var(--gold)] px-4 py-2 text-sm font-semibold text-[#604500] no-underline flex items-center gap-2 whitespace-nowrap"
+                    className="rounded-full bg-[var(--gold)] px-4 py-2 min-[1101px]:py-1.5 text-sm font-semibold text-[#604500] no-underline flex items-center gap-2 whitespace-nowrap"
                   >
                     View Details
                     <ArrowRight size={14} />

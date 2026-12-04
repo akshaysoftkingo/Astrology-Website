@@ -10,6 +10,7 @@ import {
   Banknote,
   BriefcaseBusiness,
   Check,
+  ChevronRight,
   GraduationCap,
   Heart,
   IndianRupee,
@@ -59,22 +60,22 @@ export default function AstrologerProfile({
   };
 
   return (
-    <main className="profile-page w-full m-0 px-[max(40px,calc((100vw-1440px)/2))] pt-[42px] pb-16 bg-[#fffffff2] text-[#211e23] border-b border-[#d5c4ad4d]">
+    <main className="profile-page w-full m-0 px-[max(40px,calc((100vw-1560px)/2))] max-[1100px]:px-6 max-[760px]:px-[18px] pt-12 max-[1100px]:pt-8 max-[760px]:pt-6 pb-16 bg-[#fffffff2] text-[#211e23] border-b border-[#d5c4ad4d]">
       <nav
-        className="profile-breadcrumb flex flex-wrap items-center gap-2 m-0 mb-[26px] text-[#8b7b67] text-sm"
+        className="page-breadcrumb profile-breadcrumb flex flex-wrap items-center gap-2 m-0 mb-[26px] text-[#8b7b67] text-sm"
         aria-label="Breadcrumb"
       >
         <Link href="/" className="hover:text-[#906500] transition-colors">
           Home
         </Link>
-        <span>/</span>
+        <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
         <Link
           href="/astrologers"
           className="hover:text-[#906500] transition-colors"
         >
           Talk to Astrologer
         </Link>
-        <span>/</span>
+        <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
         <strong className="text-[#906500] font-[650]">
           Astrologer Profile
         </strong>
@@ -99,7 +100,7 @@ export default function AstrologerProfile({
             <div className="profile-name-line flex flex-wrap items-center gap-[3px]">
               <h1
                 id="profile-name"
-                className="m-0 text-[32px] leading-[1.15] tracking-[-1.5px] font-medium"
+                className="page-title m-0 text-[32px] leading-[1.15] tracking-[-1.5px] font-medium"
               >
                 {displayName}
               </h1>

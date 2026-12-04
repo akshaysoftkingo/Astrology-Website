@@ -17,7 +17,12 @@ import {
   Church,
 } from "lucide-react";
 
-import { featuredPujas, pujas, pujaCategories } from "@/data/puja";
+import {
+  featuredPujas,
+  getPujaCatalogSlug,
+  pujas,
+  pujaCategories,
+} from "@/data/puja";
 
 export default function PujaPage() {
   const [query, setQuery] = useState("");
@@ -281,9 +286,12 @@ export default function PujaPage() {
                         <Clock size={16} aria-hidden="true" />
                         {puja.duration}
                       </span>
-                      <button className="rounded-full border-0 bg-[#eee9ed] px-6 py-3 text-[12px] font-medium text-[#211e23] max-[650px]:px-5 max-[650px]:py-2.5 max-[650px]:text-[10px]">
+                      <Link
+                        href={`/puja/${getPujaCatalogSlug(puja.title)}/booking`}
+                        className="inline-flex items-center justify-center rounded-full border-0 bg-[#eee9ed] px-6 py-3 text-[12px] font-medium text-[#211e23] no-underline max-[650px]:px-5 max-[650px]:py-2.5 max-[650px]:text-[10px]"
+                      >
                         Book Puja
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </article>

@@ -42,11 +42,11 @@ export default function ConsultantCard({ person }) {
             height={60}
             alt={`${person.name}, astrologer`}
           />
-          <div className="consultant-copy min-w-0">
-            <h2 className="m-0 flex items-center gap-1 whitespace-nowrap text-base font-bold leading-[1.25]">
-              {person.name}{" "}
+          <div className="consultant-copy min-w-0 flex-1">
+            <h2 className="m-0 flex items-center gap-1 text-base font-bold leading-[1.25] sm:text-[17px]">
+              <span className="truncate">{person.name}</span>
               <BadgeCheck
-                size={20}
+                size={18}
                 fill="currentColor"
                 className="flex-none text-[#906500] stroke-white"
               />

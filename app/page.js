@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
-
 import Link from "next/link";
-
 import {
-  ArrowRight,
   BadgeCheck,
   Compass,
   LockKeyhole,
@@ -54,89 +51,113 @@ export default function AstrologyHomePage() {
         .toLowerCase()
         .includes(filter.replace(" Reading", "").toLowerCase()),
   );
+
   return (
     <>
-      <main className="site-shell">
-        <section className="hero section-wrap">
-          <div className="hero-copy">
-            <div className="rating-pill">
-              <span>★</span> Rated 4.9/5 by 2.5M+ Seekers across India
+      <main className="overflow-x-hidden">
+        {/* Hero */}
+        <section className="mx-auto grid w-full max-w-[1640px] grid-cols-1 items-center gap-8 bg-[radial-gradient(ellipse_at_69%_38%,rgba(252,227,174,0.45),transparent_42%)] px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-16 lg:min-h-[660px] lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pt-20 lg:pb-24">
+          <div className="relative z-[1] max-w-[640px] lg:col-span-7">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-[#f6f2f7] px-3.5 py-1.5 text-xs font-bold text-[#1b1b1e] sm:text-[13px]">
+              <span className="text-base text-[#f3ae1c]">★</span> Rated 4.9/5 by
+              2.5M+ Seekers across India
             </div>
-            <h1 className="page-title text-[20px]">
+
+            <h1 className="mt-5 mb-5 text-3xl font-bold leading-[1.13] tracking-[-0.03em] text-[#211e23] sm:text-5xl xl:text-[56px]">
               Find Clarity and
               <br />
               Guidance for Your Life
             </h1>
-            <p className="page-description">
+
+            <p className="m-0 max-w-[630px] text-base leading-relaxed text-[#71685c] sm:text-lg">
               Connect with certified Vedic astrologers, Tarot readers, and
               Numerologists for authentic 1-on-1 private consultations. Get
               personalized answers to career, love, health, and life decisions.
             </p>
-            <div className="hero-actions">
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
               <Link
-                className="button button--gold button--large"
+                className="inline-flex min-h-[49px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#f3ae1c] px-6 text-sm font-bold text-[#604500] no-underline shadow-[0_3px_5px_#37230024] transition-opacity hover:opacity-95 sm:w-auto"
                 href="/astrologers"
               >
                 <PhoneCall size={18} />
                 Talk to an Astrologer
               </Link>
               <Link
-                className="button button--white button--large"
+                className="inline-flex min-h-[49px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-6 text-sm font-bold text-[#2f2a2e] no-underline transition-colors hover:bg-[#f6f2f7] sm:w-auto"
                 href="/horoscope"
               >
                 <Compass size={20} className="text-[#7D5800]" />
                 Explore Your Horoscope
               </Link>
             </div>
-            <div className="hero-stats">
-              <div>
-                <div className="bg-[#EFAE2433] p-3 rounded-full">
-                  <BadgeCheck size={20} className="text-[#7D5800]" />
+
+            <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl bg-white p-4 shadow-[0_2px_5px_#26173108] sm:mt-10 sm:inline-grid sm:grid-cols-3 sm:items-center sm:gap-6">
+              <div className="flex items-center gap-3">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#EFAE2433] text-[#7D5800]">
+                  <BadgeCheck size={20} />
                 </div>
-                <strong>
-                  1,500+<small>Verified Gurus</small>
+                <strong className="text-sm leading-tight text-[#211e23]">
+                  1,500+
+                  <small className="block text-xs font-medium text-[#71685c]">
+                    Verified Gurus
+                  </small>
                 </strong>
               </div>
-              <div>
-                <span className="stat-icon blue">
-                  <div className="rounded-full">
-                    <LockKeyhole size={20} />
-                  </div>
+
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#edf1ff] text-[#68718b]">
+                  <LockKeyhole size={20} />
                 </span>
-                <strong>
-                  100%<small>Confidential</small>
+                <strong className="text-sm leading-tight text-[#211e23]">
+                  100%
+                  <small className="block text-xs font-medium text-[#71685c]">
+                    Confidential
+                  </small>
                 </strong>
               </div>
-              <div>
-                <span className="stat-icon gray">
+
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#eeeaf0] text-[#9a740b]">
                   <Zap size={20} />
                 </span>
-                <strong>
-                  &lt; 60s<small>Instant Connect</small>
+                <strong className="text-sm leading-tight text-[#211e23]">
+                  &lt; 60s
+                  <small className="block text-xs font-medium text-[#71685c]">
+                    Instant Connect
+                  </small>
                 </strong>
               </div>
             </div>
           </div>
-          <HeroIllustration />
+
+          <div className="lg:col-span-5">
+            <HeroIllustration />
+          </div>
         </section>
 
-        <section className="section-wrap services-section">
+        {/* Services */}
+        <section className="mx-auto w-full max-w-[1640px] px-4 pt-8 pb-14 sm:px-6 sm:pt-12 sm:pb-16 lg:px-10 lg:pb-20">
           <SectionHeading
             eyebrow="Comprehensive Discovery"
             title="Explore Astrological Services"
             description="Authentic Vedic solutions tailored for every dimension of your spiritual and earthly journey."
             descriptionRight
           />
-          <div className="service-grid">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
             {services.map((service) => (
               <ServiceCard key={service.title} service={service} />
             ))}
           </div>
         </section>
 
-        <section className="section-wrap experts-section" id="experts">
-          <div className="live-pill">
-            <i /> 540+ Online Now
+        {/* Experts */}
+        <section
+          className="mx-auto w-full max-w-[1640px] px-4 pt-2 pb-14 sm:px-6 sm:pb-16 lg:px-10 lg:pb-20"
+          id="experts"
+        >
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-[#fff1d7] px-3 py-1 text-xs font-bold text-[#80600d]">
+            <i className="h-2 w-2 rounded-full bg-[#12b98a]" /> 540+ Online Now
           </div>
           <SectionHeading
             title="Talk to Our Expert Astrologers"
@@ -147,40 +168,48 @@ export default function AstrologyHomePage() {
             }}
           />
           <div
-            className="filter-row"
+            className="mb-6 flex flex-wrap gap-2 sm:mb-8 sm:gap-2.5"
             role="group"
             aria-label="Filter astrologers"
           >
             {filters.map((item) => (
               <button
                 key={item}
-                className={
-                  filter === item ? "filter-chip active" : "filter-chip"
-                }
+                type="button"
+                className={`cursor-pointer rounded-full border-0 px-4 py-2 text-xs font-medium transition-colors sm:px-[18px] sm:py-2.5 sm:text-[13px] ${
+                  filter === item
+                    ? "bg-[#211e23] text-white"
+                    : "bg-white text-[#1b1b1e] hover:bg-[#f6f2f7]"
+                }`}
                 onClick={() => setFilter(item)}
               >
                 {item}
               </button>
             ))}
           </div>
-          <div className="expert-grid">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[18px]">
             {shownAstrologers.map((expert) => (
               <AstrologerCard key={expert.name} astrologer={expert} />
             ))}
           </div>
         </section>
 
-        <section className="section-wrap horoscope-section" id="horoscope">
+        {/* Horoscope */}
+        <section
+          className="mx-auto w-full max-w-[1640px] px-4 pt-4 pb-16 sm:px-6 sm:pb-20 lg:px-10 lg:pb-24"
+          id="horoscope"
+        >
           <SectionHeading
             eyebrow="Daily Planetary Currents"
             title="Your Daily Horoscope"
             description="Choose your zodiac sign for today's celestial guidance on career, love, health, and wealth"
             centered
           />
-          <div className="zodiac-grid">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-4">
             {signs.map((sign) => (
               <button
-                className="zodiac-button"
+                type="button"
+                className="cursor-pointer appearance-none rounded-2xl border-0 bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#f3ae1c]"
                 key={sign.name}
                 onClick={() =>
                   setSelectedSign(selectedSign === sign.name ? null : sign.name)
@@ -191,15 +220,19 @@ export default function AstrologyHomePage() {
               </button>
             ))}
           </div>
+
           {selectedSign && (
-            <div className="horoscope-result">
-              <strong>{selectedSign} horoscope:</strong> The stars favor
-              thoughtful conversations and steady progress today. Make time for
-              what brings you balance.
+            <div className="mx-auto mt-6 max-w-[680px] rounded-xl border border-[#f3dfb3] bg-[#fffaf0] px-5 py-4 text-center text-sm text-[#71685c] sm:text-base">
+              <strong className="text-[#72510b]">
+                {selectedSign} horoscope:
+              </strong>{" "}
+              The stars favor thoughtful conversations and steady progress
+              today. Make time for what brings you balance.
             </div>
           )}
+
           <Link
-            className="button button--gold button--large horoscope-cta"
+            className="mx-auto mt-7 flex min-h-[49px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#f3ae1c] px-6 text-sm font-bold text-[#604500] no-underline shadow-[0_3px_5px_#37230024] transition-opacity hover:opacity-95 sm:w-max"
             href="/horoscope"
           >
             Read Your Complete Horoscope
@@ -207,11 +240,13 @@ export default function AstrologyHomePage() {
           </Link>
         </section>
 
-        <div className="section-wrap">
+        {/* Kundli */}
+        <div className="mx-auto w-full max-w-[1640px] px-4 sm:px-6 lg:px-10">
           <KundliSection />
         </div>
 
-        <section className="section-wrap content-section">
+        {/* Pujas */}
+        <section className="mx-auto w-full max-w-[1640px] px-4 pb-14 sm:px-6 sm:pb-16 lg:px-10 lg:pb-20">
           <SectionHeading
             eyebrow="Temple Rituals"
             title="Book Vedic Pujas & Sacred Rituals"
@@ -219,14 +254,18 @@ export default function AstrologyHomePage() {
             descriptionNoWrap
             action={{ label: "View All 24+ Temple Pujas", href: "/puja" }}
           />
-          <div className="puja-grid" id="pujas">
-            {featuredPujas.slice(0, 3).map((item) => (
+          <div
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
+            id="pujas"
+          >
+            {featuredPujas.slice(0, 4).map((item) => (
               <ImageCard key={item.title} item={item} kind="puja" />
             ))}
           </div>
         </section>
 
-        <section className="section-wrap content-section">
+        {/* Store */}
+        <section className="mx-auto w-full max-w-[1640px] px-4 pb-14 sm:px-6 sm:pb-16 lg:px-10 lg:pb-20">
           <SectionHeading
             eyebrow="Authentic Remedies"
             title="Sacred Spiritual Store"
@@ -237,34 +276,41 @@ export default function AstrologyHomePage() {
               href: "#store",
             }}
           />
-          <div className="product-grid" id="store">
+          <div
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
+            id="store"
+          >
             {products.map((item) => (
               <ImageCard key={item.title} item={item} kind="product" />
             ))}
           </div>
         </section>
 
-        <section className="section-wrap trust-section">
-          <SectionHeading
-            eyebrow="Uncompromising Trust"
-            title={
-              <>
-                Why 2.5 Million+ Seekers Trust Astro
-                <span className="gold-text">Mul</span>
-              </>
-            }
-            description="Ancient wisdom rendered through contemporary security and uncompromising ethics."
-            descriptionNoWrap
-            centered
-          />
-          <div className="trust-grid">
-            {trustItems.map((item) => (
-              <TrustCard key={item.title} item={item} />
-            ))}
+        {/* Trust */}
+        <section className="mx-auto mb-14 w-full max-w-[1640px] px-4 sm:px-6 lg:mb-20 lg:px-10">
+          <div className="rounded-[20px] bg-[#f5f1f6] px-4 py-8 sm:rounded-[26px] sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+            <SectionHeading
+              eyebrow="Uncompromising Trust"
+              title={
+                <>
+                  Why 2.5 Million+ Seekers Trust Astro
+                  <span className="text-[#f3ae1c]">Mul</span>
+                </>
+              }
+              description="Ancient wisdom rendered through contemporary security and uncompromising ethics."
+              descriptionNoWrap
+              centered
+            />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+              {trustItems.map((item) => (
+                <TrustCard key={item.title} item={item} />
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="section-wrap testimonials-section">
+        {/* Testimonials */}
+        <section className="mx-auto w-full max-w-[1640px] px-4 pb-10 sm:px-6 sm:pb-12 lg:px-10">
           <SectionHeading
             eyebrow="Seeker Journeys"
             title="Real Experiences from Our Seekers"
@@ -274,7 +320,10 @@ export default function AstrologyHomePage() {
               href: "#reviews",
             }}
           />
-          <div className="testimonial-grid" id="reviews">
+          <div
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+            id="reviews"
+          >
             {testimonials.map((item) => (
               <TestimonialCard key={item.name} item={item} />
             ))}
@@ -282,21 +331,31 @@ export default function AstrologyHomePage() {
         </section>
       </main>
 
-      <section className="consultation-banner section-wrap" id="contact">
-        <div className="consultation-icon">
-          <MessageCircleQuestionMark size={22} />
+      {/* Consultation Banner */}
+      <section className="mt-5 border-b border-[#f0ebf0] bg-white" id="contact">
+        <div className="mx-auto flex w-full max-w-[1640px] flex-col items-start justify-between gap-4 px-4 py-5 sm:flex-row sm:items-center sm:px-6 lg:px-10">
+          <div className="flex items-start gap-3.5 sm:items-center">
+            <div className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#fff0d2] text-[#90650a]">
+              <MessageCircleQuestionMark size={22} />
+            </div>
+            <div className="grid gap-0.5">
+              <strong className="text-sm font-bold text-[#211e23] sm:text-base">
+                First consultation query on your mind?
+              </strong>
+              <span className="text-xs text-[#504534] sm:text-[13px]">
+                Speak with top Vedic Acharyas directly via secure private audio
+                call or chat
+              </span>
+            </div>
+          </div>
+          <Link
+            className="inline-flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#f3ae1c] px-6 py-3 text-sm font-bold text-[#604500] no-underline shadow-[0_3px_5px_#37230024] transition-opacity hover:opacity-95 sm:w-auto"
+            href="/astrologers"
+          >
+            <Phone size={18} />
+            Start Consultation
+          </Link>
         </div>
-        <div className="consultation-copy">
-          <strong>First consultation query on your mind?</strong>
-          <span>
-            Speak with top Vedic Acharyas directly via secure private audio call
-            or chat
-          </span>
-        </div>
-        <Link className="button button--gold" href="/astrologers">
-          <Phone size={18} />
-          Start Consultation
-        </Link>
       </section>
     </>
   );

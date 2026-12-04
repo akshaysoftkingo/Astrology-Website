@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { featuredPujas } from "@/data/puja";
+import { getPujaBySlug } from "@/data/puja";
 import BookingPageClient from "./booking-page-client";
 
 export default function BookingPage({ params }) {
@@ -13,7 +13,7 @@ export default function BookingPage({ params }) {
 
 async function BookingPageContent({ params }) {
   const { slug } = await params;
-  const puja = featuredPujas.find((item) => item.slug === slug);
+  const puja = getPujaBySlug(slug);
   if (!puja) notFound();
 
   const price = Number(puja.price.replace(/[^\d]/g, "")) || 2100;

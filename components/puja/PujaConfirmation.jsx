@@ -101,11 +101,23 @@ export default function PujaConfirmation({
           className="page-breadcrumb mb-6 flex flex-wrap items-center gap-2 text-sm text-[#504534]"
         >
           <Link href="/">Home</Link>
-          <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
-          <Link href="/puja">Puja Services</Link>
-          <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
+          <ChevronRight
+            size={14}
+            aria-hidden="true"
+            className="shrink-0 text-[#a89d8f]"
+          />
+          <Link href="/puja">Puja</Link>
+          <ChevronRight
+            size={14}
+            aria-hidden="true"
+            className="shrink-0 text-[#a89d8f]"
+          />
           <Link href={`/puja/${puja.slug}`}>{puja.title}</Link>
-          <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
+          <ChevronRight
+            size={14}
+            aria-hidden="true"
+            className="shrink-0 text-[#a89d8f]"
+          />
           <span className="font-semibold text-[#1b1b1e]">Confirmation</span>
         </nav>
 

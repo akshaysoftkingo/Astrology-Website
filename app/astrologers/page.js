@@ -23,8 +23,6 @@ import {
 } from "@/data/astrologers/directory";
 import ConsultantCard from "../../components/astrologers/ConsultantCard";
 
-import "./astrologers.css";
-
 export default function AstrologersPage() {
   const [query, setQuery] = useState("");
   const [activeSpecialty, setActiveSpecialty] = useState(specialties[0]);
@@ -32,7 +30,7 @@ export default function AstrologersPage() {
   const [page, setPage] = useState(1);
 
   const visible = useMemo(() => {
-    let list = consultants.filter((person) => {
+    const list = consultants.filter((person) => {
       const searchMatches =
         `${person.name} ${person.specialty} ${person.languages}`
           .toLowerCase()
@@ -88,6 +86,7 @@ export default function AstrologersPage() {
     ).length +
     (query ? 1 : 0) +
     (activeSpecialty !== specialties[0] ? 1 : 0);
+
   const resetFilters = () => {
     setFilters({});
     setQuery("");
@@ -95,232 +94,268 @@ export default function AstrologersPage() {
     setPage(1);
   };
 
+  const filterEntries = Object.entries(filterOptions);
+
   return (
-    <main className="directory-page w-full m-0 px-[max(40px,calc((100vw-1560px)/2))] max-[1100px]:px-6 max-[760px]:px-[18px] pt-12 max-[1100px]:pt-8 max-[760px]:pt-6 pb-[42px] bg-white text-[#211e23] border-b border-[#d5c4ad4d]">
-      <nav
-        className="page-breadcrumb directory-breadcrumb flex items-center gap-[5px] mb-6 text-[#8b7b67] text-[13px]"
-        aria-label="Breadcrumb"
-      >
-        <Link href="/" className="text-[#504534]">
-          Home
-        </Link>
-        <ChevronRight size={14} aria-hidden="true" className="text-[#a89d8f]" />
-        <strong className="text-[#1b1b1e] font-semibold">
-          Talk to Astrologer
-        </strong>
-      </nav>
-      <header className="directory-heading relative mb-[30px]">
-        <div className="directory-title-line flex items-center gap-4 flex-wrap">
-          <h1 className="page-title m-0 text-[40px] leading-[1.12] tracking-[-2px] font-bold">
-            Talk to Astrologers
-          </h1>
-          <span className="available-count inline-flex items-center gap-[9px] rounded-full bg-[#ffdea966] px-[14px] py-2 text-[#312200] text-sm font-[650] whitespace-nowrap">
-            <i className="inline-block w-[9px] h-[9px] rounded-full bg-[#10b981]" />
-            540+ Astrologers Available
-          </span>
-        </div>
-        <div className="trust-pills absolute right-0 top-1 flex gap-[10px]">
-          <span className="inline-flex items-center gap-[9px] rounded-full bg-[#f6f2f7] px-[14px] py-2 text-[#504534] text-sm font-medium whitespace-nowrap">
-            <BadgeCheck
-              size={22}
-              className="trust-verified-badge text-[#906500] fill-[#906500] stroke-white"
-            />
-            100% Verified Profiles
-          </span>
-          <span className="inline-flex items-center gap-[9px] rounded-full bg-[#f6f2f7] px-[14px] py-2 text-[#504534] text-sm font-medium whitespace-nowrap">
-            <LockKeyhole size={17} className="text-[#906500]" />
-            Private &amp; Confidential
-          </span>
-        </div>
-        <p className="page-description max-w-[1020px] mt-[13px]">
-          Connect with verified Vedic astrologers, tarot readers, and
-          numerologists for instant guidance via text chat or direct audio call.
-          Select an expert below to begin your consultation.
-        </p>
-      </header>
-
-      <section
-        className="directory-filters p-5 bg-white"
-        aria-label="Find astrologers"
-      >
-        <label className="directory-search flex items-center gap-[13px] h-[50px] px-[17px] rounded-full bg-[#f6f2f7] text-[#8b7b67]">
-          <Search size={19} />
-          <input
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setPage(1);
-            }}
-            placeholder="Search by astrologer name or expertise (e.g. Career, Kundli, Vedic)..."
-            className="min-w-0 w-full border-0 outline-0 bg-transparent text-[#211e23] text-[15px] placeholder:text-[#8b7b67]"
+    <main className="w-full border-b border-[#d5c4ad4d] bg-white text-[#211e23]">
+      <div className="mx-auto w-full max-w-[1640px] px-4 pt-6 pb-10 sm:px-6 sm:pt-8 lg:px-10 lg:pt-12">
+        <nav
+          className="page-breadcrumb mb-5 flex flex-wrap items-center gap-1.5 text-[13px] text-[#8b7b67] sm:mb-6"
+          aria-label="Breadcrumb"
+        >
+          <Link href="/" className="text-[#504534]">
+            Home
+          </Link>
+          <ChevronRight
+            size={14}
+            aria-hidden="true"
+            className="text-[#a89d8f]"
           />
-        </label>
-        <div className="directory-filter-grid grid grid-cols-7 gap-[10px] mt-4">
-          {Object.entries(filterOptions).map(([name, options]) => (
-            <label className="directory-select min-w-0" key={name}>
-              <span className="block mb-[5px] ml-[5px] text-[#827561] text-[11px] font-semibold tracking-[0.045em] uppercase">
-                {name}
-              </span>
-              <div className="relative">
-                <select
-                  value={filters[name] || options[0]}
-                  onChange={(event) => {
-                    setFilters({ ...filters, [name]: event.target.value });
-                    setPage(1);
-                  }}
-                  className="w-full h-[39px] appearance-none border-0 outline-0 rounded-full bg-[#f6f2f7] px-[13px] pr-[29px] text-[#1b1b1e] text-[13px] cursor-pointer font-medium"
-                >
-                  {options.map((option) => (
-                    <option key={option}>{option}</option>
-                  ))}
-                </select>
-                <ChevronDown
-                  size={16}
-                  className="absolute top-3 right-[11px] text-[#827561] pointer-events-none"
-                />
-              </div>
-            </label>
-          ))}
-        </div>
-        <div className="filter-summary flex items-center justify-between gap-3 mt-[17px] text-[#827561] text-[13px]">
-          <span>
-            Active Filters:{" "}
-            <b className="ml-[7px] rounded-[30px] px-3 py-[3px] bg-[#eee9ef] text-[#211e23] font-semibold">
-              {activeCount ? activeCount : "None"}
-            </b>
-          </span>
-          <button
-            onClick={resetFilters}
-            className="inline-flex items-center gap-[5px] border-0 bg-transparent text-[#805900] font-[650] cursor-pointer"
-          >
-            <RefreshCcw size={16} />
-            Reset all filters
-          </button>
-        </div>
-      </section>
+          <strong className="font-semibold text-[#1b1b1e]">
+            Talk to Astrologer
+          </strong>
+        </nav>
 
-      <nav
-        className="specialty-tabs flex gap-[14px] overflow-x-auto py-6 pb-3 scrollbar-thin"
-        aria-label="Astrologer specialties"
-      >
-        {specialties.map((item) => (
-          <button
-            key={item}
-            className={`flex-none border-0 rounded-full px-[18px] py-[10px] text-sm cursor-pointer ${activeSpecialty === item ? "bg-[#211e23] text-white font-semibold selected" : "bg-[#f6f2f7] text-[#504534] font-medium"}`}
-            onClick={() => {
-              setActiveSpecialty(item);
-              setPage(1);
-            }}
-          >
-            {item}
-          </button>
-        ))}
-      </nav>
-      <div className="directory-results flex items-center justify-between gap-3 mx-1 mb-[19px] mt-[2px] text-[#504534] text-sm">
-        <span>
-          Showing {visible.length ? (page - 1) * 8 + 1 : 0}–
-          {Math.min(page * 8, visible.length)} of {visible.length} verified
-          consultants
-        </span>
-        <strong className="inline-flex items-center gap-[6px] text-[#906500] text-[15px] font-[650]">
-          <Zap size={17} fill="currentColor" className="text-[#f2ae1e]" />
-          Avg. Response Time: &lt; 60 seconds
-        </strong>
-      </div>
-      {visible.length ? (
-        <div className="directory-grid grid grid-cols-4 gap-4">
-          {visible.slice((page - 1) * 8, page * 8).map((person, index) => (
-            <ConsultantCard key={`${person.name}-${index}`} person={person} />
-          ))}
-        </div>
-      ) : (
-        <div className="directory-empty grid justify-items-center px-5 py-[50px] border border-[#f0ebf0] bg-white text-[#71685c] text-center">
-          <Search size={28} />
-          <h2 className="mt-3 text-[#211e23]">No astrologers found</h2>
-          <p className="mt-[5px] mb-[15px]">
-            Try changing your search or filters to see more consultants.
-          </p>
-          <button
-            onClick={resetFilters}
-            className="border-0 rounded-[99px] bg-[#f2ae1e] px-[17px] py-[9px] font-[650] cursor-pointer"
-          >
-            Clear filters
-          </button>
-        </div>
-      )}
-      <div className="directory-pagination flex items-center justify-between gap-[18px] px-0 py-[29px] text-[#504534] text-sm">
-        <span>
-          Showing {visible.length ? (page - 1) * 8 + 1 : 0}–
-          {Math.min(page * 8, visible.length)} of {visible.length} astrologers
-        </span>
-        <div className="flex items-center gap-[6px]">
-          <button
-            disabled={page === 1}
-            onClick={() => setPage(Math.max(1, page - 1))}
-            className="min-w-[38px] h-[38px] border-0 rounded-full bg-[#f6f2f7] px-[13px] py-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <div className="flex items-center gap-1 text-[#1B1B1E]">
-              <ChevronLeft size={15} className="mt-1" />
-              <p>Previous</p>
+        <header className="mb-6 sm:mb-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <h1 className="page-title m-0 text-3xl font-bold leading-[1.12] tracking-[-0.03em] sm:text-4xl lg:text-[40px]">
+                Talk to Astrologers
+              </h1>
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#ffdea966] px-3.5 py-1.5 text-xs font-[650] text-[#312200] sm:py-2 sm:text-sm">
+                <i className="inline-block h-[9px] w-[9px] rounded-full bg-[#10b981]" />
+                540+ Astrologers Available
+              </span>
             </div>
-          </button>
-          {[1, 2, 3].map((number) => (
+
+            <div className="flex flex-wrap gap-2.5 lg:shrink-0">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#f6f2f7] px-3.5 py-1.5 text-xs font-medium text-[#504534] sm:py-2 sm:text-sm">
+                <BadgeCheck
+                  size={20}
+                  className="fill-[#906500] stroke-white text-[#906500]"
+                />
+                100% Verified Profiles
+              </span>
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#f6f2f7] px-3.5 py-1.5 text-xs font-medium text-[#504534] sm:py-2 sm:text-sm">
+                <LockKeyhole size={16} className="text-[#906500]" />
+                Private &amp; Confidential
+              </span>
+            </div>
+          </div>
+
+          <p className="page-description mt-3 max-w-[1020px]">
+            Connect with verified Vedic astrologers, tarot readers, and
+            numerologists for instant guidance via text chat or direct audio
+            call. Select an expert below to begin your consultation.
+          </p>
+        </header>
+
+        <section
+          className="rounded-2xl border border-[#f0ebf0] bg-white p-3.5 sm:p-5"
+          aria-label="Find astrologers"
+        >
+          <label className="flex h-12 items-center gap-3 rounded-full bg-[#f6f2f7] px-4 text-[#8b7b67] sm:h-[50px]">
+            <Search size={19} className="shrink-0" />
+            <input
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setPage(1);
+              }}
+              placeholder="Search by astrologer name or expertise (e.g. Career, Kundli, Vedic)..."
+              className="w-full min-w-0 border-0 bg-transparent text-[13px] text-[#211e23] outline-0 placeholder:text-[#8b7b67] sm:text-[15px]"
+            />
+          </label>
+
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7">
+            {filterEntries.map(([name, options], idx) => (
+              <label
+                className={`min-w-0 ${
+                  idx === filterEntries.length - 1
+                    ? "col-span-2 sm:col-span-1"
+                    : ""
+                }`}
+                key={name}
+              >
+                <span className="mb-1.5 ml-1.5 block text-[11px] font-semibold uppercase tracking-[0.045em] text-[#827561]">
+                  {name}
+                </span>
+                <div className="relative">
+                  <select
+                    value={filters[name] || options[0]}
+                    onChange={(event) => {
+                      setFilters({ ...filters, [name]: event.target.value });
+                      setPage(1);
+                    }}
+                    className="h-[39px] w-full cursor-pointer appearance-none rounded-full border-0 bg-[#f6f2f7] pr-7 pl-3.5 text-[13px] font-medium text-[#1b1b1e] outline-0"
+                  >
+                    {options.map((option) => (
+                      <option key={option}>{option}</option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    size={16}
+                    className="pointer-events-none absolute top-3 right-3 text-[#827561]"
+                  />
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#827561] sm:text-[13px]">
+            <span>
+              Active Filters:{" "}
+              <b className="ml-1.5 rounded-full bg-[#eee9ef] px-3 py-0.5 font-semibold text-[#211e23]">
+                {activeCount ? activeCount : "None"}
+              </b>
+            </span>
             <button
-              key={number}
-              className={`min-w-[38px] h-[38px] border-0 rounded-full bg-[#f6f2f7] px-[13px] py-0 cursor-pointer ${page === number ? "bg-[#f2ae1e] font-bold current" : ""}`}
-              onClick={() => setPage(number)}
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent font-[650] text-[#805900]"
             >
-              {number}
+              <RefreshCcw size={15} />
+              Reset all filters
+            </button>
+          </div>
+        </section>
+
+        <nav
+          className="scrollbar-thin flex gap-2.5 overflow-x-auto pt-5 pb-3 sm:gap-3.5 sm:pt-6"
+          aria-label="Astrologer specialties"
+        >
+          {specialties.map((item) => (
+            <button
+              type="button"
+              key={item}
+              className={`flex-none cursor-pointer rounded-full border-0 px-4 py-2 text-xs sm:px-[18px] sm:py-2.5 sm:text-sm ${
+                activeSpecialty === item
+                  ? "bg-[#211e23] font-semibold text-white"
+                  : "bg-[#f6f2f7] font-medium text-[#504534]"
+              }`}
+              onClick={() => {
+                setActiveSpecialty(item);
+                setPage(1);
+              }}
+            >
+              {item}
             </button>
           ))}
-          <span>…</span>
-          <button
-            onClick={() => setPage(12)}
-            className="min-w-[38px] h-[38px] border-0 rounded-full bg-[#f6f2f7] px-[13px] py-0 cursor-pointer"
-          >
-            12
-          </button>
-          <button
-            onClick={() => setPage(Math.min(12, page + 1))}
-            className="min-w-[38px] h-[38px] border-0 rounded-full bg-[#f6f2f7] px-[13px] py-0 cursor-pointer"
-          >
-            <div className="flex items-center gap-1 text-[#1B1B1E]">
-              <p>Next</p>
-              <ChevronRight size={15} className="mt-1" />
-            </div>
-          </button>
+        </nav>
+
+        <div className="mx-1 mt-1 mb-5 flex flex-col items-start justify-between gap-2 text-xs text-[#504534] sm:flex-row sm:items-center sm:text-sm">
+          <span>
+            Showing {visible.length ? (page - 1) * 8 + 1 : 0}–
+            {Math.min(page * 8, visible.length)} of {visible.length} verified
+            consultants
+          </span>
+          <strong className="inline-flex items-center gap-1.5 text-xs font-[650] text-[#906500] sm:text-[15px]">
+            <Zap size={17} fill="currentColor" className="text-[#f2ae1e]" />
+            Avg. Response Time: &lt; 60 seconds
+          </strong>
         </div>
-      </div>
-      <footer className="directory-assurance flex items-center justify-between gap-[18px] px-[18px] py-4 bg-[#f6f2f7] text-[#504534]">
-        <span className="inline-flex items-center gap-2 text-[#1b1b1e]">
-          <CircleCheck
-            size={22}
-            fill="currentColor"
-            color="#FFFFFF"
-            className="text-[#906500]"
-          />
-          All consultations are 100% confidential. Money-back guarantee if
-          unsatisfied.
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <div className="flex items-center gap-1">
-            <ShieldCheck
-              size={15}
-              className="item-shield text-[#d4c3a7] mt-1"
-            />
-            <p>SSL 256-bit Secure</p>
+
+        {visible.length ? (
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            {visible.slice((page - 1) * 8, page * 8).map((person, index) => (
+              <ConsultantCard key={`${person.name}-${index}`} person={person} />
+            ))}
           </div>
-          <div className="flex items-center">
-            <BadgeCheck
-              size={19}
+        ) : (
+          <div className="grid justify-items-center rounded-2xl border border-[#f0ebf0] bg-white px-5 py-12 text-center text-[#71685c]">
+            <Search size={28} />
+            <h2 className="mt-3 text-lg font-bold text-[#211e23]">
+              No astrologers found
+            </h2>
+            <p className="mt-1.5 mb-4 text-sm">
+              Try changing your search or filters to see more consultants.
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="cursor-pointer rounded-full border-0 bg-[#f2ae1e] px-5 py-2.5 text-sm font-[650] text-[#211e23]"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+
+        <div className="flex flex-col items-start justify-between gap-4 py-6 text-xs text-[#504534] sm:flex-row sm:items-center sm:py-7 sm:text-sm">
+          <span>
+            Showing {visible.length ? (page - 1) * 8 + 1 : 0}–
+            {Math.min(page * 8, visible.length)} of {visible.length} astrologers
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              disabled={page === 1}
+              onClick={() => setPage(Math.max(1, page - 1))}
+              className="inline-flex h-9 min-w-[36px] cursor-pointer items-center gap-1 rounded-full border-0 bg-[#f6f2f7] px-3 text-xs text-[#1B1B1E] disabled:cursor-not-allowed disabled:opacity-50 sm:h-[38px] sm:text-sm"
+            >
+              <ChevronLeft size={15} />
+              <span>Previous</span>
+            </button>
+            {[1, 2, 3].map((number) => (
+              <button
+                type="button"
+                key={number}
+                className={`h-9 min-w-[36px] cursor-pointer rounded-full border-0 px-3 text-xs sm:h-[38px] sm:min-w-[38px] sm:text-sm ${
+                  page === number
+                    ? "bg-[#f2ae1e] font-bold text-[#211e23]"
+                    : "bg-[#f6f2f7] text-[#1B1B1E]"
+                }`}
+                onClick={() => setPage(number)}
+              >
+                {number}
+              </button>
+            ))}
+            <span>…</span>
+            <button
+              type="button"
+              onClick={() => setPage(12)}
+              className="h-9 min-w-[36px] cursor-pointer rounded-full border-0 bg-[#f6f2f7] px-3 text-xs text-[#1B1B1E] sm:h-[38px] sm:min-w-[38px] sm:text-sm"
+            >
+              12
+            </button>
+            <button
+              type="button"
+              onClick={() => setPage(Math.min(12, page + 1))}
+              className="inline-flex h-9 min-w-[36px] cursor-pointer items-center gap-1 rounded-full border-0 bg-[#f6f2f7] px-3 text-xs text-[#1B1B1E] sm:h-[38px] sm:text-sm"
+            >
+              <span>Next</span>
+              <ChevronRight size={15} />
+            </button>
+          </div>
+        </div>
+
+        <footer className="flex flex-col items-start justify-between gap-3 rounded-2xl bg-[#f6f2f7] px-4 py-4 text-xs text-[#504534] sm:text-sm lg:flex-row lg:items-center">
+          <span className="inline-flex items-center gap-2 text-[#1b1b1e]">
+            <CircleCheck
+              size={20}
               fill="currentColor"
               color="#FFFFFF"
-              className="item-verified text-[#906500] mt-[3px]"
+              className="shrink-0 text-[#906500]"
             />
-            <p>Verified Astrologers</p>
+            All consultations are 100% confidential. Money-back guarantee if
+            unsatisfied.
+          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck size={15} className="text-[#d4c3a7]" />
+              SSL 256-bit Secure
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <BadgeCheck
+                size={18}
+                fill="currentColor"
+                color="#FFFFFF"
+                className="text-[#906500]"
+              />
+              Verified Astrologers
+            </span>
           </div>
-        </span>
-      </footer>
+        </footer>
+      </div>
     </main>
   );
 }

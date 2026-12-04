@@ -76,18 +76,34 @@ export default function PujaPayment({
             className="page-breadcrumb mb-4 flex flex-wrap items-center gap-2 text-sm text-[#504534]"
           >
             <Link href="/">⌂ Home</Link>
-            <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
-            <Link href="/puja">Puja Services</Link>
-            <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
+            <ChevronRight
+              size={14}
+              aria-hidden="true"
+              className="shrink-0 text-[#a89d8f]"
+            />
+            <Link href="/puja">Puja</Link>
+            <ChevronRight
+              size={14}
+              aria-hidden="true"
+              className="shrink-0 text-[#a89d8f]"
+            />
             <Link href={`/puja/${puja.slug}`}>{puja.title}</Link>
-            <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
+            <ChevronRight
+              size={14}
+              aria-hidden="true"
+              className="shrink-0 text-[#a89d8f]"
+            />
             <button
               onClick={onBack}
               className="border-0 bg-transparent p-0 text-inherit"
             >
               Booking
             </button>
-            <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
+            <ChevronRight
+              size={14}
+              aria-hidden="true"
+              className="shrink-0 text-[#a89d8f]"
+            />
             <span className="font-semibold text-[#1b1b1e]">Payment</span>
           </nav>
           <p className="payment-step-badge mb-2 inline-flex rounded-full bg-[#faebcc] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#755300]">
@@ -299,7 +315,9 @@ export default function PujaPayment({
             </span>
             <CalendarDays className="text-[#817765]" size={22} />
           </div>
-          <h2 className="payment-order-title mb-4 mt-0 text-3xl font-bold min-[1101px]:text-2xl">Order Summary</h2>
+          <h2 className="payment-order-title mb-4 mt-0 text-3xl font-bold min-[1101px]:text-2xl">
+            Order Summary
+          </h2>
           <div className="payment-order-summary rounded-[24px] bg-[#f7f3f7] p-5 min-[1101px]:p-4">
             <div className="mb-4 flex items-center gap-3">
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[#eee9ed] min-[1101px]:h-12 min-[1101px]:w-12">

@@ -305,3 +305,35 @@ export const pujas = [
     image: "/images/temple-3.svg",
   },
 ];
+
+export function getPujaSlug(title) {
+  return title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function getPujaCatalogSlug(title) {
+  return `${getPujaSlug(title)}-service`;
+}
+
+export function getPujaBySlug(slug) {
+  const featuredPuja = featuredPujas.find((puja) => puja.slug === slug);
+  if (featuredPuja) return featuredPuja;
+
+  const puja = pujas.find((item) => getPujaCatalogSlug(item.title) === slug);
+  if (!puja) return null;
+
+  return {
+    ...puja,
+    slug,
+    temple: "Temple Kshetra",
+    region: "India",
+    performWhen: "Choose an auspicious date that suits your family and Sankalp.",
+    purpose: puja.description,
+    significance:
+      "Vedic pandits perform the ritual with traditional offerings and your personal Sankalp.",
+  };
+}

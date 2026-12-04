@@ -24,7 +24,6 @@ import {
 
 import { CITY_DATABASE, DAYS, MONTHS, YEARS } from "../../data/kundli/birth-details";
 
-import "./kundli.css";
 
 export default function KundliPage({ initialDetails = {} }) {
   const router = useRouter();

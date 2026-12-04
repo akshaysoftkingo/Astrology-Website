@@ -21,7 +21,7 @@ import {
   Video,
 } from "lucide-react";
 
-import { featuredPujas } from "@/data/puja";
+import { getPujaBySlug } from "@/data/puja";
 
 const includedServices = [
   {
@@ -102,7 +102,7 @@ export default function PujaDetailsPage({ params }) {
 
 async function PujaDetailsContent({ params }) {
   const { slug } = await params;
-  const puja = featuredPujas.find((item) => item.slug === slug);
+  const puja = getPujaBySlug(slug);
 
   if (!puja) {
     notFound();

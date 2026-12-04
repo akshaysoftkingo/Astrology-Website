@@ -27,7 +27,6 @@ import { zodiacIcons } from "@/components/horoscope/ZodiacCard";
 
 import { formatDate, localDateInputValue, moveDate } from "@/utils/date";
 
-import "./horoscope.css";
 
 export default function HoroscopePage() {
   const [period, setPeriod] = useState("Daily");

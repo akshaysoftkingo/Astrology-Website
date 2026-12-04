@@ -28,8 +28,6 @@ import { createMessages } from "@/data/chat-messages";
 
 import { formatTime, timeLabel } from "@/utils/time";
 
-import "./session.css";
-
 export default function ChatSession({ astrologer, details }) {
   const [seconds, setSeconds] = useState(0);
   const [ended, setEnded] = useState(false);
@@ -96,74 +94,83 @@ export default function ChatSession({ astrologer, details }) {
   };
 
   return (
-    <main className="chat-session-page w-full min-h-[calc(100vh-70px)] px-10 pb-12 border-b border-[#d5c4ad4d] bg-white text-[#201e22]">
-      <header className="chat-session-header relative min-h-[82px] mx-[-40px] mb-[38px] px-[max(40px,calc((100vw-1560px)/2))] border-b border-[#d5c4ad4d] flex items-center justify-between gap-[18px]">
-        <Link
-          href={`/astrologers/${astrologer.slug}`}
-          className="chat-back-link inline-flex items-center gap-[9px] text-[#504534] text-base no-underline whitespace-nowrap"
-        >
-          <ArrowLeft size={22} /> Back to Astrologer Profile
-        </Link>
-        <div className="chat-session-actions flex items-center gap-4">
-          <span className="chat-session-id inline-flex items-center gap-[9px] min-h-[44px] rounded-full whitespace-nowrap px-[18px] bg-[#f6f2f7] font-[650]">
-            Session ID:{" "}
-            <strong className="text-[#b87800] font-semibold tracking-[1px]">
-              {sessionId}
-            </strong>
-          </span>
-          <span className="chat-session-timer inline-flex items-center gap-[9px] min-h-[44px] px-[17px] border border-[#f4d38c] rounded-full bg-[#fffaf0] text-[#8c6200] font-[750] tracking-[1px]">
-            <Timer size={20} /> {formatTime(seconds)}
-          </span>
-          <button
-            className="chat-end-button inline-flex items-center justify-center gap-[9px] min-h-[44px] px-[23px] border-0 rounded-full bg-[#c7191e] text-white font-[650] cursor-pointer disabled:bg-[#777] disabled:cursor-default"
-            onClick={() => setEnded(true)}
-            disabled={ended}
+    <main className="min-h-[calc(100vh-70px)] w-full border-b border-[#d5c4ad4d] bg-white pb-8 text-[#201e22] lg:pb-12">
+      <div className="mb-5 border-b border-[#d5c4ad4d] sm:mb-8">
+        <header className="mx-auto flex min-h-[66px] w-full max-w-[1640px] flex-col items-start justify-center gap-2.5 px-4 py-3 sm:min-h-[78px] sm:px-6 md:flex-row md:items-center md:justify-between lg:px-10">
+          <Link
+            href={`/astrologers/${astrologer.slug}`}
+            className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-medium text-[#504534] no-underline sm:text-sm lg:text-base"
           >
-            {ended ? <PhoneOff size={18} /> : <Phone size={18} />}{" "}
-            {ended ? "Chat Ended" : "End Chat"}
-          </button>
-        </div>
-      </header>
+            <ArrowLeft size={19} className="shrink-0" /> Back to Astrologer
+            Profile
+          </Link>
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 md:w-auto md:justify-end md:gap-3 lg:gap-4">
+            <span className="inline-flex min-h-[34px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#f6f2f7] px-3 text-[11px] font-[650] sm:min-h-[42px] sm:px-4 sm:text-sm">
+              Session ID:{" "}
+              <strong className="font-semibold tracking-[0.8px] text-[#b87800]">
+                {sessionId}
+              </strong>
+            </span>
+            <span className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#f4d38c] bg-[#fffaf0] px-3 text-[11px] font-[750] tracking-[0.8px] text-[#8c6200] sm:min-h-[42px] sm:px-4 sm:text-sm">
+              <Timer size={16} className="shrink-0" /> {formatTime(seconds)}
+            </span>
+            <button
+              type="button"
+              className="inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 bg-[#c7191e] px-3.5 text-[11px] font-[650] text-white disabled:cursor-default disabled:bg-[#777] sm:min-h-[42px] sm:px-5 sm:text-sm"
+              onClick={() => setEnded(true)}
+              disabled={ended}
+            >
+              {ended ? <PhoneOff size={15} /> : <Phone size={15} />}{" "}
+              {ended ? "Chat Ended" : "End Chat"}
+            </button>
+          </div>
+        </header>
+      </div>
 
-      <div className="chat-session-layout grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-[30px] max-w-[1560px] mx-auto items-start">
-        <section className="chat-conversation-card min-w-0 overflow-hidden border border-[#ece6dd] rounded-[28px] bg-[#fbf9fc] shadow-[0_2px_5px_#251c0c0b] flex flex-col">
-          <div className="chat-conversation-heading min-h-[86px] px-[22px] py-[14px] bg-[#1b1b1e] text-white flex items-center gap-3">
+      <div className="mx-auto grid w-full max-w-[1640px] grid-cols-1 items-start gap-5 px-4 sm:px-6 lg:grid-cols-12 lg:gap-7 lg:px-10">
+        <section className="flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-[#ece6dd] bg-[#fbf9fc] shadow-[0_2px_5px_#251c0c0b] sm:rounded-[28px] lg:col-span-8">
+          <div className="flex min-h-[75px] items-center gap-3 bg-[#1b1b1e] px-3.5 py-3 text-white sm:min-h-[86px] sm:px-[22px] sm:py-[14px]">
             <Image
               src={astrologer.image}
               alt=""
               width={58}
               height={58}
-              className="chat-heading-avatar flex-none w-[48px] h-[48px] border-[3px] border-[#9b7316] rounded-full object-cover"
+              className="h-11 w-11 flex-none rounded-full border-[3px] border-[#9b7316] object-cover sm:h-12 sm:w-12"
             />
-            <div>
-              <h1 className="flex items-center gap-[7px] m-0 mb-1 text-[17px] leading-[1.25] font-bold">
-                {fullName} <BadgeCheck size={20} className="text-[#efae24]" />
+            <div className="min-w-0">
+              <h1 className="m-0 mb-0.5 flex items-center gap-1.5 text-sm font-bold leading-[1.25] sm:text-[17px]">
+                <span className="truncate">{fullName}</span>
+                <BadgeCheck size={18} className="shrink-0 text-[#efae24]" />
               </h1>
-              <p className="m-0 text-[#bec6e0] text-xs">
+              <p className="m-0 truncate text-[11px] text-[#bec6e0] sm:text-xs">
                 {homepageAstrologer?.specialty || astrologer.specialty}{" "}
-                <span className="px-[3px]">•</span>{" "}
+                <span className="px-0.5">•</span>{" "}
                 {homepageAstrologer?.experience ||
                   `${astrologer.experience}+ Yrs`}{" "}
                 Experience
               </p>
             </div>
-            <div className="chat-encryption-label flex items-center gap-2 ml-auto text-[#a0a5b5] text-xs whitespace-nowrap">
-              <LockKeyhole size={18} className="text-[#20ca94]" /> End-to-End
+            <div className="ml-auto hidden items-center gap-2 whitespace-nowrap text-xs text-[#a0a5b5] md:flex">
+              <LockKeyhole size={17} className="text-[#20ca94]" /> End-to-End
               Encrypted Consultation
             </div>
           </div>
 
           <div
-            className="chat-messages min-h-[560px] max-h-[min(76vh,850px)] overflow-y-auto px-[22px] pt-[26px] pb-4 bg-[linear-gradient(135deg,#fbf8fc_0%,#f6f2f7_100%)] flex flex-col gap-[18px]"
+            className="chat-messages flex min-h-[400px] max-h-[62vh] flex-col gap-4 overflow-y-auto bg-[linear-gradient(135deg,#fbf8fc_0%,#f6f2f7_100%)] px-3 pt-5 pb-3 sm:min-h-[540px] sm:max-h-[74vh] sm:gap-[18px] sm:px-[22px] sm:pt-[26px] sm:pb-4"
             aria-live="polite"
           >
-            <div className="chat-connected-banner self-center inline-flex items-center gap-2 max-w-full px-[15px] py-2 border border-[#f3d99e] rounded-full bg-[#fffaf0] text-[#7d5800] text-xs text-center">
-              <Sparkles size={18} className="flex-none text-[#bd8200]" />{" "}
+            <div className="inline-flex max-w-full items-center gap-2 self-center rounded-full border border-[#f3d99e] bg-[#fffaf0] px-3.5 py-2 text-center text-[11px] text-[#7d5800] sm:text-xs">
+              <Sparkles size={16} className="flex-none text-[#bd8200]" />{" "}
               Connected with {fullName}. Your session has started.
             </div>
             {messages.map((message) => (
               <article
-                className={`chat-message-row flex items-start gap-[10px] max-w-[79%] ${message.from === "user" ? "is-user self-end flex-row" : "is-astrologer self-start"}`}
+                className={`flex max-w-[92%] items-start gap-2 sm:max-w-[79%] sm:gap-2.5 ${
+                  message.from === "user"
+                    ? "flex-row self-end"
+                    : "self-start"
+                }`}
                 key={message.id}
               >
                 {message.from === "astrologer" && (
@@ -172,74 +179,80 @@ export default function ChatSession({ astrologer, details }) {
                     alt={`${fullName}`}
                     width={42}
                     height={42}
-                    className="chat-message-avatar flex-none w-[36px] h-[36px] mt-[5px] border-2 border-[#e6a90f] rounded-full object-cover"
+                    className="mt-1 h-8 w-8 flex-none rounded-full border-2 border-[#e6a90f] object-cover sm:h-9 sm:w-9"
                   />
                 )}
-                <div className="chat-message-content min-w-0">
+                <div className="min-w-0">
                   <div
-                    className={`chat-bubble px-4 py-[14px] border rounded-[18px] shadow-[0_2px_5px_#251c0c0a] ${message.from === "user" ? "border-[#f2b322] bg-[#efae24]" : "border-[#eae6df] bg-white"}`}
+                    className={`rounded-[15px] border px-3.5 py-3 shadow-[0_2px_5px_#251c0c0a] sm:rounded-[18px] sm:px-4 sm:py-[14px] ${
+                      message.from === "user"
+                        ? "border-[#f2b322] bg-[#efae24]"
+                        : "border-[#eae6df] bg-white"
+                    }`}
                   >
                     {message.file && (
-                      <div className="chat-file-card flex items-center gap-3 mb-3 px-[13px] py-[10px] rounded-full bg-[#f6f2f7]">
-                        <span className="grid flex-none w-[44px] h-[44px] place-items-center rounded-xl bg-white text-[#906500]">
-                          <FileText size={25} />
+                      <div className="mb-3 flex items-center gap-2.5 rounded-2xl bg-[#f6f2f7] px-3 py-2 sm:gap-3 sm:rounded-full sm:px-[13px] sm:py-[10px]">
+                        <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-white text-[#906500] sm:h-11 sm:w-11">
+                          <FileText size={20} />
                         </span>
-                        <div>
-                          <strong className="block overflow-wrap-anywhere text-[13px]">
+                        <div className="min-w-0">
+                          <strong className="block break-words text-[11px] sm:text-[13px]">
                             {message.file}
                           </strong>
-                          <small className="block mt-[3px] text-[#827561] text-[11px]">
+                          <small className="mt-0.5 block text-[10px] text-[#827561] sm:text-[11px]">
                             1.2 MB • Generated by Parashara Vedic Engine
                           </small>
                         </div>
                       </div>
                     )}
                     {message.text && (
-                      <p className="m-0 text-sm leading-[1.55] whitespace-pre-wrap overflow-wrap-anywhere">
+                      <p className="m-0 whitespace-pre-wrap break-words text-[13px] leading-[1.5] sm:text-sm sm:leading-[1.55]">
                         {message.text}
                       </p>
                     )}
                   </div>
                   <time
-                    className={`block mt-[6px] mx-[7px] text-[#827561] text-xs ${message.from === "user" ? "text-right" : ""}`}
+                    className={`mx-1.5 mt-1 block text-[10px] text-[#827561] sm:text-xs ${
+                      message.from === "user" ? "text-right" : ""
+                    }`}
                   >
                     {message.time}
                   </time>
                 </div>
                 {message.from === "user" && (
-                  <span className="chat-user-avatar grid flex-none w-[36px] h-[36px] mt-[5px] rounded-full place-items-center bg-[#1d1c1f] text-white text-xs font-[650]">
+                  <span className="mt-1 grid h-8 w-8 flex-none place-items-center rounded-full bg-[#1d1c1f] text-[10px] font-[650] text-white sm:h-9 sm:w-9 sm:text-xs">
                     You
                   </span>
                 )}
               </article>
             ))}
             {ended && (
-              <div className="chat-ended-notice self-center flex items-center gap-2 px-4 py-[10px] rounded-full bg-[#e7f8f1] text-[#007e58] text-[13px]">
-                <CircleCheck size={18} /> This consultation has ended. Your
-                messages are saved in this session.
+              <div className="flex items-center gap-2 self-center rounded-full bg-[#e7f8f1] px-4 py-2.5 text-center text-xs text-[#007e58] sm:text-[13px]">
+                <CircleCheck size={17} className="shrink-0" /> This consultation
+                has ended. Your messages are saved in this session.
               </div>
             )}
             <div ref={messageEndRef} />
           </div>
 
           <form
-            className="chat-composer flex items-center gap-[11px] px-[18px] py-[15px] border-t border-[#e9e2d8] bg-white"
+            className="flex items-center gap-2 border-t border-[#e9e2d8] bg-white px-2.5 py-3 sm:gap-[11px] sm:px-[18px] sm:py-[15px]"
             onSubmit={sendMessage}
           >
-            <label className="chat-attach-button relative grid flex-none w-[44px] h-[44px] place-items-center rounded-full bg-[#f6f2f7] text-[#675c4a] cursor-pointer">
-              <Paperclip size={22} />
+            <label className="relative grid h-10 w-10 flex-none cursor-pointer place-items-center rounded-full bg-[#f6f2f7] text-[#675c4a] sm:h-11 sm:w-11">
+              <Paperclip size={20} />
               <input
                 type="file"
                 onChange={(event) =>
                   setAttachment(event.target.files?.[0] || null)
                 }
                 disabled={ended}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               />
             </label>
-            <div className="chat-input-wrap relative flex flex-1 min-w-0 items-center border border-[#d7c4a9] rounded-full bg-[#fcfafc]">
+            <div className="relative flex min-w-0 flex-1 items-center rounded-full border border-[#d7c4a9] bg-[#fcfafc]">
               {attachment && (
-                <span className="chat-attachment-chip absolute left-4 bottom-[calc(100%+6px)] max-w-[75%] overflow-hidden px-[10px] py-[5px] rounded-full bg-[#f6f2f7] text-[#675c4a] text-[11px] text-ellipsis whitespace-nowrap">
+                <span className="absolute bottom-[calc(100%+6px)] left-4 max-w-[75%] truncate rounded-full bg-[#f6f2f7] px-2.5 py-1 text-[11px] text-[#675c4a]">
                   {attachment.name}
                 </span>
               )}
@@ -254,49 +267,50 @@ export default function ChatSession({ astrologer, details }) {
                 }
                 disabled={ended}
                 aria-label="Your message"
-                className="w-full min-w-0 min-h-[48px] px-4 border-0 outline-0 rounded-full bg-transparent text-[#201e22] text-[13px] placeholder:text-[#897d6a]"
+                className="min-h-[44px] w-full min-w-0 rounded-full border-0 bg-transparent px-3.5 text-xs text-[#201e22] outline-0 placeholder:text-[#897d6a] sm:min-h-[48px] sm:px-4 sm:text-[13px]"
               />
               <button
                 type="button"
                 onClick={addEmoji}
                 disabled={ended}
                 aria-label="Add emoji"
-                className="grid flex-none w-[46px] h-[46px] mr-[5px] place-items-center border-0 rounded-full bg-transparent text-[#897d6a] cursor-pointer disabled:cursor-default disabled:opacity-50"
+                className="mr-1 grid h-9 w-9 flex-none cursor-pointer place-items-center rounded-full border-0 bg-transparent text-[#897d6a] disabled:cursor-default disabled:opacity-50 sm:h-11 sm:w-11"
               >
-                <Smile size={22} />
+                <Smile size={20} />
               </button>
             </div>
             <button
-              className="chat-send-button inline-flex flex-none min-h-[48px] items-center justify-center gap-2 px-[19px] border-0 rounded-full bg-[#efae24] text-[#191713] text-[13px] font-bold cursor-pointer disabled:opacity-55 disabled:cursor-default"
+              className="inline-flex min-h-[44px] flex-none cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 bg-[#efae24] px-3.5 text-xs font-bold text-[#191713] disabled:cursor-default disabled:opacity-55 sm:min-h-[48px] sm:gap-2 sm:px-[19px] sm:text-[13px]"
               type="submit"
               disabled={ended || (!draft.trim() && !attachment)}
             >
-              Send <SendHorizontal size={18} />
+              Send <SendHorizontal size={16} />
             </button>
           </form>
         </section>
 
-        <aside className="chat-sidebar grid gap-[18px] min-w-0">
-          <section className="chat-astrologer-card px-5 py-5 border border-[#ebe5dc] rounded-3xl bg-white shadow-[0_2px_5px_#251c0c0b]">
-            <div className="chat-astrologer-identity flex items-center gap-4 pb-5 border-b border-[#eee9e2]">
-              <div className="chat-sidebar-avatar-wrap relative flex-none w-[72px] h-[72px]">
+        <aside className="grid min-w-0 gap-4 sm:gap-[18px] lg:col-span-4">
+          <section className="rounded-[19px] border border-[#ebe5dc] bg-white p-4 shadow-[0_2px_5px_#251c0c0b] sm:rounded-3xl sm:p-5">
+            <div className="flex items-center gap-3 border-b border-[#eee9e2] pb-4 sm:gap-4 sm:pb-5">
+              <div className="relative h-16 w-16 flex-none sm:h-[72px] sm:w-[72px]">
                 <Image
                   src={astrologer.image}
                   alt={fullName}
                   width={82}
                   height={82}
-                  className="w-[72px] h-[72px] border-[3px] border-[#e7a91a] rounded-full object-cover"
+                  className="h-full w-full rounded-full border-[3px] border-[#e7a91a] object-cover"
                 />
-                <i className="absolute right-0 bottom-px w-[19px] h-[19px] border-2 border-white rounded-full bg-[#10b981]" />
+                <i className="absolute right-0 bottom-px h-4 w-4 rounded-full border-2 border-white bg-[#10b981] sm:h-[19px] sm:w-[19px]" />
               </div>
-              <div>
-                <h2 className="flex items-center gap-[7px] m-0 mb-1 text-[17px] leading-[1.2] font-bold">
-                  {fullName} <BadgeCheck size={19} className="text-[#e7a91a]" />
+              <div className="min-w-0">
+                <h2 className="m-0 mb-1 flex items-center gap-1.5 text-base font-bold leading-[1.2] sm:text-[17px]">
+                  <span className="truncate">{fullName}</span>
+                  <BadgeCheck size={18} className="shrink-0 text-[#e7a91a]" />
                 </h2>
-                <p className="m-0 mb-[5px] text-[#504534] text-xs">
+                <p className="m-0 mb-1 truncate text-[11px] text-[#504534] sm:text-xs">
                   {homepageAstrologer?.specialty || astrologer.specialty}
                 </p>
-                <div className="chat-review-line text-[#827561] text-xs">
+                <div className="text-[11px] text-[#827561] sm:text-xs">
                   <b className="text-[#a96b00]">
                     ★ {homepageAstrologer?.rating || astrologer.rating}
                   </b>{" "}
@@ -304,44 +318,46 @@ export default function ChatSession({ astrologer, details }) {
                 </div>
               </div>
             </div>
-            <div className="chat-stat-pills grid grid-cols-2 gap-3 my-[19px] mb-[22px]">
-              <div className="min-h-[72px] px-[15px] py-3 rounded-full bg-[#f6f2f7] flex flex-col justify-center gap-1">
-                <span className="text-[#827561] text-xs font-semibold uppercase">
+
+            <div className="my-4 grid grid-cols-2 gap-2.5 sm:my-5 sm:gap-3">
+              <div className="flex min-h-[68px] flex-col justify-center gap-1 rounded-2xl bg-[#f6f2f7] px-3.5 py-2.5 sm:min-h-[72px] sm:rounded-full sm:px-[15px] sm:py-3">
+                <span className="text-[11px] font-semibold uppercase text-[#827561] sm:text-xs">
                   Experience
                 </span>
-                <strong className="inline-flex items-center gap-px text-base">
+                <strong className="inline-flex items-center gap-px text-sm sm:text-base">
                   {homepageAstrologer?.experience ||
                     `${astrologer.experience}+ Yrs`}
                 </strong>
               </div>
-              <div className="min-h-[72px] px-[15px] py-3 rounded-full border border-[#f3d99e] bg-[#fffaf0] flex flex-col justify-center gap-1">
-                <span className="text-[#c98308] text-xs font-semibold uppercase">
+              <div className="flex min-h-[68px] flex-col justify-center gap-1 rounded-2xl border border-[#f3d99e] bg-[#fffaf0] px-3.5 py-2.5 sm:min-h-[72px] sm:rounded-full sm:px-[15px] sm:py-3">
+                <span className="text-[11px] font-semibold uppercase text-[#c98308] sm:text-xs">
                   Rate
                 </span>
-                <strong className="inline-flex items-center gap-px text-base text-[#7d5800]">
-                  <IndianRupee size={17} /> {rate} / min
+                <strong className="inline-flex items-center gap-px text-sm text-[#7d5800] sm:text-base">
+                  <IndianRupee size={16} /> {rate} / min
                 </strong>
               </div>
             </div>
-            <dl className="chat-detail-list grid m-0">
-              <div className="flex items-start justify-between gap-[14px] py-[10px] border-b border-[#eee9e2] text-[13px]">
+
+            <dl className="m-0 grid text-xs sm:text-[13px]">
+              <div className="flex items-start justify-between gap-3.5 border-b border-[#eee9e2] py-2.5">
                 <dt className="text-[#827561]">Languages</dt>
-                <dd className="max-w-[64%] m-0 text-right font-medium">
+                <dd className="m-0 max-w-[64%] text-right font-medium">
                   {astrologer.languages}
                 </dd>
               </div>
-              <div className="flex items-start justify-between gap-[14px] py-[10px] border-b border-[#eee9e2] text-[13px]">
+              <div className="flex items-start justify-between gap-3.5 border-b border-[#eee9e2] py-2.5">
                 <dt className="text-[#827561]">Specialization</dt>
-                <dd className="max-w-[64%] m-0 text-right font-medium">
+                <dd className="m-0 max-w-[64%] text-right font-medium">
                   {astrologer.specialty
                     .split(",")
                     .map((item) => item.trim())
                     .join(", ")}
                 </dd>
               </div>
-              <div className="flex items-start justify-between gap-[14px] py-[10px] border-b-0 pb-0 text-[13px]">
+              <div className="flex items-start justify-between gap-3.5 pt-2.5">
                 <dt className="text-[#827561]">Session Duration</dt>
-                <dd className="max-w-[64%] m-0 text-right font-medium">
+                <dd className="m-0 max-w-[64%] text-right font-medium">
                   {String(Math.floor(seconds / 60)).padStart(2, "0")} mins{" "}
                   {String(seconds % 60).padStart(2, "0")} secs
                 </dd>
@@ -349,15 +365,15 @@ export default function ChatSession({ astrologer, details }) {
             </dl>
           </section>
 
-          <section className="chat-wallet-card px-5 py-5 rounded-3xl bg-[#1d1c1f] text-[#c3c9db] shadow-[0_2px_5px_#251c0c0b]">
-            <div className="chat-wallet-title flex items-center justify-between gap-3 text-[#a6aaba] text-[15px] font-bold tracking-[1px] uppercase">
+          <section className="rounded-[19px] bg-[#1d1c1f] p-4 text-[#c3c9db] shadow-[0_2px_5px_#251c0c0b] sm:rounded-3xl sm:p-5">
+            <div className="flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-[1px] text-[#a6aaba] sm:text-[15px]">
               <span>Wallet Balance</span>
-              <strong className="inline-flex items-center gap-[3px] px-[11px] py-[7px] rounded-full bg-[#ffffff19] text-[#febb32] text-[15px] tracking-0 font-bold">
-                <Wallet size={17} /> <IndianRupee size={15} />{" "}
+              <strong className="inline-flex items-center gap-1 rounded-full bg-[#ffffff19] px-3 py-1.5 text-xs font-bold tracking-normal text-[#febb32] sm:text-[15px]">
+                <Wallet size={16} /> <IndianRupee size={14} />{" "}
                 {balance.toFixed(2)}
               </strong>
             </div>
-            <p className="my-[14px] text-xs leading-[1.6]">
+            <p className="my-3.5 text-xs leading-[1.6]">
               Sufficient balance for approx.{" "}
               <b className="text-white">
                 {Math.floor(runway / 60)} more minutes
@@ -366,23 +382,23 @@ export default function ChatSession({ astrologer, details }) {
             </p>
             <Link
               href="/wallet"
-              className="flex min-h-[42px] items-center justify-center gap-[7px] rounded-full bg-[#f2ae1e] text-[#191713] text-[13px] font-bold no-underline"
+              className="flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#f2ae1e] text-xs font-bold text-[#191713] no-underline sm:text-[13px]"
             >
               <CreditCardPlus size={18} /> Recharge Wallet Instantly
             </Link>
           </section>
 
-          <section className="chat-privacy-card px-5 py-5 border border-[#ebe5dc] rounded-3xl bg-[#fcf9fc] shadow-[0_2px_5px_#251c0c0b]">
-            <h2 className="flex items-center gap-[9px] m-0 mb-[14px] text-[#7d5800] text-[13px] uppercase font-bold">
-              <ShieldCheck size={20} /> 100% Confidential Guarantee
+          <section className="rounded-[19px] border border-[#ebe5dc] bg-[#fcf9fc] p-4 shadow-[0_2px_5px_#251c0c0b] sm:rounded-3xl sm:p-5">
+            <h2 className="m-0 mb-3 flex items-center gap-2 text-xs font-bold uppercase text-[#7d5800] sm:text-[13px]">
+              <ShieldCheck size={19} /> 100% Confidential Guarantee
             </h2>
-            <p className="m-0 text-[#504534] text-[13px] leading-[1.65]">
+            <p className="m-0 text-xs leading-[1.65] text-[#504534] sm:text-[13px]">
               All conversations, kundli details, and birth charts shared during
               this consultation are strictly encrypted and protected under
               AstroMul privacy protocol.
             </p>
-            <div className="flex items-center gap-2 mt-[18px] text-[#827561] text-xs">
-              <ShieldCheck size={17} className="flex-none text-[#00a875]" />{" "}
+            <div className="mt-4 flex items-center gap-2 text-[11px] text-[#827561] sm:text-xs">
+              <ShieldCheck size={16} className="flex-none text-[#00a875]" />{" "}
               Certified Vedic Scholar Network (IN-DL-ASTR-01)
             </div>
           </section>

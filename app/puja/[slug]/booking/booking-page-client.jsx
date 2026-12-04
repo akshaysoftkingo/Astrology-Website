@@ -70,18 +70,30 @@ export default function BookingPageClient({ puja, price }) {
         <Link href="/" className="no-underline hover:text-[#90650a]">
           Home
         </Link>
-        <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
+        <ChevronRight
+          size={14}
+          aria-hidden="true"
+          className="shrink-0 text-[#a89d8f]"
+        />
         <Link href="/puja" className="no-underline hover:text-[#90650a]">
-          Puja Services
+          Puja
         </Link>
-        <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
+        <ChevronRight
+          size={14}
+          aria-hidden="true"
+          className="shrink-0 text-[#a89d8f]"
+        />
         <Link
           href={`/puja/${puja.slug}`}
           className="no-underline hover:text-[#90650a]"
         >
           {puja.title}
         </Link>
-        <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-[#a89d8f]" />
+        <ChevronRight
+          size={14}
+          aria-hidden="true"
+          className="shrink-0 text-[#a89d8f]"
+        />
         <span className="text-[var(--ink)]">Booking</span>
       </nav>
       <header className="mb-9 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">

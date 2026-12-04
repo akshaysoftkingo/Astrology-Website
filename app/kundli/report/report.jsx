@@ -10,7 +10,6 @@ import OverviewPanel from "@/components/kundli/OverviewPanel";
 import PlanetsPanel from "@/components/kundli/PlanetsPanel";
 import { MONTHS, TABS } from "@/data/kundli/report";
 
-import "./report.css";
 
 function getBirthDate(details) {
   const monthIndex = Number.parseInt(details.month, 10) - 1;

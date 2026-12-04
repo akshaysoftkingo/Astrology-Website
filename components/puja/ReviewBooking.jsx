@@ -68,7 +68,7 @@ export default function ReviewBooking({
           className="shrink-0 text-[#a89d8f]"
         />
         <Link href="/puja" className="no-underline hover:text-[#90650a]">
-          Puja Services
+          Puja
         </Link>
         <ChevronRight
           size={14}

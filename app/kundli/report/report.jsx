@@ -8,31 +8,9 @@ import DashaPanel from "@/components/kundli/DashaPanel";
 import HousesPanel from "@/components/kundli/HousesPanel";
 import OverviewPanel from "@/components/kundli/OverviewPanel";
 import PlanetsPanel from "@/components/kundli/PlanetsPanel";
+import { MONTHS, TABS } from "@/data/kundli/report";
 
 import "./report.css";
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-const TABS = [
-  "Overview",
-  "Birth Chart",
-  "Planetary Positions",
-  "Houses & Bhavas",
-  "Dasha",
-];
 
 function getBirthDate(details) {
   const monthIndex = Number.parseInt(details.month, 10) - 1;

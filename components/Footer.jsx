@@ -7,10 +7,8 @@ import {
   Hash,
   LockKeyhole,
   Mail,
-  Play,
   RectangleLandscapePlay,
   ShieldCheck,
-  Smartphone,
 } from "lucide-react";
 
 const homeAnchor = (section) => `/#${section}`;

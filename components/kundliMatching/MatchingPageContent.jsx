@@ -3,39 +3,32 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Award, BadgeCheck, ChevronRight, Clock3, Grid3X3, Heart, Info, Orbit, RotateCcw, ShieldCheck } from "lucide-react";
+import {
+  BadgeCheck,
+  ChevronRight,
+  Clock3,
+  Award,
+  Grid3X3,
+  Heart,
+  Info,
+  Orbit,
+  RotateCcw,
+  ShieldCheck,
+} from "lucide-react";
 import MatchingReport from "../../app/kundli-matching/report/report";
-import { buildMatchingQuery, initialPartners } from "../../app/kundli-matching/matching-data";
+import {
+  buildMatchingQuery,
+  initialPartners,
+} from "../../app/kundli-matching/matching-data";
 import PartnerCard from "./PartnerCard";
+import { matchingBenefits } from "@/data/kundliMatching/benefits";
 
-const matchingBenefits = [
-  {
-    icon: Grid3X3,
-    title: "Ashta Koota",
-    description:
-      "Dimension breakdown covering Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, and Nadi evaluations.",
-  },
-  {
-    icon: Award,
-    title: "36 Guna Score",
-    description:
-      "Compatibility threshold analysis. Scores above 18 are auspicious, while 28+ points indicate an exceptionally harmonious bond.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Manglik Dosha Check",
-    description:
-      "Deep Kuja Dosha analysis based on Mars placement in houses 1, 4, 7, 8, and 12, along with cancellation rules.",
-  },
-  {
-    icon: Orbit,
-    title: "Graha Maitri & Dasha",
-    description:
-      "Planetary friendship alliances and temporal Dasha synchronization for long-term emotional and financial stability.",
-  },
-];
+const benefitIcons = { Award, Grid3X3, Orbit, ShieldCheck };
 
-export default function MatchingPageContent({ initialPartners: partnerDetails, showReport }) {
+export default function MatchingPageContent({
+  initialPartners: partnerDetails,
+  showReport,
+}) {
   const router = useRouter();
   const [partners, setPartners] = useState(() => partnerDetails);
 
@@ -192,22 +185,25 @@ export default function MatchingPageContent({ initialPartners: partnerDetails, s
             prosperity.
           </p>
           <div className="mt-7 grid grid-cols-4 gap-[14px] text-left max-[900px]:grid-cols-2 max-[650px]:mt-[22px] max-[650px]:gap-[10px] max-[390px]:grid-cols-1">
-            {matchingBenefits.map(({ icon: Icon, title, description }) => (
-              <article
-                className="min-h-[175px] rounded-[21px] border border-[#eee8e2] bg-white p-[19px] shadow-[0_8px_24px_rgba(48,36,16,0.035)] max-[650px]:min-h-0 max-[650px]:rounded-[17px] max-[650px]:p-[15px]"
-                key={title}
-              >
-                <span className="grid h-[31px] w-[31px] place-items-center rounded-full border border-[#f3d9a3] bg-[#fff5df] text-[#8a600b]">
-                  <Icon size={17} aria-hidden="true" />
-                </span>
-                <h3 className="mt-3 mb-[5px] text-[15px] font-bold text-[#28252a]">
-                  {title}
-                </h3>
-                <p className="m-0 text-[13px] leading-[1.6] text-[#756b5e]">
-                  {description}
-                </p>
-              </article>
-            ))}
+            {matchingBenefits.map(({ icon, title, description }) => {
+              const Icon = benefitIcons[icon];
+              return (
+                <article
+                  className="min-h-[175px] rounded-[21px] border border-[#eee8e2] bg-white p-[19px] shadow-[0_8px_24px_rgba(48,36,16,0.035)] max-[650px]:min-h-0 max-[650px]:rounded-[17px] max-[650px]:p-[15px]"
+                  key={title}
+                >
+                  <span className="grid h-[31px] w-[31px] place-items-center rounded-full border border-[#f3d9a3] bg-[#fff5df] text-[#8a600b]">
+                    <Icon size={17} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-3 mb-[5px] text-[15px] font-bold text-[#28252a]">
+                    {title}
+                  </h3>
+                  <p className="m-0 text-[13px] leading-[1.6] text-[#756b5e]">
+                    {description}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </section>
       </div>

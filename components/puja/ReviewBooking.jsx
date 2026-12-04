@@ -2,7 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, BadgeCheck, Building2, CalendarDays, Check, CircleCheck, Gift, LockKeyhole, UserRound, Video } from "lucide-react";
+import {
+  ArrowLeft,
+  BadgeCheck,
+  Building2,
+  CalendarDays,
+  Check,
+  CircleCheck,
+  Gift,
+  LockKeyhole,
+  UserRound,
+  Video,
+} from "lucide-react";
 import ProgressStep from "./ProgressStep";
 import ReviewPanel from "./ReviewPanel";
 import ReviewRows from "./ReviewRows";
@@ -291,4 +302,3 @@ export default function ReviewBooking({
     </main>
   );
 }
-

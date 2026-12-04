@@ -1,9 +1,4 @@
-import {
-  Clock4,
-  ShieldCheck,
-  ShieldKeyhole,
-  UserRoundCog,
-} from "lucide-react";
+import { Clock4, ShieldCheck, ShieldKeyhole, UserRoundCog } from "lucide-react";
 
 const trustIcons = {
   shieldCheck: ShieldCheck,

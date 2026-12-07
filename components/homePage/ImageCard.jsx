@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { CalendarCheck, UserRoundGroup } from "lucide-react";
 
+import { getProductHref } from "@/data/store/products";
+
 export default function ImageCard({ item, kind }) {
   const style = { backgroundImage: `url("${item.image}")` };
   const badge = item.badge ?? item.temple;
@@ -10,6 +12,7 @@ export default function ImageCard({ item, kind }) {
   const MetaIcon =
     item.metaIcon === "calendar" ? CalendarCheck : UserRoundGroup;
   const isPuja = kind === "puja";
+  const productHref = isPuja ? "#" : item.href || getProductHref(item.title);
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-[17px] border border-[#f0ebf0] bg-white">
@@ -72,7 +75,7 @@ export default function ImageCard({ item, kind }) {
             </strong>
             <Link
               className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#f5f1f6] px-4 py-2.5 text-xs font-bold text-[#37333a] no-underline transition-colors hover:bg-[#ebe5ed]"
-              href="#contact"
+              href={productHref}
             >
               View Product
             </Link>

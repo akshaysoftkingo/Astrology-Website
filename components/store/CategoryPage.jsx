@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { collections } from "@/data/store/categories";
+import { getProductHref } from "@/data/store/products";
 import StoreBenefits from "@/components/store/StoreBenefits";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -25,22 +26,25 @@ const PRICE_MIN = 500;
 const PRICE_MAX = 25000;
 const PRODUCTS_PER_PAGE = 6;
 
-function ProductTile({ product, saved, onToggleSave, listView }) {
+function ProductTile({ product, saved, onToggleSave, listView, categorySlug }) {
+  const href = getProductHref(product.title, categorySlug);
   return (
     <article
-      className={`overflow-hidden rounded-[22px] border border-[#f0ebf0] bg-white shadow-[0_2px_10px_#39241608] ${listView ? "sm:flex" : ""}`}
+      className={`group overflow-hidden rounded-[22px] border border-[#f0ebf0] bg-white shadow-[0_2px_10px_#39241608] transition hover:shadow-[0_6px_18px_#39241612] ${listView ? "sm:flex" : ""}`}
     >
       <div
         className={`relative overflow-hidden bg-[#f5f2ef] ${listView ? "aspect-[1.25] sm:w-56 sm:shrink-0" : "aspect-[1.5]"}`}
       >
-        <Image
-          src={product.image}
-          alt={product.title}
-          fill
-          sizes="(max-width: 700px) 90vw, 30vw"
-          className="object-contain"
-        />
-        <span className="absolute left-3 top-3 rounded-full bg-[#f3ae1c] px-3 py-1 text-[10px] font-bold text-[#624400]">
+        <Link href={href} className="block h-full w-full">
+          <Image
+            src={product.image}
+            alt={product.title}
+            fill
+            sizes="(max-width: 700px) 90vw, 30vw"
+            className="object-contain transition duration-300 group-hover:scale-[1.04]"
+          />
+        </Link>
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[#f3ae1c] px-3 py-1 text-[10px] font-bold text-[#624400]">
           {product.badge}
         </span>
         <button
@@ -64,9 +68,11 @@ function ProductTile({ product, saved, onToggleSave, listView }) {
           <span>•</span>
           <span className="text-[#8a6415]">{product.origin}</span>
         </div>
-        <h2 className="mb-1 mt-0 line-clamp-2 text-base font-bold leading-snug text-[#211e23] sm:text-lg">
-          {product.title}
-        </h2>
+        <Link href={href} className="text-inherit no-underline">
+          <h2 className="mb-1 mt-0 line-clamp-2 text-base font-bold leading-snug text-[#211e23] transition-colors group-hover:text-[#90650a] sm:text-lg">
+            {product.title}
+          </h2>
+        </Link>
         <p className="mb-4 mt-1 line-clamp-2 text-sm leading-5 text-[#71685c]">
           {product.description}
         </p>
@@ -80,9 +86,12 @@ function ProductTile({ product, saved, onToggleSave, listView }) {
               {product.discount}% OFF · {product.stock}
             </span>
           </div>
-          <button className="inline-flex items-center gap-2 rounded-full bg-[#f3ae1c] px-5 py-2.5 text-sm font-bold text-[#503900] shadow-[0_3px_10px_#d18e2930] transition hover:bg-[#e99e00]">
-            <ShoppingBag size={16} /> Add
-          </button>
+          <Link
+            href={href}
+            className="inline-flex items-center gap-2 rounded-full bg-[#f3ae1c] px-5 py-2.5 text-sm font-bold text-[#503900] no-underline shadow-[0_3px_10px_#d18e2930] transition hover:bg-[#e99e00]"
+          >
+            <ShoppingBag size={16} /> View
+          </Link>
         </div>
       </div>
     </article>
@@ -636,6 +645,7 @@ export default function StoreCategoryPage({ categorySlug }) {
                   <ProductTile
                     key={product.title}
                     product={product}
+                    categorySlug={categorySlug}
                     saved={savedItems.includes(product.title)}
                     onToggleSave={() =>
                       setSavedItems((items) =>

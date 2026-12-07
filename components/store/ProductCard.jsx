@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Heart } from "lucide-react";
 
 import { getProductHref } from "@/data/store/products";
+import { addItemToCart } from "@/data/store/cart";
 
 export default function ProductCard({ product, compact = false }) {
   const href = product.href || getProductHref(product.title);
@@ -70,6 +71,16 @@ export default function ProductCard({ product, compact = false }) {
         <button
           type="button"
           onClick={() => {
+            addItemToCart({
+              title: product.title,
+              href,
+              eyebrow: product.badge || product.tag || "VEDIC ESSENTIALS",
+              image: product.image,
+              badgeText: product.badge || "Lab Verified",
+              price: product.price,
+              oldPrice: product.old || product.price,
+              quantity: 1,
+            });
             setAdded(true);
             setTimeout(() => setAdded(false), 1600);
           }}

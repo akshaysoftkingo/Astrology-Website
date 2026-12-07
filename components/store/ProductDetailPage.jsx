@@ -22,6 +22,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { formatINR } from "@/data/store/products";
+import { addItemToCart } from "@/data/store/cart";
 
 const TABS = [
   "Description",
@@ -75,6 +76,19 @@ export default function ProductDetailPage({ product, relatedProducts }) {
   );
 
   const handleAddToCart = () => {
+    addItemToCart({
+      title: product.title,
+      categorySlug: product.categorySlug,
+      slug: product.slug,
+      href: product.href,
+      eyebrow: product.eyebrow,
+      image: product.image,
+      variant: selectedOption?.label || "Standard",
+      badgeText: "Lab Verified",
+      price: unitPrice,
+      oldPrice: unitOldPrice,
+      quantity,
+    });
     setAddedToCart(true);
     setTimeout(() => setAddedToCart(false), 2200);
   };
@@ -761,6 +775,19 @@ export default function ProductDetailPage({ product, relatedProducts }) {
                     <button
                       type="button"
                       onClick={() => {
+                        addItemToCart({
+                          title: item.title,
+                          categorySlug: item.categorySlug,
+                          slug: item.slug,
+                          href: item.href,
+                          eyebrow: item.eyebrow,
+                          image: item.image,
+                          variant: item.options?.[0]?.label || "Standard",
+                          badgeText: item.badge || "Lab Verified",
+                          price: item.numericPrice,
+                          oldPrice: item.numericOldPrice,
+                          quantity: 1,
+                        });
                         setRelatedAddedSlug(item.slug);
                         setTimeout(() => setRelatedAddedSlug(null), 1800);
                       }}

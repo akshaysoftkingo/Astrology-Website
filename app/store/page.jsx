@@ -8,7 +8,9 @@ import {
   featured,
   bestsellers,
   recommendations,
+  formatINR,
 } from "@/data/store";
+import { useStoreCart } from "@/data/store/cart";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -25,6 +27,12 @@ export default function StorePage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All Essentials");
   const [slide, setSlide] = useState(0);
+  const { items: cartItems } = useStoreCart();
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const cartTotal = cartItems.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
   const filteredCategories = useMemo(
     () =>
       categories.filter(
@@ -69,12 +77,18 @@ export default function StorePage() {
               astrology-inspired collections.
             </p>
           </div>
-          <button className="rounded-full border border-[#eee8ef] bg-white px-4 py-2 text-sm font-semibold shadow-sm">
-            🛒 Cart{" "}
-            <span className="ml-1 rounded-full bg-[#f6f2f7] px-2 py-1 text-xs">
-              3 items · ₹3,450
-            </span>
-          </button>
+          <Link
+            href="/store/cart"
+            className="inline-flex items-center rounded-full border border-[#eee8ef] bg-white px-4 py-2 text-sm font-semibold text-[#211e23] no-underline shadow-sm transition hover:border-[#f3ae1c] hover:bg-[#fffaf0]"
+          >
+            🛒 Cart
+            {cartCount > 0 && (
+              <span className="ml-1.5 rounded-full bg-[#f6f2f7] px-2.5 py-1 text-xs">
+                {cartCount} {cartCount === 1 ? "item" : "items"} ·{" "}
+                {formatINR(cartTotal)}
+              </span>
+            )}
+          </Link>
         </div>
         <div className="mb-5 flex flex-wrap items-center gap-2 overflow-x-auto pb-1">
           <label className="flex min-w-[240px] flex-1 items-center gap-2 rounded-full border border-[#eee8ef] bg-white px-3 py-2.5 text-[#8a8179]">

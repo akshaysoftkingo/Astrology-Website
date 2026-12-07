@@ -13,11 +13,10 @@ const navLinks = [
   { name: "Kundli", href: "/kundli" },
   { name: "Kundli Matching", href: "/kundli-matching" },
   { name: "Puja", href: "/puja" },
-  { name: "Store", href: "/#store" },
+  { name: "Store", href: "/store" },
 ];
 
 function isActiveNavLink(pathname, href) {
-  if (href === "/#store") return false;
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 }
 

@@ -21,7 +21,7 @@ import {
   Video,
 } from "lucide-react";
 
-import { getPujaBySlug } from "@/data/puja";
+import { featuredPujas, getPujaBySlug } from "@/data/puja";
 
 const includedServices = [
   {

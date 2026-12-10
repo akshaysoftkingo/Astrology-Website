@@ -5,6 +5,8 @@ import { Menu, Plus, User, Wallet, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { useStoreWalletBalance } from "@/data/store/wallet";
+import { useDemoAuth } from "@/data/store/auth";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -22,11 +24,13 @@ function isActiveNavLink(pathname, href) {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const walletBalance = useStoreWalletBalance();
+  const isAuthenticated = useDemoAuth();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <nav className="sticky top-0 z-50 border-b border-[#f0ebf0] bg-white">
-      <div className="mx-auto flex h-16 w-full max-w-[1640px] items-center justify-between gap-2 px-4 sm:px-6 xl:gap-3 xl:px-10">
+      <div className="mx-auto flex h-16 w-full max-w-[1640px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 xl:gap-3">
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2 no-underline">
           <Image
@@ -68,10 +72,10 @@ export default function Navbar() {
         {/* Right Actions */}
         <div className="flex shrink-0 items-center gap-2 xl:gap-3">
           {/* Wallet */}
-          <div className="hidden items-center gap-1.5 rounded-full border border-[#e9e2ee] bg-[#f6f2f8] py-0.5 pl-2.5 pr-1 sm:flex xl:gap-2 xl:py-1 xl:pl-3">
+          {isAuthenticated && <div className="hidden items-center gap-1.5 rounded-full border border-[#e9e2ee] bg-[#f6f2f8] py-0.5 pl-2.5 pr-1 sm:flex xl:gap-2 xl:py-1 xl:pl-3">
             <Wallet size={15} className="text-[#7a5200]" />
             <span className="text-xs font-bold text-[#2a2118] xl:text-sm">
-              ₹250
+              ₹{walletBalance.toLocaleString("en-IN")}
             </span>
             <button
               type="button"
@@ -80,24 +84,24 @@ export default function Navbar() {
             >
               <Plus size={15} />
             </button>
-          </div>
+          </div>}
 
           {/* Login/Signup */}
-          <Link
+          {!isAuthenticated && <Link
             href="/login"
             className="hidden whitespace-nowrap rounded-full border border-[#c9b79a] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1b1b1e] no-underline transition-colors duration-150 hover:border-[#f2ae1e] hover:bg-[#fff8e8] md:inline-flex xl:px-[22px] xl:py-2.5 xl:text-sm"
           >
             Login/Signup
-          </Link>
+          </Link>}
 
           {/* Profile */}
-          <button
-            type="button"
-            className="hidden h-9 w-9 cursor-pointer place-items-center rounded-full bg-[#7a5200] text-white md:grid xl:h-11 xl:w-11"
-            aria-label="Profile"
+          {isAuthenticated && <Link
+            href="/account/profile"
+            className="hidden h-9 w-9 place-items-center rounded-full bg-[#7a5200] text-white no-underline md:grid xl:h-11 xl:w-11"
+            aria-label="Account profile"
           >
             <User size={18} color="#ffffff" />
-          </button>
+          </Link>}
 
           {/* Mobile & Tablet Menu Toggle (<= 768px and < lg) */}
           <button
@@ -138,9 +142,9 @@ export default function Navbar() {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#f0ebf0] pt-4 md:hidden">
-            <div className="flex items-center gap-2 rounded-full border border-[#e9e2ee] bg-[#f6f2f8] py-1 pl-3 pr-1 sm:hidden">
+            {isAuthenticated && <div className="flex items-center gap-2 rounded-full border border-[#e9e2ee] bg-[#f6f2f8] py-1 pl-3 pr-1 sm:hidden">
               <Wallet size={16} className="text-[#7a5200]" />
-              <span className="text-sm font-bold text-[#2a2118]">₹250</span>
+              <span className="text-sm font-bold text-[#2a2118]">₹{walletBalance.toLocaleString("en-IN")}</span>
               <button
                 type="button"
                 className="grid h-[30px] w-[30px] cursor-pointer place-items-center rounded-full bg-[#f2ae1e] text-[#2a1c00]"
@@ -148,23 +152,24 @@ export default function Navbar() {
               >
                 <Plus size={16} />
               </button>
-            </div>
+            </div>}
 
             <div className="flex flex-1 items-center justify-end gap-3">
-              <Link
+              {!isAuthenticated && <Link
                 href="/login"
                 onClick={() => setMenuOpen(false)}
                 className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-[#c9b79a] bg-white px-5 py-2.5 text-sm font-semibold text-[#1b1b1e] no-underline transition-colors duration-150 hover:border-[#f2ae1e] hover:bg-[#fff8e8] sm:flex-initial"
               >
                 Login/Signup
-              </Link>
-              <button
-                type="button"
-                className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full bg-[#7a5200] text-white"
-                aria-label="Profile"
+              </Link>}
+              {isAuthenticated && <Link
+                href="/account/profile"
+                onClick={() => setMenuOpen(false)}
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#7a5200] text-white no-underline"
+                aria-label="Account profile"
               >
                 <User size={18} color="#ffffff" />
-              </button>
+              </Link>}
             </div>
           </div>
         </div>
